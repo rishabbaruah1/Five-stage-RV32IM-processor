@@ -14,7 +14,10 @@
 3:  la   a1, 4f + 1
     jalr a0, 0(a1)
     UNREACHABLE
-4:  la   a1, 6f
+4:  auipc a1, 0                 /* memory ignores bit 0, so read the PC itself */
+    andi a1, a1, 3
+    CHECK(a1, 0)
+    la   a1, 6f
     jalr a1, 0(a1)
 5:  UNREACHABLE
 6:  la   a2, 5b
