@@ -1,0 +1,38 @@
+Machine: Linux on x86_64
+PASS  git found
+PASS  make found
+PASS  c++ found
+PASS  Python 3.13.18
+PASS  Verilator 5.054
+PASS  RISC-V GCC 15.2.0
+Environment: 0 failed, 0 warnings
+PASS  lint sat_counter
+test_compressed_code_is_rejected (__main__.InstructionCheckTest.test_compressed_code_is_rejected) ... ok
+test_multiply_is_rejected (__main__.InstructionCheckTest.test_multiply_is_rejected) ... ok
+test_rv32i_code_is_accepted (__main__.InstructionCheckTest.test_rv32i_code_is_accepted) ... ok
+test_coverage_counts_only_the_scope (__main__.RunnerTest.test_coverage_counts_only_the_scope) ... ok
+test_every_fault_is_reported_for_the_right_reason (__main__.RunnerTest.test_every_fault_is_reported_for_the_right_reason) ... ok
+test_good_design_passes (__main__.RunnerTest.test_good_design_passes) ... ok
+test_manifest_rules (__main__.RunnerTest.test_manifest_rules) ... ok
+test_one_failure_among_passes_fails_the_run (__main__.RunnerTest.test_one_failure_among_passes_fails_the_run) ... ok
+test_seeds_do_not_add_tests (__main__.RunnerTest.test_seeds_do_not_add_tests) ... ok
+test_unknown_id_is_an_error (__main__.RunnerTest.test_unknown_id_is_an_error) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.594s
+
+OK
+PASS         INFRA-01           Example counter clears on reset, even while enabled
+PASS         INFRA-02           Example counter counts up and holds at its maximum
+PASS         INFRA-03           Example counter matches a separate model under random enables
+
+Verilator 5.054 2026-11-01 rev v5.054, commit 771e82fd7c1e
+3 of 3 tests passed, 0 failed
+Original tests counted toward AC-3: 0
+Results: build/sim/results.csv
+~/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-gcc -march=rv32i_zicsr_zifencei -mabi=ilp32 -mstrict-align -std=c11 -Os -g -Wall -Wextra -Werror -ffreestanding -nostdlib -Wl,--no-warn-rwx-segments -T fw/toolchain_check/link.ld \
+  fw/toolchain_check/start.S fw/toolchain_check/main.c -lgcc -o build/fw/toolchain_check.elf
+build/fw/toolchain_check.elf: 73 instructions, 0 unsupported
+   text	   data	    bss	    dec	    hex	filename
+    292	      8	      0	    300	    12c	build/fw/toolchain_check.elf
+All checks passed

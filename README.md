@@ -3,7 +3,7 @@
 A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
 assembly.
 
-**Status: Phase 2 of 9. No processor RTL exists yet.** This README separates what is planned from what
+**Status: Phase 2 of 9. The test infrastructure works on Linux. No processor RTL exists yet.** This README separates what is planned from what
 has been built and tested. The [roadmap](docs/roadmap.md) lists every phase and its exit criteria.
 
 ## Planned hardware and software
@@ -136,12 +136,31 @@ make check
 
 The FPGA build and programming commands will be added in Phases 7 and 8.
 
+The commands above were run from a clean clone on Ubuntu 24.04. They have not been run on a Mac yet.
+
+## Results
+
+| Result | Status |
+| --- | --- |
+| Test infrastructure | 10 of 10 self-tests and 3 of 3 example tests pass ([evidence](docs/evidence/simulation/phase-2/README.md)) |
+| Original tests counted toward the 200-test criterion | 0 |
+| Official RISC-V tests | Not yet run |
+| FPGA utilization and timing | Not yet run |
+| Tests on physical hardware | Not yet run |
+
+Placeholders, to be replaced only by real artifacts:
+
+- *Simulation waveforms: Phase 3*
+- *UART terminal output: Phase 6 in simulation, Phase 8 from the board*
+- *Photograph of the programmed board: Phase 8*
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)
 - [Acceptance criteria](docs/acceptance-criteria.md) and [verification plan](docs/verification.md)
 - [Toolchain](docs/toolchain.md) and [roadmap](docs/roadmap.md)
-- [Evidence](docs/evidence/README.md) and phase reviews: [Phase 1](docs/phase-reviews/phase-1.md)
+- [Evidence](docs/evidence/README.md) and phase reviews: [Phase 1](docs/phase-reviews/phase-1.md),
+  [Phase 2](docs/phase-reviews/phase-2.md)
 
 ## Authorship
 

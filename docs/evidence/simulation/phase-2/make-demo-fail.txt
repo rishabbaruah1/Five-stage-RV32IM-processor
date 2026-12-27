@@ -1,0 +1,8 @@
+FAIL         FAULT-MISMATCH     A design bug that breaks saturation is reported as FAIL
+             MISMATCH at 360 ns: count while enabled: got 0x00000000, want 0x0000000f
+
+Verilator 5.054 2026-11-01 rev v5.054, commit 771e82fd7c1e
+0 of 1 tests passed, 1 failed
+Original tests counted toward AC-3: 0
+Results: build/demo-fail/results.csv
+make: *** [Makefile:63: demo-fail] Error 1

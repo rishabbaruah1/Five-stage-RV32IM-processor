@@ -1,0 +1,4 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+INFRA-01,sat_counter,reset,False,PASS,1,,2,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,771e82fd7c1e,True,"Example counter clears on reset, even while enabled"
+INFRA-02,sat_counter,saturate,False,PASS,1,,18,20,0.0,,Verilator 5.054 2026-11-01 rev v5.054,771e82fd7c1e,True,Example counter counts up and holds at its maximum
+INFRA-03,sat_counter,random_enable,False,PASS,3,,600,606,0.01,,Verilator 5.054 2026-11-01 rev v5.054,771e82fd7c1e,True,Example counter matches a separate model under random enables
