@@ -17,6 +17,15 @@ package tb_pkg;
     end
   endfunction
 
+  // Records every signal when the runner asks for it (make wave).
+  function automatic void start_wave();
+    string path;
+    if ($value$plusargs("wave=%s", path)) begin
+      $dumpfile(path);
+      $dumpvars;
+    end
+  endfunction
+
   // +id=<test id> only labels the verdict, so that a saved log names its test.
   task automatic finish_test(input int unsigned cycles);
     string id;

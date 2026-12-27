@@ -74,6 +74,25 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual([i for i, row in rows.items() if row["status"] != "PASS"],
                          ["FAULT-MISMATCH"])
 
+    def test_pending_tests_are_skipped_until_named(self):
+        manifest = json.loads((ROOT / "tb/tests.json").read_text())
+        bad = json.loads((ROOT / "tb/infra/fault_tests.json").read_text())
+        manifest["benches"].update(bad["benches"])
+        manifest["tests"] = manifest["tests"][:1] + [
+            dict(t, pending=True) for t in bad["tests"] if t["id"] == "FAULT-MISMATCH"]
+        path = self.write_manifest(manifest)
+        done, rows = self.run_tests("--manifest", path)
+        self.assertEqual(done.returncode, 0)
+        self.assertNotIn("FAULT-MISMATCH", rows)
+        self.assertIn("1 pending tests were not run", done.stdout)
+        done, rows = self.run_tests("--manifest", path, "--test", "FAULT-MISMATCH")
+        self.assertEqual(done.returncode, 1)
+
+    def test_suite_name_selects_the_whole_suite(self):
+        done, rows = self.run_tests("--test", "INFRA", "--wave")
+        self.assertEqual(sorted(rows), ["INFRA-01", "INFRA-02", "INFRA-03"])
+        self.assertIn("$enddefinitions", (self.dir / "INFRA-01.seed1.vcd").read_text())
+
     def test_seeds_do_not_add_tests(self):
         done, rows = self.run_tests("--test", "INFRA-03")
         self.assertEqual(rows["INFRA-03"]["seeds"], "3")
@@ -106,6 +125,8 @@ class RunnerTest(unittest.TestCase):
         empty = subprocess.run(report + ["docs"], cwd=ROOT, capture_output=True, text=True)
         self.assertIn("No coverable lines", empty.stdout)
         self.assertNotIn("%", empty.stdout)
+        unbuilt = subprocess.run(report + ["tb/infra"], cwd=ROOT, capture_output=True, text=True)
+        self.assertIn("No coverage points: tb/infra/bad_bench_tb.sv", unbuilt.stdout)
 
 
 class InstructionCheckTest(unittest.TestCase):

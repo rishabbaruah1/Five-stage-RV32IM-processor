@@ -70,6 +70,7 @@ module sat_counter_tb;
 
   string case_name;
   initial begin
+    start_wave();
     if (!$value$plusargs("case=%s", case_name)) case_name = "";
     @(negedge clk);
     case (case_name)

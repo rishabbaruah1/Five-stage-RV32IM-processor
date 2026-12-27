@@ -18,7 +18,8 @@ RISCV_PREFIX ?= $(if $(wildcard $(XPACK_BIN)riscv-none-elf-gcc),$(XPACK_BIN),)ri
 help:
 	@echo "make doctor     check that the required tools are installed"
 	@echo "make lint       check all SystemVerilog, warnings are errors"
-	@echo "make test       run the regression suite, or one test with TEST=<id>"
+	@echo "make test       run the regression suite, or one test or suite with TEST=<id>"
+	@echo "make wave       save waveforms for one test or suite, with TEST=<id>"
 	@echo "make coverage   run the regression and report line coverage of rtl/"
 	@echo "make selftest   check that the test tools detect deliberate faults"
 	@echo "make demo-fail  show one deliberate failure; this command must fail"
@@ -45,6 +46,12 @@ lint:
 .PHONY: test
 test:
 	@$(RUN_TESTS) $(if $(TEST),--test $(TEST))
+
+.PHONY: wave
+wave:
+	@test -n "$(TEST)" || { echo "Usage: make wave TEST=U-RF-04"; exit 2; }
+	@$(RUN_TESTS) --test $(TEST) --wave --build-dir build/wave; \
+	  status=$$?; ls build/wave/$(TEST)*.vcd; exit $$status
 
 .PHONY: coverage
 coverage:

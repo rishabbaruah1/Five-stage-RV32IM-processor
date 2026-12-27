@@ -68,6 +68,8 @@ def verilator_args(name, bench, build_dir, args):
         flags += ["--binary", "--Mdir", str(build_dir / name), "-o", "sim"]
     if args.coverage:
         flags.append("--coverage-line")
+    if args.wave:
+        flags.append("--trace-vcd")
     return flags + bench["sources"]
 
 
@@ -80,13 +82,15 @@ def build(verilator, name, bench, build_dir, args):
     return code == 0, log
 
 
-def simulate(binary, test, seed, log, coverage):
+def simulate(binary, test, seed, log, args):
     """Run one seed and return (status, detail, checks, cycles)."""
     command = [str(binary), f"+id={test['id']}", f"+case={test['case']}",
                f"+verilator+seed+{seed}", "+verilator+rand+reset+2"]
-    if coverage:
+    if args.coverage:
         # Older Verilator releases reject this option in a build without coverage.
         command.append(f"+verilator+coverage+file+{log.with_suffix('.dat')}")
+    if args.wave:
+        command.append(f"+wave={log.with_suffix('.vcd')}")
     timeout = test.get("timeout_s", DEFAULT_TIMEOUT_S)
     with log.open("w") as out:
         # A separate process group lets a timeout stop the simulator and anything
@@ -118,7 +122,7 @@ def simulate(binary, test, seed, log, coverage):
     return "PASS", "", checks, cycles
 
 
-def run_test(test, build_result, build_dir, coverage):
+def run_test(test, build_result, build_dir, args):
     """Run every seed of one test. Seeds never add to the number of tests."""
     seeds = test.get("seeds", [1])
     result = {"id": test["id"], "bench": test["bench"], "case": test["case"],
@@ -126,13 +130,16 @@ def run_test(test, build_result, build_dir, coverage):
               "failed_seed": "", "checks": 0, "cycles": 0, "seconds": 0.0, "detail": ""}
     built, build_log = build_result
     if not built:
-        result.update(status="BUILD_ERROR", detail=f"see {build_log.relative_to(ROOT)}")
+        first = re.search(r"^%(?:Error|Warning).*$", build_log.read_text(errors="replace"),
+                          re.MULTILINE)
+        detail = f"{first.group(0)}\n{'':13}" if first else ""
+        result.update(status="BUILD_ERROR", detail=f"{detail}see {build_log.relative_to(ROOT)}")
         return result
     start = time.monotonic()
     for seed in seeds:
         log = build_dir / f"{test['id']}.seed{seed}.log"
         status, detail, checks, cycles = simulate(build_dir / test["bench"] / "sim", test, seed,
-                                                  log, coverage)
+                                                  log, args)
         result["checks"] += checks
         result["cycles"] += cycles
         result.update(status=status, detail=detail)
@@ -161,10 +168,12 @@ def provenance(verilator):
 def main():
     parser = argparse.ArgumentParser(description="Build and run self-checking tests.")
     parser.add_argument("--manifest", default="tb/tests.json")
-    parser.add_argument("--test", action="append", metavar="ID", help="run only this test")
+    parser.add_argument("--test", action="append", metavar="ID",
+                        help="run this test, or a whole suite such as U-ALU, even if pending")
     parser.add_argument("--build-dir", default="build/sim")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--coverage", action="store_true", help="also save line coverage data")
+    parser.add_argument("--wave", action="store_true", help="also save VCD waveforms")
     parser.add_argument("--lint-only", action="store_true", help="check sources, run nothing")
     args = parser.parse_args()
 
@@ -174,12 +183,22 @@ def main():
         print(f"Manifest error: {error}", file=sys.stderr)
         return 2
     tests = manifest["tests"]
+    pending = 0
     if args.test:
-        unknown = set(args.test) - {test["id"] for test in tests}
-        if unknown:
-            print(f"Unknown test ID: {', '.join(sorted(unknown))}", file=sys.stderr)
-            return 2
-        tests = [test for test in tests if test["id"] in args.test]
+        chosen = []
+        for name in args.test:
+            matches = [test for test in tests
+                       if test["id"] == name or test["id"].startswith(name + "-")]
+            if not matches:
+                print(f"Unknown test or suite: {name}", file=sys.stderr)
+                return 2
+            chosen += [test for test in matches if test not in chosen]
+        tests = chosen
+    else:
+        # Pending tests wait for a module that is still being written. They are
+        # reported, never counted as passes, and run when named with --test.
+        pending = sum(test.get("pending", False) for test in tests)
+        tests = [test for test in tests if not test.get("pending", False)]
 
     verilator = os.environ.get("VERILATOR", "verilator")
     build_dir = ROOT / args.build_dir
@@ -202,14 +221,17 @@ def main():
                     print(log.read_text(errors="replace"))
             return 0 if all(ok for ok, _ in builds.values()) else 1
         results = list(pool.map(
-            lambda test: run_test(test, builds[test["bench"]], build_dir, args.coverage),
+            lambda test: run_test(test, builds[test["bench"]], build_dir, args),
             tests))
 
+    previous_detail = ""
     for result in results:
         result.update(info)
         print(f"{result['status']:11}  {result['id']:17}  {result['purpose']}")
-        if result["detail"]:
+        # One build error affects every test of that bench, so show it once.
+        if result["detail"] and result["detail"] != previous_detail:
             print(f"{'':13}{result['detail']}")
+        previous_detail = result["detail"]
     with (build_dir / "results.csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, CSV_FIELDS)
         writer.writeheader()
@@ -220,6 +242,8 @@ def main():
     print(f"\n{info['verilator']}, commit {info['git_commit']}"
           f"{'' if info['git_clean'] is True else ' with uncommitted changes'}")
     print(f"{passed} of {len(results)} tests passed, {len(results) - passed} failed")
+    if pending:
+        print(f"{pending} pending tests were not run")
     print(f"Original tests counted toward AC-3: {counted}")
     print(f"Results: {(build_dir / 'results.csv').relative_to(ROOT)}")
     return 0 if passed == len(results) else 1

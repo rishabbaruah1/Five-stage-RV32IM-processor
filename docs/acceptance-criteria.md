@@ -47,7 +47,8 @@ A test counts once if all of these hold:
 
 These never add to the count: repeated runs, extra random seeds, repeats on the netlist or board,
 official tests, tests of the test runner, and tests under `tb/infra/`. `tb/tests.json` marks each test
-as counted or not. The runner rejects duplicate IDs and purposes, and prints both totals. Rule 2
+as counted or not. Tests marked `pending` wait for an unfinished module; they are skipped and never
+count as passes. The runner rejects duplicate IDs and purposes, and prints both totals. Rule 2
 needs human judgment, so it is checked in review.
 
 ## AC-5: coverage method
@@ -55,6 +56,8 @@ needs human judgment, so it is checked in review.
 - **Tool:** Verilator line coverage, collected from the regression run and merged across all tests.
 - **Formula:** covered lines / coverable lines, over `rtl/**/*.sv`. A coverable line is one that
   Verilator gives a coverage point. It is covered if any test executes it at least once.
+- **Unbuilt files:** `make coverage` lists every `rtl/` file with no coverage points, so a module that no
+  test compiles cannot silently raise the percentage.
 - **Not included:** testbenches, `tb/infra/`, third-party code, and board files under `fpga/`. The
   board files contain vendor primitives that Verilator cannot simulate.
 - **Exclusions inside `rtl/`:** only through `// verilator coverage_off`, and each one must be listed

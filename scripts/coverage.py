@@ -46,6 +46,12 @@ def main():
     scope = (ROOT / args.scope).resolve()
     hits = read_line_hits(merged, scope)
     total = sum(len(lines) for lines in hits.values())
+    files = [scope] if scope.is_file() else sorted(scope.rglob("*.sv"))
+    # A file that no test compiled would otherwise vanish and inflate the result.
+    for path in files:
+        if str(path.relative_to(ROOT)) not in hits:
+            print(f"No coverage points: {path.relative_to(ROOT)} "
+                  "(not built by any test, or has no coverable lines)")
     if total == 0:
         # Never print a percentage here: 0 of 0 lines is not 100%.
         print(f"No coverable lines in {args.scope}, so there is no coverage to report")
@@ -58,7 +64,6 @@ def main():
               + (f", missed {missed}" if missed else ""))
     print(f"Line coverage of {args.scope}: {covered} of {total} = {100 * covered / total:.1f}%")
 
-    files = [scope] if scope.is_file() else sorted(scope.rglob("*.sv"))
     for path in files:
         for number, text in enumerate(path.read_text().splitlines(), 1):
             if "coverage_off" in text:
