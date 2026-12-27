@@ -22,21 +22,25 @@ INSTRUCTION = re.compile(r"^\s*([0-9a-f]+):\t([0-9a-f]+)\s*\t(\S+)", re.MULTILIN
 
 def main():
     parser = argparse.ArgumentParser(description="Reject instructions outside the core's ISA.")
-    parser.add_argument("elf")
+    parser.add_argument("elf", nargs="+")
     parser.add_argument("--objdump", default="riscv-none-elf-objdump")
     args = parser.parse_args()
 
-    listing = subprocess.run([args.objdump, "-d", "-M", "no-aliases,numeric", args.elf],
-                             capture_output=True, text=True, check=True).stdout
-    found = INSTRUCTION.findall(listing)
-    if not found:
-        print(f"{args.elf}: no instructions found", file=sys.stderr)
-        return 1
-    bad = [(address, name) for address, _, name in found if name not in SUPPORTED]
-    for address, name in bad[:10]:
-        print(f"0x{address}: '{name}' is not supported", file=sys.stderr)
-    print(f"{args.elf}: {len(found)} instructions, {len(bad)} unsupported")
-    return 1 if bad else 0
+    total, total_bad = 0, 0
+    for elf in args.elf:
+        listing = subprocess.run([args.objdump, "-d", "-M", "no-aliases,numeric", elf],
+                                 capture_output=True, text=True, check=True).stdout
+        found = INSTRUCTION.findall(listing)
+        if not found:
+            print(f"{elf}: no instructions found", file=sys.stderr)
+            return 1
+        bad = [(address, name) for address, _, name in found if name not in SUPPORTED]
+        for address, name in bad[:10]:
+            print(f"{elf}: 0x{address}: '{name}' is not supported", file=sys.stderr)
+        total += len(found)
+        total_bad += len(bad)
+    print(f"{len(args.elf)} programs: {total} instructions, {total_bad} unsupported")
+    return 1 if total_bad else 0
 
 
 if __name__ == "__main__":

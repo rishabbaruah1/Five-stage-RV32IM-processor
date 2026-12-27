@@ -55,6 +55,15 @@
     "uart": {
       "top": "uart_tb",
       "sources": ["rtl/common/synchronizer.sv", "rtl/common/fifo.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "tb/lib/tb_pkg.sv", "tb/lib/apb_driver.sv", "tb/lib/uart_model.sv", "tb/unit/uart_tb.sv"]
+    },
+    "soc": {
+      "top": "soc_tb",
+      "sources": ["rtl/common/rv32_pkg.sv", "rtl/soc/soc_pkg.sv", "rtl/common/synchronizer.sv", "rtl/common/fifo.sv", "rtl/core/decoder.sv", "rtl/core/regfile.sv", "rtl/core/alu.sv", "rtl/core/lsu.sv", "rtl/core/csr.sv", "rtl/core/rv32_core.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "rtl/periph/gpio.sv", "rtl/periph/timer.sv", "rtl/periph/intc.sv", "rtl/periph/sysinfo.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/soc_bus.sv", "rtl/soc/soc_top.sv", "tb/lib/tb_pkg.sv", "tb/lib/uart_model.sv", "tb/soc/soc_tb.sv"]
+    },
+    "soc_slow_clock": {
+      "top": "soc_tb",
+      "params": {"CLK_HZ": 1843200},
+      "sources": ["rtl/common/rv32_pkg.sv", "rtl/soc/soc_pkg.sv", "rtl/common/synchronizer.sv", "rtl/common/fifo.sv", "rtl/core/decoder.sv", "rtl/core/regfile.sv", "rtl/core/alu.sv", "rtl/core/lsu.sv", "rtl/core/csr.sv", "rtl/core/rv32_core.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "rtl/periph/gpio.sv", "rtl/periph/timer.sv", "rtl/periph/intc.sv", "rtl/periph/sysinfo.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/soc_bus.sv", "rtl/soc/soc_top.sv", "tb/lib/tb_pkg.sv", "tb/lib/uart_model.sv", "tb/soc/soc_tb.sv"]
     }
   },
   "tests": [
@@ -459,6 +468,50 @@
     {"id": "U-UART-23", "bench": "uart", "case": "flag_clear", "counted": true,
      "purpose": "Error flags are cleared only by writing one to them"},
     {"id": "U-UART-24", "bench": "uart", "case": "full_duplex", "counted": true, "seeds": [1, 2, 3],
-     "purpose": "Simultaneous random traffic in both directions is correct"}
+     "purpose": "Simultaneous random traffic in both directions is correct"},
+    {"id": "S-SOC-01", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/startup"], "timeout_s": 300,
+     "purpose": "Startup code prepares data and stacks, also on a restart without reloading"},
+    {"id": "S-SOC-02", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/memory"], "timeout_s": 300,
+     "purpose": "A march test finds no fault in all RAM behind the program"},
+    {"id": "S-SOC-03", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/faults"], "timeout_s": 300,
+     "purpose": "Illegal accesses across the whole memory map raise the documented exceptions"},
+    {"id": "S-SOC-04", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/stack_overflow"], "timeout_s": 300,
+     "purpose": "A stack overflow is caught and handled on the separate trap stack"},
+    {"id": "S-SOC-05", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/registers"], "timeout_s": 300,
+     "purpose": "Interrupts at 200 different points never change a computation"},
+    {"id": "S-SOC-06", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/ticks"], "timeout_s": 300,
+     "purpose": "The periodic tick has no drift and delays have the right length"},
+    {"id": "S-SOC-07", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/sleep"], "timeout_s": 300,
+     "purpose": "WFI sleeps until an interrupt, with and without a handler call"},
+    {"id": "S-SOC-08", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/uart_polled"], "timeout_s": 300,
+     "purpose": "The polled UART driver passes all byte values and reports an overrun"},
+    {"id": "S-SOC-09", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/uart_interrupt"], "timeout_s": 300,
+     "purpose": "The buffered UART driver moves 1,000 bytes without loss"},
+    {"id": "S-SOC-10", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/interrupts"], "timeout_s": 300,
+     "purpose": "Overlapping timer, software and UART interrupts are all handled"},
+    {"id": "S-SOC-11", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/code_in_ram"], "timeout_s": 300,
+     "purpose": "Newly written code runs after FENCE.I"},
+    {"id": "S-SOC-12", "bench": "soc", "case": "run", "counted": true, "plusargs": ["image=build/fw/tests/cycles"], "timeout_s": 300,
+     "purpose": "Each instruction type takes its documented number of cycles"},
+    {"id": "S-SOC-13", "bench": "soc", "case": "hello", "counted": true, "plusargs": ["image=build/fw/apps/hello"], "timeout_s": 300,
+     "purpose": "The hello program prints its text at 115,200 baud"},
+    {"id": "S-SOC-14", "bench": "soc", "case": "echo", "counted": true, "plusargs": ["image=build/fw/apps/echo"], "timeout_s": 300,
+     "purpose": "The echo program returns 300 bytes sent without a pause"},
+    {"id": "S-SOC-15", "bench": "soc", "case": "selftest", "counted": true, "plusargs": ["image=build/fw/apps/selftest"], "timeout_s": 300,
+     "purpose": "The built-in self-test passes and shows it on the LEDs"},
+    {"id": "S-SOC-16", "bench": "soc", "case": "loader", "counted": true, "plusargs": ["image=build/fw/apps/hello"], "timeout_s": 300,
+     "purpose": "The boot loader receives a program over the UART and starts it"},
+    {"id": "S-SOC-17", "bench": "soc_slow_clock", "case": "monitor", "counted": true, "plusargs": ["image=build/fw/apps/monitor"], "timeout_s": 300,
+     "purpose": "Monitor commands read, write and survive bad addresses"},
+    {"id": "S-SOC-18", "bench": "soc_slow_clock", "case": "buttons", "counted": true, "plusargs": ["image=build/fw/apps/buttons"], "timeout_s": 300,
+     "purpose": "A bouncing button is reported once per press and release"},
+    {"id": "S-SOC-19", "bench": "soc_slow_clock", "case": "blink", "counted": true, "plusargs": ["image=build/fw/apps/blink"], "timeout_s": 300,
+     "purpose": "The LED count advances every 125 ms"},
+    {"id": "S-SOC-20", "bench": "soc_slow_clock", "case": "loader_errors", "counted": true, "plusargs": ["image=build/fw/apps/hello"], "timeout_s": 300,
+     "purpose": "The boot loader refuses bad frames and then accepts a good one"},
+    {"id": "S-SOC-21", "bench": "soc_slow_clock", "case": "reset", "counted": true, "plusargs": ["image=build/fw/apps/monitor"], "timeout_s": 300,
+     "purpose": "Twenty resets at random times each restart the program"},
+    {"id": "S-SOC-22", "bench": "soc_slow_clock", "case": "crash", "counted": true, "plusargs": ["image=build/fw/tests/crash"], "timeout_s": 300,
+     "purpose": "An unexpected exception prints its cause and stops the program"}
   ]
 }

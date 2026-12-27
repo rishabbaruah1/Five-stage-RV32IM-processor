@@ -44,19 +44,27 @@ RUN_TESTS := VERILATOR="$(VERILATOR)" $(PYTHON) scripts/run_tests.py
 lint:
 	@$(RUN_TESTS) --lint-only --build-dir build/lint
 
+# Firmware programs: applications, system tests and the boot ROM
+FW_APPS   := $(patsubst fw/apps/%.c,build/fw/apps/%,$(wildcard fw/apps/*.c))
+FW_TESTS  := $(patsubst fw/tests/%.c,build/fw/tests/%,$(filter-out %/test.c,$(wildcard fw/tests/*.c)))
+FW_LIB    := $(patsubst fw/lib/%,build/fw/lib/%.o,$(filter-out fw/lib/start.S,$(wildcard fw/lib/*.c fw/lib/*.S)))
+FW_BOOT   := $(addprefix build/fw/,boot/start.S.o boot/main.c.o lib/uart.c.o lib/print.c.o \
+               lib/timer.c.o lib/trap.c.o lib/crc32.c.o)
+FW_CHECK  := build/fw/toolchain_check/toolchain_check
+FW_IMAGES := $(FW_APPS) $(FW_TESTS)
+
 # Programs that run on the core testbench, one .S file each
 CORE_PROGRAMS := $(patsubst tb/core/%.S,build/programs/%.hex,$(wildcard tb/core/isa/*.S tb/core/trap/*.S))
 
 .PHONY: programs
-programs: $(CORE_PROGRAMS)
+programs: $(CORE_PROGRAMS) build/fw/boot/boot.hex $(FW_IMAGES:=.hex) $(FW_IMAGES:=.bin)
 
 build/programs/%.elf: tb/core/%.S tb/core/test_macros.h tb/core/test.ld
 	@mkdir -p $(dir $@)
 	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -Itb/core -T tb/core/test.ld $< -o $@
 
-build/%.hex: build/%.elf
-	@$(RISCV_PREFIX)objcopy -O binary $< build/$*.bin
-	@$(PYTHON) scripts/bin2hex.py build/$*.bin $@
+build/%.hex: build/%.bin scripts/bin2hex.py
+	@$(PYTHON) scripts/bin2hex.py $< $@
 
 # Keep the .elf files: they are needed to disassemble a failing program.
 .SECONDARY:
@@ -105,18 +113,44 @@ FW_CFLAGS := -march=rv32i_zicsr_zifencei -mabi=ilp32 -mstrict-align \
 # Code and data share one RAM and there is no memory protection, so a segment
 # that is both writable and executable is expected.
 FW_LDFLAGS := -nostdlib -Wl,--no-warn-rwx-segments
-FW_SRC    := fw/toolchain_check
-FW_ELF    := build/fw/toolchain_check.elf
+FW_LIBS   := -Wl,--gc-sections -lgcc
+FW_CC     := $(RISCV_PREFIX)gcc $(FW_CFLAGS) -ffunction-sections -fdata-sections -MMD -Ifw/lib
+
+# Byte offset of a program inside the RAM, see fw/lib/soc.ld
+IMAGE_OFFSET := 0x2000
 
 .PHONY: fw
-fw: $(FW_ELF)
-	@$(PYTHON) scripts/check_rv32i.py $(FW_ELF) --objdump $(RISCV_PREFIX)objdump
-	@$(RISCV_PREFIX)size $(FW_ELF)
+fw: build/fw/boot/boot.hex $(FW_IMAGES:=.hex) $(FW_IMAGES:=.bin) $(FW_CHECK).elf
+	@$(PYTHON) scripts/check_rv32i.py --objdump $(RISCV_PREFIX)objdump $(filter %.elf,$^) \
+	  build/fw/boot/boot.elf $(FW_IMAGES:=.elf)
+	@$(RISCV_PREFIX)size build/fw/boot/boot.elf $(FW_APPS:=.elf)
 
-$(FW_ELF): $(FW_SRC)/start.S $(FW_SRC)/main.c $(FW_SRC)/link.ld Makefile
+build/fw/%.o: fw/%
 	@mkdir -p $(dir $@)
-	$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T $(FW_SRC)/link.ld \
-	  $(FW_SRC)/start.S $(FW_SRC)/main.c -lgcc -o $@
+	@$(FW_CC) -c $< -o $@
+
+$(FW_APPS:=.elf): build/fw/%.elf: build/fw/%.c.o build/fw/lib/start.S.o $(FW_LIB) fw/lib/soc.ld
+	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T fw/lib/soc.ld $(filter %.o,$^) $(FW_LIBS) -o $@
+
+$(FW_TESTS:=.elf): build/fw/%.elf: build/fw/%.c.o build/fw/tests/test.c.o build/fw/lib/start.S.o \
+                                   $(FW_LIB) fw/lib/soc.ld
+	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T fw/lib/soc.ld $(filter %.o,$^) $(FW_LIBS) -o $@
+
+$(FW_IMAGES:=.hex): %.hex: %.bin scripts/bin2hex.py
+	@$(PYTHON) scripts/bin2hex.py $< $@ --offset $(IMAGE_OFFSET)
+
+build/fw/boot/boot.elf: $(FW_BOOT) fw/boot/boot.ld
+	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T fw/boot/boot.ld $(FW_BOOT) $(FW_LIBS) -o $@
+
+$(FW_CHECK).elf: build/fw/toolchain_check/start.S.o build/fw/toolchain_check/main.c.o \
+                 fw/toolchain_check/link.ld
+	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T fw/toolchain_check/link.ld \
+	  $(filter %.o,$^) $(FW_LIBS) -o $@
+
+build/%.bin: build/%.elf
+	@$(RISCV_PREFIX)objcopy -O binary $< $@
+
+-include $(wildcard build/fw/*/*.d)
 
 .PHONY: clean
 clean:

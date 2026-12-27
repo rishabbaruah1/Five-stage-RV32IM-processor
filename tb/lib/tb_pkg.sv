@@ -47,7 +47,8 @@ package tb_pkg;
   task automatic finish_test(input int unsigned cycles);
     string id;
     if (!$value$plusargs("id=%s", id)) id = "unknown";
-    $display("TB_RESULT id=%s verdict=%s checks=%0d errors=%0d cycles=%0d", id,
+    // The new line ends whatever text the program printed last.
+    $display("\nTB_RESULT id=%s verdict=%s checks=%0d errors=%0d cycles=%0d", id,
              (errors == 0) ? "PASS" : "FAIL", checks, errors, cycles);
     $finish;
   endtask
