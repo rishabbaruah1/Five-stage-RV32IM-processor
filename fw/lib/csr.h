@@ -36,4 +36,8 @@ static inline void wait_for_interrupt(void)
     __asm__ volatile("wfi" : : : "memory");
 }
 
+/* Ends the program (start.S): back to the boot loader if switch 7 is on, otherwise
+ * stop. Returning from main does the same. */
+void __attribute__((noreturn)) program_end(void);
+
 #endif

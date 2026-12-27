@@ -22,9 +22,7 @@ static void __attribute__((noreturn)) report_and_stop(uint32_t cause)
     print_text("\n");
     uart_flush();
     INFO_TEST = 0xFFFFFFFFu;
-    for (;;) {
-        wait_for_interrupt();
-    }
+    program_end();
 }
 
 static void call_handler(enum irq_source source, uint32_t cause)

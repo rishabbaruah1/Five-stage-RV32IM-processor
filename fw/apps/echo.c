@@ -1,6 +1,6 @@
 /* Returns every received byte. After a second of silence it reports how many
- * bytes it returned and which errors the UART saw, for the soak test. */
-#include "csr.h"
+ * bytes it returned and which errors the UART saw. A break (the line held low)
+ * ends the program. Used by the soak test. */
 #include "print.h"
 #include "soc.h"
 #include "timer.h"
@@ -8,6 +8,17 @@
 #include "uart.h"
 
 #define SILENCE_US 1000000u
+
+static void report(uint32_t count, uint32_t errors)
+{
+    print_text("\nechoed=");
+    print_decimal(count);
+    print_text(" dropped=");
+    print_decimal(uart_buffered_dropped());
+    print_text(" uart_errors=");
+    print_hex(errors);
+    print_text("\n");
+}
 
 int main(void)
 {
@@ -27,15 +38,12 @@ int main(void)
             }
             count++;
             last_byte_time = TIMER_MTIME_LO;
+        } else if (UART_STATUS & UART_STATUS_FRAME) {
+            report(count, uart_take_errors());
+            uart_flush();
+            return 0;
         } else if (count != 0 && TIMER_MTIME_LO - last_byte_time > silence) {
-            uint32_t errors = uart_take_errors();
-            print_text("\nechoed=");
-            print_decimal(count);
-            print_text(" dropped=");
-            print_decimal(uart_buffered_dropped());
-            print_text(" uart_errors=");
-            print_hex(errors);
-            print_text("\n");
+            report(count, uart_take_errors());
             count = 0;
         }
     }

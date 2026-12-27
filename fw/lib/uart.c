@@ -8,6 +8,11 @@ void uart_init(uint32_t baud)
     UART_CTRL = 0;
     UART_BAUDDIV = (INFO_CLK_HZ + baud / 2) / baud;
     UART_CTRL = UART_CTRL_TX_ENABLE | UART_CTRL_RX_ENABLE;
+    /* Forget bytes and errors from an earlier program. */
+    uint8_t byte;
+    while (uart_try_get(&byte)) {
+    }
+    uart_take_errors();
 }
 
 void uart_put(uint8_t byte)

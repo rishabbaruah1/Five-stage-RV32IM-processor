@@ -159,11 +159,15 @@ int main(void)
         case 'i':
             command_info();
             break;
+        case 'q':
+            uart_flush();
+            return 0;
         default:
             print_text("r ADDRESS [COUNT]  read words\n"
                        "w ADDRESS VALUE    write a word\n"
                        "t                  timer value\n"
                        "i                  system information\n"
+                       "q                  quit to the boot loader\n"
                        "All numbers are hexadecimal.\n");
             break;
         }
