@@ -3,7 +3,8 @@
 A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
 assembly.
 
-**Status: Phase 2 of 9. The test infrastructure works on Linux. No processor RTL exists yet.** This README separates what is planned from what
+**Status: Phase 3 of 9. The test infrastructure works on macOS and Linux. No processor RTL is finished
+yet.** This README separates what is planned from what
 has been built and tested. The [roadmap](docs/roadmap.md) lists every phase and its exit criteria.
 
 ## Planned hardware and software
@@ -136,13 +137,14 @@ make check
 
 The FPGA build and programming commands will be added in Phases 7 and 8.
 
-The commands above were run from a clean clone on Ubuntu 24.04. They have not been run on a Mac yet.
+The commands above were run from a clean clone on Ubuntu 24.04. `make check` was also run on an Apple
+silicon Mac with macOS 15.5. GitHub Actions has not run yet.
 
 ## Results
 
 | Result | Status |
 | --- | --- |
-| Test infrastructure | 10 of 10 self-tests and 3 of 3 example tests pass ([evidence](docs/evidence/simulation/phase-2/README.md)) |
+| Test infrastructure | 10 of 10 self-tests and 3 of 3 example tests pass on [Linux](docs/evidence/simulation/phase-2/README.md) and [macOS](docs/evidence/simulation/phase-2/macos-check.md) |
 | Original tests counted toward the 200-test criterion | 0 |
 | Official RISC-V tests | Not yet run |
 | FPGA utilization and timing | Not yet run |

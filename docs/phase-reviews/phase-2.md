@@ -1,7 +1,7 @@
 # Phase 2 review: repository and test infrastructure
 
-**State:** ready for review, with one exit criterion still open. Everything passes on Linux, but the
-checks have not run on the Mac or in GitHub Actions.
+**State:** approved on December 26, 2026. `make check` passes on Linux and on the project owner's Apple
+silicon Mac. One part of the exit criteria is still open: the GitHub Actions workflow has not run.
 
 ## Completed
 
@@ -60,7 +60,7 @@ None of the current tests count toward AC-3.
 
 ## Remaining limitations
 
-- `make check` has not been run on macOS, or with the Make 3.81 and Bash 3.2 that macOS ships.
+- The macOS result is a reported summary; its raw log and Make and Bash versions were not recorded.
 - The CI workflow has been checked for syntax only.
 - Rule 2 of the AC-3 counting method, that each test checks something new, relies on human review.
 - A one-line `if` can count as covered even if its body never runs. RTL will put bodies on their own line.

@@ -1,5 +1,7 @@
 # Phase 2 evidence: test infrastructure
 
+This page covers the Linux run. The [macOS run](macos-check.md) of `make check` also passed.
+
 - **Label:** Simulated
 - **Commit:** `771e82f`, from a clean clone
 - **Machine:** Ubuntu 24.04, x86-64
@@ -15,5 +17,5 @@
 Make returns 2 when a command it runs fails; the test runner itself returned 1. The logs are unedited
 except that home and clone folder paths were shortened.
 
-These results are about the test tools. No SoC hardware was simulated, because none exists yet. The
-same commands have not been run on a Mac or in GitHub Actions.
+These results are about the test tools. No SoC hardware was simulated, because none exists yet.
+GitHub Actions has not run.
