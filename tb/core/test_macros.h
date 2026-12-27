@@ -83,3 +83,63 @@ fail:                           \
     op   a1, a2, 14f;           \
     li   a0, 1;                 \
 14: CHECK(a0, 1)
+
+/* Compare two registers and count the comparison. */
+#define CHECK_REGS(reg1, reg2)  \
+    addi gp, gp, 1;             \
+    bne  reg1, reg2, fail;      \
+    sw   zero, 4(s0)
+
+/* ---- Traps ----------------------------------------------------------------
+ *
+ * trap_handler records each trap: s2 = mcause, s3 = mepc, s4 = mtval,
+ * s5 = mstatus inside the handler, s6 = number of traps since the last check.
+ * After an exception it skips the instruction, or returns to s7 if that is not
+ * zero. After an interrupt it clears all request lines and resumes. */
+
+#define CAUSE_SOFTWARE 0x80000003
+#define CAUSE_TIMER    0x80000007
+#define CAUSE_EXTERNAL 0x8000000B
+#define IRQ_SOFTWARE   0x008
+#define IRQ_TIMER      0x080
+#define IRQ_EXTERNAL   0x800
+#define MSTATUS_MIE    0x8
+
+#define TRAP_TEST_BEGIN         \
+    TEST_BEGIN;                 \
+    li   s6, 0;                 \
+    li   s7, 0;                 \
+    la   t0, trap_handler;      \
+    csrw mtvec, t0
+
+#define ENABLE_INTERRUPTS(mask) \
+    li   t0, mask;              \
+    csrw mie, t0;               \
+    csrsi mstatus, MSTATUS_MIE
+
+#define CHECK_TRAP(cause, epc_label, value) \
+    CHECK(s6, 1);               \
+    li   s6, 0;                 \
+    CHECK(s2, cause);           \
+    la   t5, epc_label;         \
+    CHECK_REGS(s3, t5);         \
+    CHECK(s4, value)
+
+#define TRAP_HANDLER            \
+    .balign 4;                  \
+trap_handler:                   \
+    csrr s2, mcause;            \
+    csrr s3, mepc;              \
+    csrr s4, mtval;             \
+    csrr s5, mstatus;           \
+    addi s6, s6, 1;             \
+    bltz s2, 91f;               \
+    addi s8, s3, 4;             \
+    beqz s7, 90f;               \
+    mv   s8, s7;                \
+    li   s7, 0;                 \
+90: csrw mepc, s8;              \
+    mret;                       \
+91: sw   zero, 8(s0);           \
+    lw   zero, 0x14(s0);        \
+    mret

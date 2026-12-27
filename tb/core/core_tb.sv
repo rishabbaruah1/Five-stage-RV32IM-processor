@@ -3,6 +3,12 @@
 // The program checks itself and reports through these registers:
 //   0xF000_0000  end the test: 1 = pass, (n * 2) + 1 = check n failed
 //   0xF000_0004  count one successful comparison
+//   0xF000_0008  drive the interrupt lines, using the bit positions of mip
+//   0xF000_000C  set lines after a delay: bits 31:16 = cycles, 15:0 = lines
+//   0xF000_0010  read: returns a value that increases by one with every read
+//   0xF000_0014  read: longest interrupt latency seen so far (AC-13)
+//
+// Any other address outside the RAM answers with an error.
 //
 // +waits=N adds up to N random wait cycles to every data access.
 module core_tb;
@@ -13,12 +19,17 @@ module core_tb;
   localparam int unsigned RAM_WORDS = 1 << 19;  // 2 MiB; official tests need more than the SoC has
   localparam logic [31:0] REG_EXIT = 32'hF000_0000;
   localparam logic [31:0] REG_CHECK = 32'hF000_0004;
+  localparam logic [31:0] REG_IRQ = 32'hF000_0008;
+  localparam logic [31:0] REG_IRQ_DELAY = 32'hF000_000C;
+  localparam logic [31:0] REG_COUNTER = 32'hF000_0010;
+  localparam logic [31:0] REG_LATENCY = 32'hF000_0014;
 
   logic        clk, rst;
-  logic        imem_en, dmem_req, dmem_we, dmem_ready;
+  logic        imem_en, imem_err, dmem_req, dmem_we, dmem_ready, dmem_err;
   logic [31:0] imem_addr, imem_rdata, dmem_addr, dmem_wdata, dmem_rdata;
   logic [3:0]  dmem_be;
   logic [31:0] ram[RAM_WORDS];
+  logic [15:0] irq_lines;
 
   initial begin
     clk = 1'b0;
@@ -27,9 +38,10 @@ module core_tb;
 
   rv32_core #(.RESET_PC(RAM_BASE)) dut (
       .clk_i(clk), .rst_i(rst), .imem_en_o(imem_en), .imem_addr_o(imem_addr),
-      .imem_rdata_i(imem_rdata), .dmem_req_o(dmem_req), .dmem_we_o(dmem_we), .dmem_be_o(dmem_be),
+      .imem_rdata_i(imem_rdata), .imem_err_i(imem_err), .dmem_req_o(dmem_req), .dmem_we_o(dmem_we), .dmem_be_o(dmem_be),
       .dmem_addr_o(dmem_addr), .dmem_wdata_o(dmem_wdata), .dmem_ready_i(dmem_ready),
-      .dmem_rdata_i(dmem_rdata)
+      .dmem_err_i(dmem_err), .dmem_rdata_i(dmem_rdata), .irq_external_i(irq_lines[11]),
+      .irq_software_i(irq_lines[3]), .irq_timer_i(irq_lines[7])
   );
 
   function automatic logic in_ram(input logic [31:0] addr);
@@ -41,19 +53,56 @@ module core_tb;
   endfunction
 
   always_ff @(posedge clk) begin
-    if (imem_en) imem_rdata <= in_ram(imem_addr) ? ram[index(imem_addr)] : 32'h0;
+    if (imem_en) begin
+      imem_rdata <= in_ram(imem_addr) ? ram[index(imem_addr)] : $urandom;
+      imem_err   <= !in_ram(imem_addr);
+    end
   end
 
-  int unsigned max_waits, waits_left;
+  // Interrupt latency as defined for AC-13: from the first edge where the
+  // pending, enable and global enable bits are all 1 to the first edge where the
+  // handler's first instruction is in the execute stage. Only interrupts that
+  // arrive with the bus idle and outside WFI count.
+  int unsigned latency, max_latency;
+  logic        measuring;
+  always_ff @(posedge clk) begin
+    if (rst) begin
+      measuring   <= 1'b0;
+      max_latency <= 0;
+    end else if (!measuring) begin
+      if (dut.csr_irq && !dmem_req && !dut.dec.wfi) begin
+        measuring <= 1'b1;
+        latency   <= 1;
+      end
+    end else begin
+      latency <= latency + 1;
+      if (dut.ex_valid && dut.ex_pc == dut.mtvec) begin
+        measuring <= 1'b0;
+        if (latency > max_latency) max_latency <= latency;
+      end
+    end
+  end
+
+  int unsigned max_waits, waits_left, read_count, irq_delay;
+  logic [15:0] irq_delayed_lines;
   always_ff @(posedge clk) begin
     dmem_ready <= 1'b0;
+    if (irq_delay != 0) begin
+      irq_delay <= irq_delay - 1;
+      if (irq_delay == 1) irq_lines <= irq_lines | irq_delayed_lines;
+    end
     if (rst) begin
       waits_left <= 0;
+      read_count <= 0;
+      irq_delay  <= 0;
+      irq_lines  <= '0;
     end else if (dmem_req && !dmem_ready) begin
       if (waits_left != 0) begin
         waits_left <= waits_left - 1;
       end else begin
         dmem_ready <= 1'b1;
+        dmem_err   <= 1'b0;
+        dmem_rdata <= $urandom;  // only reads of valid addresses may be used
         waits_left <= $urandom_range(max_waits);
         if (in_ram(dmem_addr)) begin
           dmem_rdata <= ram[index(dmem_addr)];
@@ -66,10 +115,20 @@ module core_tb;
           if (dmem_wdata != 32'd1) begin
             report_error($sformatf("program check %0d failed", dmem_wdata >> 1));
           end
+          if (max_latency != 0) $display("Longest interrupt latency: %0d cycles", max_latency);
           finish_test(32'($time / CLK_PERIOD));
+        end else if (dmem_we && dmem_addr == REG_IRQ) begin
+          irq_lines <= dmem_wdata[15:0];
+        end else if (dmem_we && dmem_addr == REG_IRQ_DELAY) begin
+          irq_delay         <= 32'(dmem_wdata[31:16]);
+          irq_delayed_lines <= dmem_wdata[15:0];
+        end else if (!dmem_we && dmem_addr == REG_COUNTER) begin
+          dmem_rdata <= read_count;
+          read_count <= read_count + 1;
+        end else if (!dmem_we && dmem_addr == REG_LATENCY) begin
+          dmem_rdata <= max_latency;
         end else begin
-          report_error($sformatf("access to unmapped address 0x%08x", dmem_addr));
-          finish_test(32'($time / CLK_PERIOD));
+          dmem_err <= 1'b1;
         end
       end
     end

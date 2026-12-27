@@ -6,7 +6,10 @@
 // Each instruction reads and writes registers in the same stage, so there are
 // no register data hazards and no forwarding. What remains:
 //   Stall  a load or store holds both stages until the bus answers.
-//   Flush  a taken branch or jump discards the one instruction being fetched.
+//   Flush  a taken branch, jump or trap discards the one instruction being fetched.
+//
+// Traps are precise. An instruction that traps changes no register or memory,
+// and because instructions execute one at a time, all earlier ones are complete.
 //
 // The redirect target is registered in fetch_pc instead of driving the memory
 // address directly. That costs one cycle per taken branch and keeps the memory
@@ -21,6 +24,7 @@ module rv32_core #(
     output logic        imem_en_o,
     output logic [31:0] imem_addr_o,
     input  logic [31:0] imem_rdata_i,
+    input  logic        imem_err_i,    // timed like imem_rdata_i
     // Data bus, described in lsu.sv
     output logic        dmem_req_o,
     output logic        dmem_we_o,
@@ -28,7 +32,12 @@ module rv32_core #(
     output logic [31:0] dmem_addr_o,
     output logic [31:0] dmem_wdata_o,
     input  logic        dmem_ready_i,
-    input  logic [31:0] dmem_rdata_i
+    input  logic        dmem_err_i,
+    input  logic [31:0] dmem_rdata_i,
+    // Interrupt requests, level sensitive
+    input  logic        irq_external_i,
+    input  logic        irq_software_i,
+    input  logic        irq_timer_i
 );
   import rv32_pkg::*;
 
@@ -76,6 +85,19 @@ module rv32_core #(
       .rd_data_i(rd_data)
   );
 
+  // An interrupt replaces the instruction in the execute stage before it has any
+  // effect. It must wait if that instruction already has a bus access in progress.
+  // WFI finishes first, so that MRET returns to the instruction after it.
+  logic       csr_irq, irq_wake, take_irq, wfi;
+  logic [4:0] irq_cause;
+  logic       lsu_busy;
+  assign wfi      = dec.wfi && !imem_err_i;
+  assign take_irq = ex_valid && csr_irq && !lsu_busy && !wfi;
+
+  // High when the instruction may take effect, unless it raises an exception
+  logic active;
+  assign active = ex_valid && !imem_err_i && !take_irq;
+
   // ---- Execute ---------------------------------------------------------------
 
   logic [31:0] alu_a, alu_b, alu_result;
@@ -116,19 +138,16 @@ module rv32_core #(
   logic [31:0] target;
   assign target = dec.jalr ? {alu_result[31:1], 1'b0} : ex_pc + dec.imm;
 
-  assign redirect    = ex_valid && taken;
-  assign redirect_pc = target;
-
   // ---- Memory access ---------------------------------------------------------
 
-  logic        lsu_done, lsu_misaligned, lsu_busy, lsu_err;
+  logic        lsu_done, lsu_misaligned, lsu_err;
   logic [31:0] load_data;
 
   lsu u_lsu (
       .clk_i(clk_i),
       .rst_i(rst_i),
-      .load_i(ex_valid && dec.load),
-      .store_i(ex_valid && dec.store),
+      .load_i(active && dec.load),
+      .store_i(active && dec.store),
       .size_i(dec.mem_size),
       .unsigned_i(dec.mem_unsigned),
       .addr_i(alu_result),
@@ -144,15 +163,97 @@ module rv32_core #(
       .addr_o(dmem_addr_o),
       .wdata_o(dmem_wdata_o),
       .ready_i(dmem_ready_i),
-      .err_i(1'b0),
+      .err_i(dmem_err_i),
       .rdata_i(dmem_rdata_i)
   );
 
-  assign stall = dmem_req_o && !lsu_done;
+  assign stall = (dmem_req_o && !lsu_done) || (active && wfi && !irq_wake);
 
-  // Traps are not implemented yet, so these are collected but unused.
-  logic unused_trap_inputs;
-  assign unused_trap_inputs = &{1'b0, lsu_misaligned, lsu_busy, lsu_err, dec};
+  // ---- Exceptions, in the priority order of the privileged specification -----
+
+  logic        exception;
+  logic [4:0]  exception_cause;
+  logic [31:0] exception_value;
+  logic        csr_illegal;
+
+  always_comb begin
+    exception       = ex_valid && !take_irq;
+    exception_cause = EXC_ILLEGAL;
+    exception_value = '0;
+    if (imem_err_i) begin
+      exception_cause = EXC_INSTR_FAULT;
+      exception_value = ex_pc;
+    end else if (dec.illegal || csr_illegal) begin
+      exception_cause = EXC_ILLEGAL;
+      exception_value = instr;
+    end else if (dec.ebreak) begin
+      exception_cause = EXC_BREAKPOINT;
+    end else if (dec.ecall) begin
+      exception_cause = EXC_ECALL_M;
+    end else if (taken && target[1]) begin
+      exception_cause = EXC_INSTR_MISALIGNED;
+      exception_value = target;
+    end else if (lsu_misaligned) begin
+      exception_cause = dec.store ? EXC_STORE_MISALIGNED : EXC_LOAD_MISALIGNED;
+      exception_value = alu_result;
+    end else if (lsu_done && lsu_err) begin
+      exception_cause = dec.store ? EXC_STORE_FAULT : EXC_LOAD_FAULT;
+      exception_value = alu_result;
+    end else begin
+      exception = 1'b0;
+    end
+  end
+
+  logic retire;
+  assign retire = active && !exception && !stall;
+
+  // ---- Control and status registers ------------------------------------------
+
+  logic        trap, mret;
+  logic [31:0] csr_rdata, mtvec, mepc;
+  assign trap = take_irq || exception;
+  assign mret = active && dec.mret;
+
+  csr u_csr (
+      .clk_i(clk_i),
+      .rst_i(rst_i),
+      .op_i(dec.csr_op),
+      .addr_i(instr[31:20]),
+      // Set and clear with x0 or a zero immediate only read.
+      .write_i((dec.csr_op == CSR_WRITE) || (instr[19:15] != 5'd0)),
+      .operand_i(dec.csr_use_imm ? {27'b0, instr[19:15]} : rs1_data),
+      .commit_i(retire),
+      .rdata_o(csr_rdata),
+      .illegal_o(csr_illegal),
+      .trap_i(trap),
+      .trap_is_irq_i(take_irq),
+      .trap_cause_i(take_irq ? irq_cause : exception_cause),
+      .trap_pc_i(ex_pc),
+      .trap_value_i(take_irq ? '0 : exception_value),
+      .mret_i(mret),
+      .mtvec_o(mtvec),
+      .mepc_o(mepc),
+      .irq_external_i(irq_external_i),
+      .irq_software_i(irq_software_i),
+      .irq_timer_i(irq_timer_i),
+      .irq_o(csr_irq),
+      .irq_cause_o(irq_cause),
+      .irq_wake_o(irq_wake),
+      .retire_i(retire)
+  );
+
+  // ---- Redirect --------------------------------------------------------------
+
+  // FENCE.I refetches the next instruction, which may have been overwritten
+  // after it was fetched.
+  assign redirect = trap || (active && (taken || dec.mret || dec.fence_i));
+
+  always_comb begin
+    if (trap)             redirect_pc = mtvec;
+    else if (dec.mret)    redirect_pc = mepc;
+    else if (dec.fence_i) redirect_pc = ex_pc + 32'd4;
+    else                  redirect_pc = target;
+  end
 
   // ---- Write back ------------------------------------------------------------
 
@@ -160,9 +261,10 @@ module rv32_core #(
     case (dec.wb_sel)
       WB_MEM:  rd_data = load_data;
       WB_PC4:  rd_data = ex_pc + 32'd4;
+      WB_CSR:  rd_data = csr_rdata;
       default: rd_data = alu_result;
     endcase
   end
-  assign rd_we = ex_valid && dec.rd_we && !stall;
+  assign rd_we = retire && dec.rd_we;
 
 endmodule

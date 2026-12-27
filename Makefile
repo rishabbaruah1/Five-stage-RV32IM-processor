@@ -44,7 +44,7 @@ lint:
 	@$(RUN_TESTS) --lint-only --build-dir build/lint
 
 # Programs that run on the core testbench, one .S file each
-CORE_PROGRAMS := $(patsubst tb/core/%.S,build/programs/%.hex,$(wildcard tb/core/isa/*.S))
+CORE_PROGRAMS := $(patsubst tb/core/%.S,build/programs/%.hex,$(wildcard tb/core/isa/*.S tb/core/trap/*.S))
 
 .PHONY: programs
 programs: $(CORE_PROGRAMS)

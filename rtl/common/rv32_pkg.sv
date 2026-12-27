@@ -19,6 +19,43 @@ package rv32_pkg;
   localparam logic [6:0] OP_JAL      = 7'h6F;
   localparam logic [6:0] OP_SYSTEM   = 7'h73;
 
+  // Trap causes, as numbered by the privileged specification
+  localparam logic [4:0] EXC_INSTR_MISALIGNED = 5'd0;
+  localparam logic [4:0] EXC_INSTR_FAULT      = 5'd1;
+  localparam logic [4:0] EXC_ILLEGAL          = 5'd2;
+  localparam logic [4:0] EXC_BREAKPOINT       = 5'd3;
+  localparam logic [4:0] EXC_LOAD_MISALIGNED  = 5'd4;
+  localparam logic [4:0] EXC_LOAD_FAULT       = 5'd5;
+  localparam logic [4:0] EXC_STORE_MISALIGNED = 5'd6;
+  localparam logic [4:0] EXC_STORE_FAULT      = 5'd7;
+  localparam logic [4:0] EXC_ECALL_M          = 5'd11;
+  // Interrupt numbers are also the bit positions in mie and mip.
+  localparam logic [4:0] IRQ_SOFTWARE = 5'd3;
+  localparam logic [4:0] IRQ_TIMER    = 5'd7;
+  localparam logic [4:0] IRQ_EXTERNAL = 5'd11;
+
+  // Control and status register addresses
+  localparam logic [11:0] CSR_MSTATUS       = 12'h300;
+  localparam logic [11:0] CSR_MISA          = 12'h301;
+  localparam logic [11:0] CSR_MIE           = 12'h304;
+  localparam logic [11:0] CSR_MTVEC         = 12'h305;
+  localparam logic [11:0] CSR_MSTATUSH      = 12'h310;
+  localparam logic [11:0] CSR_MCOUNTINHIBIT = 12'h320;
+  localparam logic [11:0] CSR_MSCRATCH      = 12'h340;
+  localparam logic [11:0] CSR_MEPC          = 12'h341;
+  localparam logic [11:0] CSR_MCAUSE        = 12'h342;
+  localparam logic [11:0] CSR_MTVAL         = 12'h343;
+  localparam logic [11:0] CSR_MIP           = 12'h344;
+  localparam logic [11:0] CSR_MCYCLE        = 12'hB00;
+  localparam logic [11:0] CSR_MINSTRET      = 12'hB02;
+  localparam logic [11:0] CSR_MCYCLEH       = 12'hB80;
+  localparam logic [11:0] CSR_MINSTRETH     = 12'hB82;
+  localparam logic [11:0] CSR_MVENDORID     = 12'hF11;
+  localparam logic [11:0] CSR_MARCHID       = 12'hF12;
+  localparam logic [11:0] CSR_MIMPID        = 12'hF13;
+  localparam logic [11:0] CSR_MHARTID       = 12'hF14;
+  localparam logic [11:0] CSR_MCONFIGPTR    = 12'hF15;
+
   // SYSTEM instructions with no operands are matched as whole words.
   localparam logic [31:0] INSTR_ECALL  = 32'h0000_0073;
   localparam logic [31:0] INSTR_EBREAK = 32'h0010_0073;
