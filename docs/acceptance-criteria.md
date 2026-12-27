@@ -18,7 +18,7 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
 | AC-11 | A 1-hour UART echo at 115,200 baud has 0 byte errors and 0 timeouts | Physically measured | 8 | Not yet run |
 | AC-12 | 20 of 20 reconfigurations and 20 of 20 reset presses reach the boot message | Physically measured | 8 | Not yet run |
 | AC-13 | The first handler instruction starts within 8 cycles of a pending interrupt, with the bus idle | Simulated | 6 | [Pass](evidence/simulation/phase-4/README.md): 3 cycles |
-| AC-14 | Using only the README, a clean clone builds simulation and firmware natively on an Apple silicon Mac and on Linux, and the bitstream on a supported x86-64 machine | Reproduced build | 9 | Not yet run |
+| AC-14 | Using only the README, a clean clone builds simulation and firmware natively on an Apple silicon Mac and on Linux, and the bitstream on a supported x86-64 machine | Reproduced build | 9 | Open: [Linux passes](evidence/simulation/phase-6/README.md#clean-clone) |
 
 ## AC-1: official tests
 

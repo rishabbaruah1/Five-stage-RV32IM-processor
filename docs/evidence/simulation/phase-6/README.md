@@ -39,4 +39,9 @@ Made with `make wave TEST=S-SOC-07` and `scripts/wave_svg.py`.
 ## Board tool on the simulated board
 
 `scripts/board.py test` passed 18 of 18 tests against `make sim-board LOADER=1 SIM_CLK_HZ=50000000` at commit
-`c1e210b`. This checks the tool and the test programs, not any hardware.
+`b94821d`. This checks the tool and the test programs, not any hardware.
+
+## Clean clone
+
+`make check` passed in a new clone of `b94821d` on the same Linux machine: 15 of 15 self-tests and 225 of 225
+tests. This is the Linux part of AC-14. The Mac and Vivado parts are open.

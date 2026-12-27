@@ -33,6 +33,9 @@
   divider, so delays below 16 µs are not possible. This is documented in `timer.h`, and the tests check delays from 100 µs.
 - **A passing test was reported as failed.** The program's last output had no line end, so the verdict was not
   at the start of a line. The testbench now starts a new line first.
+- **`make check` hung in a clean clone.** A self-test ran every program before any had been built, and each one
+  waited for its timeout. The self-test now uses only the small example tests, and a missing program stops the
+  simulation with a clear message.
 - **The slow simulated board failed three tests.** At 1.8 MHz the firmware cannot echo a continuous stream or
   keep 100 µs deadlines. At the real 50 MHz clock all 18 board tests pass in simulation.
 
