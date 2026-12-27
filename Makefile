@@ -20,6 +20,7 @@ help:
 	@echo "make lint       check all SystemVerilog, warnings are errors"
 	@echo "make test       run the regression suite, or one test or suite with TEST=<id>"
 	@echo "make wave       save waveforms for one test or suite, with TEST=<id>"
+	@echo "make official   run the 46 official RISC-V tests"
 	@echo "make coverage   run the regression and report line coverage of rtl/"
 	@echo "make selftest   check that the test tools detect deliberate faults"
 	@echo "make demo-fail  show one deliberate failure; this command must fail"
@@ -63,6 +64,16 @@ build/%.hex: build/%.elf
 .PHONY: test
 test: programs
 	@$(RUN_TESTS) $(if $(TEST),--test $(TEST))
+
+# The official RISC-V tests. Run scripts/install_official.sh once first.
+ACT_DIR ?= $(HOME)/tools/riscv-arch-test-$(ACT_VERSION)
+SAIL    ?= $(HOME)/tools/sail-riscv-$(SAIL_VERSION)/bin/sail_riscv_sim
+
+.PHONY: official
+official: programs
+	@$(RUN_TESTS) --test I-ISA-01 > /dev/null   # builds the core simulator
+	@SAIL="$(SAIL)" RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/run_official.py \
+	  --suite "$(ACT_DIR)"
 
 .PHONY: wave
 wave: programs

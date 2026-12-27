@@ -7,6 +7,7 @@
 //   0xF000_000C  set lines after a delay: bits 31:16 = cycles, 15:0 = lines
 //   0xF000_0010  read: returns a value that increases by one with every read
 //   0xF000_0014  read: longest interrupt latency seen so far (AC-13)
+//   0xF000_0018  write one character to the log
 //
 // Any other address outside the RAM answers with an error.
 //
@@ -23,6 +24,7 @@ module core_tb;
   localparam logic [31:0] REG_IRQ_DELAY = 32'hF000_000C;
   localparam logic [31:0] REG_COUNTER = 32'hF000_0010;
   localparam logic [31:0] REG_LATENCY = 32'hF000_0014;
+  localparam logic [31:0] REG_CONSOLE = 32'hF000_0018;
 
   logic        clk, rst;
   logic        imem_en, imem_err, dmem_req, dmem_we, dmem_ready, dmem_err;
@@ -122,6 +124,8 @@ module core_tb;
         end else if (dmem_we && dmem_addr == REG_IRQ_DELAY) begin
           irq_delay         <= 32'(dmem_wdata[31:16]);
           irq_delayed_lines <= dmem_wdata[15:0];
+        end else if (dmem_we && dmem_addr == REG_CONSOLE) begin
+          $write("%c", dmem_wdata[7:0]);
         end else if (!dmem_we && dmem_addr == REG_COUNTER) begin
           dmem_rdata <= read_count;
           read_count <= read_count + 1;

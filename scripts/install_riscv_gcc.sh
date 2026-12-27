@@ -5,6 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . ./versions.env
+. scripts/lib.sh
 
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64)  platform=darwin-arm64; want=$RISCV_GCC_SHA256_DARWIN_ARM64 ;;
@@ -23,18 +24,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/riscv-gcc.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 url=https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download
 echo "Downloading $name for $platform (about 400 MB)"
-curl -fL --retry 3 -o "$work/gcc.tar.gz" "$url/v$RISCV_GCC_RELEASE/$name-$platform.tar.gz"
-
-# macOS has shasum, most Linux systems have sha256sum.
-if command -v sha256sum >/dev/null 2>&1; then
-  got=$(sha256sum "$work/gcc.tar.gz" | cut -d' ' -f1)
-else
-  got=$(shasum -a 256 "$work/gcc.tar.gz" | cut -d' ' -f1)
-fi
-if [ "$got" != "$want" ]; then
-  echo "Checksum mismatch: expected $want, got $got" >&2
-  exit 1
-fi
+download_verified "$url/v$RISCV_GCC_RELEASE/$name-$platform.tar.gz" "$want" "$work/gcc.tar.gz"
 
 mkdir -p "$dest"
 tar xzf "$work/gcc.tar.gz" -C "$dest"
