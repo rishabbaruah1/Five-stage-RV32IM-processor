@@ -174,14 +174,9 @@ Placeholders, to be replaced only by real artifacts:
 
 ## Authorship
 
-The project owner approved the architecture and criteria and plans to write the modules listed under
-[Modules to write by hand](docs/roadmap.md#modules-to-write-by-hand). The documents, test runner and
-build scripts so far were written with AI assistance (Claude).
-
-| Module | Implementation | Specification and tests | Status |
-| --- | --- | --- | --- |
-| Register file | AI-assisted | AI-assisted | 4 of 4 tests pass |
-| ALU | AI-assisted | AI-assisted | 12 of 12 tests pass |
+The RTL, firmware, tests, scripts and documents were written by an AI assistant (Claude) at the project
+owner's direction. The owner set the requirements, approved the architecture and acceptance criteria, and
+runs the macOS, Vivado and hardware checks. No third-party RTL is used.
 
 ## License
 

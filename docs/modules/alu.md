@@ -1,6 +1,6 @@
 # ALU
 
-- **File:** `rtl/core/alu.sv` (written with AI assistance)
+- **File:** `rtl/core/alu.sv`
 - **Tests:** suite `U-ALU`, 12 tests in `tb/unit/alu_tb.sv`
 - **Purpose:** computes the result of every RV32I arithmetic, logic and shift instruction, and compares
   its two inputs for branches. It is purely combinational: no clock and no stored state.

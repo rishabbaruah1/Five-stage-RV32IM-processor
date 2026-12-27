@@ -1,6 +1,6 @@
 # Register file
 
-- **File:** `rtl/core/regfile.sv` (written with AI assistance)
+- **File:** `rtl/core/regfile.sv`
 - **Tests:** suite `U-RF`, 4 tests in `tb/unit/regfile_tb.sv`
 - **Purpose:** holds registers x0 to x31. In one clock cycle the execute stage reads two registers,
   computes a result and writes it back.

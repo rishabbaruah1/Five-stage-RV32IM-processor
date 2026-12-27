@@ -17,28 +17,12 @@ Each phase ends only when its exit criteria pass. Phases 2 to 4 need only the Ma
 No Vivado work happens before Phase 5, so the Phase 5 trial build is the first real check of size and
 timing.
 
-## Modules to write by hand
+## Development workflow
 
-The project owner plans to write these modules. Their tests are written separately, so each design is
-checked against an independent reading of the spec. The register file and ALU were on this list and were
-written with AI assistance instead, at the owner's request.
-
-| Module | Phase | Must pass | What it teaches |
-| --- | --- | --- | --- |
-| Interrupt cause and priority (stretch) | 4 | Its share of `I-TRAP` | Precise traps |
-| Synchronizer and reset | 5 | `U-RST`, 6 tests | Metastability and safe reset release |
-| Timer | 5 | `U-TMR`, 10 tests | Bus registers, 64-bit values on a 32-bit bus, interrupts |
-| UART transmitter | 5 | Its share of `U-UART` | State machines, baud timing, FIFO handshakes |
-| Startup loops and timer driver | 6 | Their share of `S-SOC` | Linker symbols, `volatile`, C and assembly together |
-
-For each one:
-
-1. The interface, required behavior and failing tests come first.
-2. The owner writes the module and runs the tests.
-3. A code review comments on correctness, synthesis and style, without rewriting the module.
-4. The owner fixes it, explains it in their own words, and commits it.
-
-The README lists who wrote each module and where AI assistance was used.
+On December 27, 2026 the project owner asked for a complete reference implementation to study, instead of
+writing selected modules by hand. All modules are therefore written with AI assistance (Claude). The
+project owner sets the goals, approves the architecture and criteria, and runs the checks that need a Mac,
+Vivado or the board.
 
 ## Risks
 
