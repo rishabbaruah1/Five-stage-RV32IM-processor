@@ -104,6 +104,20 @@ On Ubuntu 24.04, the only difference is that Verilator 5.054 must be
 [built from source](https://verilator.org/guide/latest/install.html), because the packaged version is
 older.
 
+### Tests
+
+```bash
+make lint        # check all SystemVerilog, warnings are errors
+make test        # run the regression suite
+make selftest    # check that the test tools detect deliberate faults
+make demo-fail   # show one deliberate failure; this command must fail
+make coverage    # report line coverage of rtl/
+```
+
+A test passes only if the simulation ends cleanly, prints one verdict and made at least one comparison.
+Results are saved in `build/sim/results.csv` with the tool version and Git commit. The current tests
+exercise a small example counter, not the SoC, so none of them count toward the 200-test criterion.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)

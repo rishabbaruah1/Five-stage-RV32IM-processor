@@ -1,0 +1,17 @@
+{
+  "benches": {
+    "sat_counter": {
+      "top": "sat_counter_tb",
+      "sources": ["tb/lib/tb_pkg.sv", "tb/infra/sat_counter.sv", "tb/infra/sat_counter_tb.sv"]
+    }
+  },
+  "tests": [
+    {"id": "INFRA-01", "bench": "sat_counter", "case": "reset", "counted": false,
+     "purpose": "Example counter clears on reset, even while enabled"},
+    {"id": "INFRA-02", "bench": "sat_counter", "case": "saturate", "counted": false,
+     "purpose": "Example counter counts up and holds at its maximum"},
+    {"id": "INFRA-03", "bench": "sat_counter", "case": "random_enable", "counted": false,
+     "seeds": [1, 2, 3],
+     "purpose": "Example counter matches a separate model under random enables"}
+  ]
+}

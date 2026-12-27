@@ -1,0 +1,31 @@
+{
+  "benches": {
+    "sat_counter_fault": {
+      "top": "sat_counter_tb",
+      "sources": ["tb/lib/tb_pkg.sv", "tb/infra/sat_counter.sv", "tb/infra/sat_counter_tb.sv"],
+      "params": {"INJECT_FAULT": "1'b1"}
+    },
+    "bad_bench": {
+      "top": "bad_bench_tb",
+      "sources": ["tb/lib/tb_pkg.sv", "tb/infra/bad_bench_tb.sv"]
+    },
+    "broken_syntax": {
+      "top": "broken_syntax_tb",
+      "sources": ["tb/infra/broken_syntax_tb.sv"]
+    }
+  },
+  "tests": [
+    {"id": "FAULT-MISMATCH", "bench": "sat_counter_fault", "case": "saturate", "counted": false,
+     "purpose": "A design bug that breaks saturation is reported as FAIL"},
+    {"id": "FAULT-ASSERT", "bench": "bad_bench", "case": "assertion", "counted": false,
+     "purpose": "A violated assertion is reported as FAIL"},
+    {"id": "FAULT-HANG", "bench": "bad_bench", "case": "hang", "counted": false, "timeout_s": 2,
+     "purpose": "A simulation that never ends is reported as TIMEOUT"},
+    {"id": "FAULT-NO-VERDICT", "bench": "bad_bench", "case": "no_verdict", "counted": false,
+     "purpose": "A simulation that stops without a verdict is reported as FAIL"},
+    {"id": "FAULT-NO-CHECKS", "bench": "bad_bench", "case": "no_checks", "counted": false,
+     "purpose": "A test that compares nothing is reported as FAIL"},
+    {"id": "FAULT-BUILD", "bench": "broken_syntax", "case": "none", "counted": false,
+     "purpose": "A testbench that does not compile is reported as BUILD_ERROR"}
+  ]
+}

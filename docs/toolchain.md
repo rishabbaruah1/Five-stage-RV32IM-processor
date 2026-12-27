@@ -19,6 +19,7 @@ The primary development machine is an Apple silicon Mac on macOS 15.5. Linux is 
   build is the same release on macOS and Linux and includes the plain RV32I support library.
 - **Verilator:** Homebrew installs its newest release and cannot easily pin an older one. The project
   therefore reports a version difference as a warning instead of stopping.
+  Lint, simulation and firmware checks also pass on 5.020, but coverage collection does not work there.
 - **Vivado 2025.2:** the free tier of 2026.1 limits simulation and debug and needs yearly license renewal.
 
 ## Vivado machine
