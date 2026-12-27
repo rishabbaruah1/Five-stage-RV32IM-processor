@@ -67,7 +67,13 @@ needs human judgment, so it is checked in review.
 
 | File and lines | Reason |
 | --- | --- |
-| None | There is no RTL yet |
+| None | No exclusions so far |
+
+Coverage gaps that are explained instead of excluded:
+
+| File and lines | Reason |
+| --- | --- |
+| `rtl/core/alu.sv`, `default` branch | Handles operation codes that are never sent, and exists to avoid a latch |
 
 ## AC-8: block RAM units
 

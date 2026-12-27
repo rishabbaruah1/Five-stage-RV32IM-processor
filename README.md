@@ -3,8 +3,8 @@
 A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
 assembly.
 
-**Status: Phase 3 of 9. The test infrastructure works on macOS and Linux. No processor RTL is finished
-yet.** This README separates what is planned from what
+**Status: Phase 3 of 9. The test infrastructure works on macOS and Linux. The register file and ALU
+pass their unit tests in simulation. The rest of the processor does not exist yet.** This README separates what is planned from what
 has been built and tested. The [roadmap](docs/roadmap.md) lists every phase and its exit criteria.
 
 ## Planned hardware and software
@@ -118,11 +118,11 @@ make coverage    # report line coverage of rtl/
 
 A test passes only if the simulation ends cleanly, prints one verdict and made at least one comparison.
 Results are saved in `build/sim/results.csv` with the tool version and Git commit. The current tests
-exercise a small example counter, not the SoC, so none of them count toward the 200-test criterion.
+cover the register file (`U-RF`) and ALU (`U-ALU`). The `INFRA` tests use a small example counter and do
+not count toward the 200-test criterion.
 
-Tests for an unfinished module are marked pending. `make test` skips and reports them, and
-`make test TEST=U-ALU` runs them by name. The register file and ALU suites are pending now, and they fail
-because those modules are still stubs.
+`make test TEST=U-ALU` runs one suite. Tests for an unfinished module can be marked pending; `make test`
+skips and reports them.
 
 ### Firmware
 
@@ -150,9 +150,9 @@ silicon Mac with macOS 15.5. GitHub Actions has not run yet.
 | Result | Status |
 | --- | --- |
 | Test infrastructure at the end of Phase 2 | 10 of 10 self-tests and 3 of 3 example tests pass on [Linux](docs/evidence/simulation/phase-2/README.md) and [macOS](docs/evidence/simulation/phase-2/macos-check.md) |
-| Original tests counted toward the 200-test criterion | 0 passing; 16 written and pending |
+| Original tests counted toward the 200-test criterion | 16 of 16 written so far pass ([evidence](docs/evidence/simulation/phase-3/README.md)) |
 | Official RISC-V tests | Not yet run |
-| FPGA utilization and timing | Not yet run |
+| FPGA utilization and timing | Not yet run in Vivado; early size estimates for the [register file](docs/modules/regfile.md#size) and [ALU](docs/modules/alu.md#size) |
 | Tests on physical hardware | Not yet run |
 
 Placeholders, to be replaced only by real artifacts:
@@ -172,14 +172,14 @@ Placeholders, to be replaced only by real artifacts:
 
 ## Authorship
 
-The project owner approved the architecture and criteria and will write the modules listed under
+The project owner approved the architecture and criteria and plans to write the modules listed under
 [Modules to write by hand](docs/roadmap.md#modules-to-write-by-hand). The documents, test runner and
 build scripts so far were written with AI assistance (Claude).
 
 | Module | Implementation | Specification and tests | Status |
 | --- | --- | --- | --- |
-| Register file | Project owner | AI-assisted | Not yet written |
-| ALU | Project owner | AI-assisted | Not yet written |
+| Register file | AI-assisted | AI-assisted | 4 of 4 tests pass |
+| ALU | AI-assisted | AI-assisted | 12 of 12 tests pass |
 
 ## License
 

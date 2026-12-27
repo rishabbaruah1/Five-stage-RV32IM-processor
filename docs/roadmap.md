@@ -19,13 +19,12 @@ timing.
 
 ## Modules to write by hand
 
-The project owner writes these modules. Their tests are written separately, so each design is checked
-against an independent reading of the spec.
+The project owner plans to write these modules. Their tests are written separately, so each design is
+checked against an independent reading of the spec. The register file and ALU were on this list and were
+written with AI assistance instead, at the owner's request.
 
 | Module | Phase | Must pass | What it teaches |
 | --- | --- | --- | --- |
-| Register file | 3 | `U-RF`, 4 tests | Clocked writes, asynchronous reads, the x0 rule |
-| ALU | 3 | `U-ALU`, 12 tests | Signed and unsigned compare, shifts, combinational logic |
 | Interrupt cause and priority (stretch) | 4 | Its share of `I-TRAP` | Precise traps |
 | Synchronizer and reset | 5 | `U-RST`, 6 tests | Metastability and safe reset release |
 | Timer | 5 | `U-TMR`, 10 tests | Bus registers, 64-bit values on a 32-bit bus, interrupts |
