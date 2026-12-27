@@ -1,0 +1,8 @@
+Self-test
+pass memory
+pass registers
+pass uart loopback
+pass timer
+pass exceptions
+Self-test passed
+

@@ -1,8 +1,8 @@
 # Verification plan
 
-Status: plan. The suites below do not exist yet.
+Status: all suites exist and pass in simulation. Results are in the [evidence](evidence/simulation/phase-6/README.md).
 
-The plan has 218 original tests, 18 above the target. One test means one named, self-checking scenario with its own pass/fail result. The counting rules are in [acceptance-criteria.md](acceptance-criteria.md#ac-3-counting-tests).
+There are 222 original tests, 22 above the target. One test means one named, self-checking scenario with its own pass/fail result. The counting rules are in [acceptance-criteria.md](acceptance-criteria.md#ac-3-counting-tests).
 
 | Suite | Level | What it proves | Tests |
 | --- | --- | --- | --- |
@@ -20,21 +20,22 @@ The plan has 218 original tests, 18 above the target. One test means one named, 
 | `U-RST` | Unit | Reset release, synchronizer delay, random input phase | 6 |
 | `I-ISA` | Core | One directed program per instruction, except `ECALL` and `EBREAK` | 38 |
 | `I-TRAP` | Core | 12 exception and 12 interrupt scenarios | 24 |
-| `S-SOC` | System | Compiled firmware using real drivers, traps and the loader | 20 |
-| **Total** |  |  | **218** |
+| `S-SOC` | System | Compiled firmware using real drivers, traps and the loader | 22 |
+| `S-BRD` | Board wrapper | Clock, reset and pin assignment of the Basys 3 design, through its pins only | 2 |
+| **Total** |  |  | **222** |
 
-Three results are reported separately and never added to the 218:
+Three results are reported separately and never added to the 222:
 
 - The 46 applicable tests from the official [RISC-V architecture suite](https://github.com/riscv/riscv-arch-test). They are third-party, and their authors say they do not replace design verification.
-- The `S-SOC` tests repeated on the board.
-- The `S-SOC` tests repeated on the post-synthesis netlist.
+- The system tests repeated on the board with `scripts/board.py test`.
+- The built-in self-test repeated on the post-synthesis netlist with `make netlist-sim`.
 
 ## Methods
 
-- **Testbenches:** plain SystemVerilog with a reusable APB driver, a UART model and reference models for the ALU and FIFOs. No UVM, because the design has one bus master and simple peripherals.
-- **Assertions:** request signals stay stable until done, APB phases are legal, x0 is always zero, and FIFOs never overflow silently.
+- **Testbenches:** plain SystemVerilog with a reusable APB driver, a UART model and random tests against reference models. No UVM, because the design has one bus master and simple peripherals.
+- **Assertions:** the load/store, bus and system testbenches check on every clock edge that a request stays stable until its reply and that APB phases are legal.
 - **Unknown values:** Verilator has no X state, so tests run with randomized initial register and memory contents.
-- **Test quality:** AC-4 injects 10 known bugs, such as a wrong sign extension or a swapped interrupt priority, and confirms that a test fails.
+- **Test quality:** AC-4 injects 10 known bugs, such as a wrong sign extension or a swapped interrupt priority, and confirms that a test fails. `make inject-bugs` runs them from `tb/injected_bugs.json`.
 - **Clock crossings:** simulation cannot show metastability. Evidence is the synchronizer structure, random-phase input tests, and Vivado's crossing report.
 - **Results:** one Python runner writes `results.csv` with test ID, seed, status, cycles, tool version and Git commit. It returns an error on any failure.
 

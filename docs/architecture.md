@@ -1,7 +1,7 @@
 # Architecture
 
-Status: the processor is implemented and tested. The rest of the SoC is not built yet. Sizes and speeds
-are estimates. Register details are in [registers.md](registers.md).
+Status: implemented and tested in simulation. Cycle counts are checked by tests. Sizes are estimates, and no
+timing figure exists yet. Register details are in [registers.md](registers.md).
 
 ## Processor
 
@@ -48,14 +48,15 @@ Each instruction reads registers, computes and writes back in the same stage. Th
 | ALU, CSR, untaken branch | 1 | Completes in execute |
 | Load or store to RAM | 2 | Address cycle, then data or completion cycle |
 | Taken branch, jump, trap, `MRET` | 2 | The fetched instruction is discarded |
-| Peripheral access | About 4 | Bus registers on both sides isolate timing |
+| Peripheral access | 4 | Bus registers on both sides isolate timing |
 
-With 30% memory operations and 12% taken control transfers, that averages about 1.4 cycles per instruction. This is an estimate; `mcycle` and `minstret` will give the real figure.
+With 30% memory operations and 12% taken control transfers, that averages about 1.4 cycles per instruction. This average is an estimate. `S-SOC-12`
+measures the cycles in the table with `mcycle`.
 
 **Expected critical path:** instruction RAM output, decode, register read, ALU, and then either the
 register file or the fetch address register. The branch target goes into that register instead of
 straight to the RAM address. This costs one cycle per taken branch and keeps the RAM address pins off
-the longest path. No timing figure exists until Vivado runs in Phase 5 or later.
+the longest path. No timing figure exists until Vivado runs.
 
 **Trade-off:** a classic five-stage pipeline would clock faster but needs forwarding, load-use stalls and harder trap logic. At a fixed 50 MHz that extra speed goes unused.
 
@@ -91,7 +92,7 @@ The core issues one data request at a time and waits for a done-or-error reply. 
 
 Every other address raises an access fault. So do ROM writes, byte or halfword accesses to peripherals, undefined register offsets, and fetches outside ROM and RAM.
 
-RAM needs 16 RAMB36 blocks and the ROM needs 1, so 17 of the 50 block RAM tiles (34%, estimate).
+RAM needs 16 RAMB36 blocks and the ROM needs 1, so 17 of the 50 block RAM tiles (34%, Yosys estimate).
 
 ### Clock and reset
 
@@ -134,10 +135,34 @@ The firmware is C and a small amount of assembly, with no operating system, heap
 
 1. Reset starts the core at `0x0000_1000` in the boot ROM.
 2. The ROM reads switch 7. Off jumps to the program already in RAM at `0x8000_2000`; on starts the UART loader.
-3. The loader receives a length, entry address, program and CRC-32. It runs `FENCE.I` and jumps only if the CRC matches.
+3. The loader receives a program and its CRC-32 over the UART. It runs `FENCE.I` and jumps only if the CRC
+   matches.
 4. The startup code sets the stack, trap vector and trap stack, copies `.data`, clears `.bss`, and calls `main`.
+5. When a program ends and switch 7 is on, it returns to the loader, so a script can run many programs in a
+   row without a reset.
 
 The loader matters for more than convenience. It lets a script load and run every hardware test without rebuilding the bitstream.
+
+### Loader protocol
+
+115,200 baud, 8N1. The loader prints `rv32-soc loader` and then accepts frames. All words are little-endian.
+
+| Field | Size | Contents |
+| --- | --- | --- |
+| Marker | 4 bytes | `RV32`. Everything before it is ignored |
+| Length | 4 bytes | Program size: a multiple of 4, at most 56 KiB |
+| Entry | 4 bytes | Start address, inside the program |
+| Program | Length | Written to `0x8000_2000` onward |
+| CRC-32 | 4 bytes | Over length, entry and program (the CRC used by Ethernet and zlib) |
+
+The loader answers with one letter and waits for another frame after an error:
+
+| Answer | Meaning |
+| --- | --- |
+| `K` | Program accepted and started |
+| `L` | Length or entry address not usable |
+| `C` | CRC does not match |
+| `T` | The sender stopped for more than half a second inside a frame |
 
 ### RAM layout
 
@@ -146,12 +171,15 @@ The loader matters for more than convenience. It lets a script load and run ever
 | `0x8000_0000` to `0x8000_1FFF` | Main stack, 8 KiB, growing down | An overflow runs into unmapped space and faults, instead of silently corrupting data |
 | `0x8000_2000` onward | Code, constants, and a clean copy of `.data` | Fixed entry point for ROM and loader |
 | After that | Live `.data`, then `.bss` | Rebuilt at every start |
-| End of image | Trap stack, 512 bytes | Handlers still work after a main-stack overflow |
+| After `.bss` | Trap stack, 512 bytes | Handlers still work after a main-stack overflow |
 
 The clean `.data` copy prevents a common FPGA bug. The reset button does not reload block RAM, so without the copy a restarted program would see modified variables.
 
 ### Code structure
 
 - **Trap entry (assembly):** swaps to the trap stack through `mscratch`, saves the 16 caller-saved registers, calls one C dispatcher, restores, and executes `MRET`.
-- **Drivers:** UART (polled and interrupt-driven with ring buffers), GPIO, timer, and interrupt controller. Each is one `.c` and one `.h` file with `volatile` register access.
-- **Applications:** hello, timer-interrupt blink, button events, UART monitor with memory read and write, echo soak, and the on-board self-test.
+- **Drivers:** UART (`uart.c` polled, `uart_buffered.c` interrupt-driven with ring buffers), timer, and interrupt registration (`trap.c`). GPIO needs no driver, because its set and clear registers are used directly.
+- **Applications:** `hello`, `blink` (timer interrupt), `buttons` (debouncing), `monitor` (memory and register
+  access over UART), `echo` (soak test) and `selftest`.
+- **Tests:** each program in `fw/tests` checks one part of the system and reports over the UART and the `TEST`
+  register. The same binary runs in simulation and on the board.

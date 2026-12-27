@@ -7,9 +7,9 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
 | --- | --- | --- | --- | --- |
 | AC-1 | All original instruction tests pass, plus 46 of 46 applicable official RISC-V tests | Simulated | 4 | [Pass](evidence/simulation/phase-4/README.md): 38 of 38 and 46 of 46 |
 | AC-2 | All 9 exception and 3 interrupt causes set `mcause`, `mepc` and `mtval` correctly | Simulated | 4 | [Pass](evidence/simulation/phase-4/README.md): all 12 |
-| AC-3 | One `make test` runs at least 200 distinct original tests with 0 failures and saves the results | Simulated | 6 | Not yet run |
-| AC-4 | 10 of 10 deliberately injected RTL bugs are caught | Simulated | 6 | Not yet run |
-| AC-5 | Line coverage of `rtl/` is at least 95%, and every gap is explained | Simulated | 6 | Not yet run |
+| AC-3 | One `make test` runs at least 200 distinct original tests with 0 failures and saves the results | Simulated | 6 | [Pass](evidence/simulation/phase-6/README.md): 222 of 222 |
+| AC-4 | 10 of 10 deliberately injected RTL bugs are caught | Simulated | 6 | [Pass](evidence/simulation/phase-6/README.md): 10 of 10 |
+| AC-5 | Line coverage of `rtl/` is at least 95%, and every gap is explained | Simulated | 6 | [Pass](evidence/simulation/phase-6/README.md): 99.6% |
 | AC-6 | Post-route setup, hold and pulse-width slack are all >= 0 at 20.000 ns, with 0 unconstrained internal paths | Tool-reported | 7 | Not yet run |
 | AC-7 | 0 unsafe clock crossings and 0 unexplained critical warnings | Tool-reported | 7 | Not yet run |
 | AC-8 | At most 5,200 LUTs, 6,240 flip-flops and 20.0 block RAM tiles after routing | Tool-reported | 7 | Not yet run |
@@ -34,8 +34,8 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
   support for misaligned loads and stores (`MISALIGNED_LDST: true`), and this core traps instead. Our
   own `I-TRAP` tests cover that trap. Other `rv32i` folders need extensions this core does not have.
 - **Reported separately:** the release can also generate machine-mode suites named `ExceptionsSm` and
-  `InterruptsSm`. Phase 4 will check whether they fit this core. Their results will be reported,
-  but they do not change the 46.
+  `InterruptsSm`. `ExceptionsSm-00` fits this core and passes, but it does not change the 46.
+  `InterruptsSm` was not attempted.
 
 ## AC-3: counting tests
 
@@ -50,6 +50,12 @@ official tests, tests of the test runner, and tests under `tb/infra/`. `tb/tests
 as counted or not. Tests marked `pending` wait for an unfinished module; they are skipped and never
 count as passes. The runner rejects duplicate IDs and purposes, and prints both totals. Rule 2
 needs human judgment, so it is checked in review.
+
+## AC-4: injected bugs
+
+`tb/injected_bugs.json` lists 10 bugs across the core, bus and peripherals. `make inject-bugs` applies each
+one to a copy of the sources and runs the whole regression. A bug counts as caught only if the design still
+builds and at least one test reports a failure; a timeout alone does not count.
 
 ## AC-5: coverage method
 
@@ -76,12 +82,19 @@ Coverage gaps that are explained instead of excluded:
 | `rtl/core/alu.sv`, `default` branch | Handles operation codes that are never sent, and exists to avoid a latch |
 | `rtl/core/csr.sv`, empty `default` of the write `case` | Contains no statement |
 
+`rv32_pkg.sv`, `soc_pkg.sv` and `soc_top.sv` contain only constants and module connections, so they have no
+coverable lines.
+
 ## AC-8: block RAM units
 
 The unit is Vivado's **Block RAM Tile** from `report_utilization`. One tile is one 36 Kb block
 (`RAMB36E1`) or two 18 Kb blocks (`RAMB18E1`), so a single 18 Kb block counts as 0.5. The XC7A35T has
 50 tiles, and the limit is 20.0. The report will also list the `RAMB36` and `RAMB18` counts.
 LUT RAM is not block RAM; it counts toward the LUT limit.
+
+## AC-7: warnings
+
+Accepted critical warnings must be listed here with a reason. `scripts/check_reports.py` fails on any.
 
 ## AC-9: clock measurement
 
@@ -98,9 +111,17 @@ LUT RAM is not block RAM; it counts toward the LUT limit.
 It passes only if the measured error plus the error bound is within 200 ppm (10 kHz). The log records
 all raw samples. This measures average frequency, not jitter.
 
+`scripts/board.py clock` performs these steps.
+
+## AC-10: tests on the board
+
+`scripts/board.py test --repeat 10` loads and runs 18 tests: the loader's error answers, the 12
+self-checking programs of `fw/tests`, and `hello`, `selftest`, `crash`, `monitor` and `echo`. The other
+system tests need a person or a testbench: `buttons`, `blink` and reset at random times (AC-12 covers reset).
+
 ## AC-11: UART soak record
 
-The host sends a 64-byte block with known pseudo-random contents, waits for the echo, compares it, and
+`scripts/board.py soak` performs this test. The host sends a 64-byte block with known pseudo-random contents, waits for the echo, compares it, and
 repeats for at least 3,600 seconds. A block times out after 1 second. The log must contain:
 
 | Field | Pass condition |

@@ -1,27 +1,23 @@
 # rv32-soc
 
 A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
-assembly.
+assembly. The processor, bus and peripherals are written from scratch in SystemVerilog.
 
-**Status: Phase 3 of 9.** The test infrastructure works on macOS and Linux. The register file and ALU
-pass their unit tests in simulation. The rest of the processor does not exist yet.
+**Status: complete in simulation, not yet run on an FPGA.** All 222 original tests and the 46 applicable
+official RISC-V tests pass. The Basys 3 design, constraints and Vivado scripts are written, but nothing has
+been built in Vivado or measured on a board. The [roadmap](docs/roadmap.md) shows what remains.
 
-This README separates what is planned from what has been built and tested. The
-[roadmap](docs/roadmap.md) lists every phase and its exit criteria.
-
-## Planned hardware and software
-
-- **Processor:** RV32I, two pipeline stages, machine mode only, written in SystemVerilog
-- **Peripherals:** UART, GPIO, timer and interrupt controller on an APB bus
-- **Memory:** 64 KiB dual-port block RAM and a 4 KiB boot ROM
-- **Clock target:** 50 MHz on an Artix-7 XC7A35T
-- **Firmware:** startup code, interrupt handlers and drivers, with no operating system
+| | |
+| --- | --- |
+| Processor | RV32I with Zicsr and Zifencei, two pipeline stages, machine mode, precise traps |
+| Memory | 64 KiB dual-port RAM, 4 KiB boot ROM |
+| Peripherals | UART with FIFOs, 32-bit GPIO, 64-bit timer, interrupt controller, on an APB bus |
+| Firmware | Boot loader with CRC-32, startup code, trap handling, drivers, six applications |
+| Target | Artix-7 XC7A35T, single 50 MHz clock |
 
 ## Architecture
 
 ```text
-              Planned design, single 50 MHz clock
-
    timer, software irq  +---------------------+  external irq
         +-------------->|     RV32I core      |<--------------+
         |               | fetch  |  execute   |               |
@@ -56,15 +52,11 @@ This README separates what is planned from what has been built and tested. The
 Instructions and data share one RAM. It has two ports, so a fetch and a data access can happen in the
 same cycle.
 
-### Instruction set
-
-| Extension | Purpose |
+| Instruction | Cycles |
 | --- | --- |
-| RV32I | Base integer instructions |
-| Zicsr | Control registers, needed for traps and interrupts |
-| Zifencei | Lets the boot loader run code it has just written |
-
-There is no hardware multiply, compressed instruction, cache or branch prediction.
+| Arithmetic, control register, untaken branch | 1 |
+| Taken branch, jump, trap, load or store to memory | 2 |
+| Load or store to a peripheral | 4 |
 
 ### Memory map
 
@@ -79,6 +71,7 @@ There is no hardware multiply, compressed instruction, cache or branch predictio
 | `0x8000_0000` | 64 KiB | RAM |
 
 Any other address raises an access fault. Address 0 is unmapped so that null pointers fault.
+[Registers](docs/registers.md) lists every register.
 
 ## Design decisions
 
@@ -100,77 +93,83 @@ On an Apple silicon Mac:
 xcode-select --install            # skip if already installed
 brew install verilator
 scripts/install_riscv_gcc.sh      # pinned RISC-V GCC, installed under ~/tools
-make doctor                       # checks tools and versions
+make check                        # lint, all tests and firmware, about 2 to 5 minutes
 ```
 
-On Ubuntu 24.04, the only difference is that Verilator 5.054 must be
+On Ubuntu 24.04, Verilator 5.054 must be
 [built from source](https://verilator.org/guide/latest/install.html), because the packaged version is
-older.
+older. Everything else is the same.
 
 ### Tests
 
 ```bash
-make lint        # check all SystemVerilog, warnings are errors
-make test        # run the regression suite
-make selftest    # check that the test tools detect deliberate faults
-make demo-fail   # show one deliberate failure; this command must fail
-make wave TEST=INFRA-02   # save waveforms for one test or suite
-make coverage    # report line coverage of rtl/
+make test                  # all 222 counted tests and 3 infrastructure tests
+make test TEST=S-SOC       # one suite, or one test such as S-SOC-16
+make wave TEST=S-SOC-13    # save its waveform as a VCD file
+make coverage              # line coverage of rtl/
+make inject-bugs           # check that the tests catch 10 deliberate RTL bugs
+scripts/install_official.sh && make official   # the 46 official RISC-V tests
 ```
 
 A test passes only if the simulation ends cleanly, prints one verdict and made at least one comparison.
-Results are saved in `build/sim/results.csv` with the tool version and Git commit. The current tests
-cover the register file (`U-RF`) and ALU (`U-ALU`). The `INFRA` tests use a small example counter and do
-not count toward the 200-test criterion.
+Results are saved in `build/sim/results.csv` with the tool version and Git commit.
 
-`make test TEST=U-ALU` runs one suite. Tests for an unfinished module can be marked pending; `make test`
-skips and reports them.
-
-### Firmware
+### Try the firmware without a board
 
 ```bash
-make fw          # build the toolchain check and verify its instructions
+make sim-board PROGRAM=monitor     # prints the name of a serial port
+screen /dev/ttys004 115200         # in a second terminal, with that name
 ```
 
-This builds a small RV32I program with the project's compiler flags and memory layout, then checks that
-every instruction in it, including library code, is one the core will support. It is a compiler check,
-not the SoC firmware, and it has not run on any processor.
+The monitor reads and writes memory and registers. Type `h` for its commands.
 
-To run everything above except coverage and the deliberate failure:
+### FPGA
+
+These steps have not been run yet. [Board guide](docs/board-guide.md) explains them.
 
 ```bash
-make check
+make bitstream PROGRAM=monitor     # Vivado 2025.2 on x86-64 Linux or Windows
+make program                       # openFPGALoader, from the Mac
+scripts/board.py test              # load and run the system tests on the board
 ```
-
-The FPGA build and programming commands will be added in Phases 7 and 8.
-
-The commands above were run from a clean clone on Ubuntu 24.04. `make check` was also run on an Apple
-silicon Mac with macOS 15.5. GitHub Actions has not run yet.
 
 ## Results
 
-| Result | Status |
+| Result | Value | Label |
+| --- | --- | --- |
+| Original tests | [222 of 222 pass](docs/evidence/simulation/phase-6/README.md) | Simulated |
+| Official RISC-V tests | [46 of 46 pass](docs/evidence/simulation/phase-4/README.md) | Simulated |
+| Deliberate RTL bugs caught | [10 of 10](docs/evidence/simulation/phase-6/README.md) | Simulated |
+| Line coverage of `rtl/` | [99.6%](docs/evidence/simulation/phase-6/README.md) | Simulated |
+| Interrupt latency, bus idle | [3 cycles](docs/evidence/simulation/phase-4/README.md) | Simulated |
+| Size | [About 2,400 LUTs, 1,000 flip-flops, 17 block RAMs](docs/phase-reviews/phase-7.md#size-estimate) | Estimated with Yosys |
+| Timing at 50 MHz | Not yet run in Vivado | |
+| Physical board | Not yet run | |
+
+The boot loader receiving a program, simulated:
+
+```text
+rv32-soc loader
+KHello from RV32I
+Clock: 50000000 Hz
+```
+
+Placeholders, to be replaced only by real artifacts: *Vivado timing and utilization report*, *UART output
+from the board*, *photograph of the running board*.
+
+## Repository
+
+| Folder | Contents |
 | --- | --- |
-| Test infrastructure at the end of Phase 2 | 10 of 10 self-tests and 3 of 3 example tests pass on [Linux](docs/evidence/simulation/phase-2/README.md) and [macOS](docs/evidence/simulation/phase-2/macos-check.md) |
-| Original tests counted toward the 200-test criterion | 16 of 16 written so far pass ([evidence](docs/evidence/simulation/phase-3/README.md)) |
-| Official RISC-V tests | Not yet run |
-| FPGA utilization and timing | Not yet run in Vivado; early size estimates for the [register file](docs/modules/regfile.md#size) and [ALU](docs/modules/alu.md#size) |
-| Tests on physical hardware | Not yet run |
+| `rtl/` | Core, peripherals and SoC, without FPGA-specific parts |
+| `fw/` | Boot ROM, driver library, applications, firmware tests |
+| `tb/` | Testbenches; `tests.json` lists every test |
+| `fpga/` | Basys 3 wrapper, constraints, Vivado scripts |
+| `scripts/` | Test runner, coverage, board tool |
+| `docs/` | Design documents, [evidence](docs/evidence/README.md), [phase reviews](docs/phase-reviews) |
 
-Placeholders, to be replaced only by real artifacts:
-
-- *Simulation waveforms: Phase 3*
-- *UART terminal output: Phase 6 in simulation, Phase 8 from the board*
-- *Photograph of the programmed board: Phase 8*
-
-## Documentation
-
-- [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)
-- [Acceptance criteria](docs/acceptance-criteria.md) and [verification plan](docs/verification.md)
-- [Module specifications](docs/modules/README.md)
-- [Toolchain](docs/toolchain.md) and [roadmap](docs/roadmap.md)
-- [Evidence](docs/evidence/README.md) and phase reviews: [Phase 1](docs/phase-reviews/phase-1.md),
-  [Phase 2](docs/phase-reviews/phase-2.md)
+Start with the [study guide](docs/study-guide.md) to read the code in a useful order. The
+[acceptance criteria](docs/acceptance-criteria.md) define when the project counts as finished.
 
 ## Authorship
 
@@ -180,4 +179,5 @@ runs the macOS, Vivado and hardware checks. No third-party RTL is used.
 
 ## License
 
-[MIT](LICENSE). Tools and libraries from other projects are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+[MIT](LICENSE). Tools, libraries and adapted files from other projects are listed in
+[THIRD_PARTY.md](THIRD_PARTY.md).

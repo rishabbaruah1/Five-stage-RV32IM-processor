@@ -12,4 +12,5 @@ label:
 An artifact is always committed after the code it describes, so it names an earlier commit. Raw trace
 files are too large for Git; waveform images are committed with the command that recreates them.
 
-`vivado/` and `hardware/` do not exist yet because nothing has been run in either.
+`vivado/` and `hardware/` do not exist yet because nothing has been run in either. The
+[board guide](../board-guide.md) says what to save there.
