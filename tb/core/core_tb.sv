@@ -40,7 +40,8 @@ module core_tb;
 
   rv32_core #(.RESET_PC(RAM_BASE)) dut (
       .clk_i(clk), .rst_i(rst), .imem_en_o(imem_en), .imem_addr_o(imem_addr),
-      .imem_rdata_i(imem_rdata), .imem_err_i(imem_err), .dmem_req_o(dmem_req), .dmem_we_o(dmem_we), .dmem_be_o(dmem_be),
+      .imem_rdata_i(imem_rdata), .imem_err_i(imem_err), .dmem_req_o(dmem_req),
+      .dmem_we_o(dmem_we), .dmem_be_o(dmem_be),
       .dmem_addr_o(dmem_addr), .dmem_wdata_o(dmem_wdata), .dmem_ready_i(dmem_ready),
       .dmem_err_i(dmem_err), .dmem_rdata_i(dmem_rdata), .irq_external_i(irq_lines[11]),
       .irq_software_i(irq_lines[3]), .irq_timer_i(irq_lines[7])

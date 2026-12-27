@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared by the installer scripts. Works with the Bash 3.2 on macOS.
 
 # download_verified URL SHA256 FILE

@@ -90,7 +90,7 @@ SAIL    ?= $(HOME)/tools/sail-riscv-$(SAIL_VERSION)/bin/sail_riscv_sim
 
 .PHONY: official
 official: programs
-	@$(RUN_TESTS) --test I-ISA-01 > /dev/null   # builds the core simulator
+	@$(RUN_TESTS) --test I-ISA-01 --build-dir build/official > /dev/null   # builds the simulator
 	@SAIL="$(SAIL)" RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/run_official.py \
 	  --suite "$(ACT_DIR)"
 

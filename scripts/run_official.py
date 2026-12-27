@@ -91,7 +91,7 @@ def main():
     args = parser.parse_args()
     tools = {"prefix": os.environ.get("RISCV_PREFIX", "riscv-none-elf-"),
              "sail": os.environ.get("SAIL", "sail_riscv_sim"),
-             "simulator": ROOT / "build/sim/core/sim"}
+             "simulator": ROOT / "build/official/core/sim"}
 
     names = [line for line in TEST_LIST.read_text().splitlines()
              if line and not line.startswith("#")]
