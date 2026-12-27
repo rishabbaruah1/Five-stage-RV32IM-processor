@@ -1,6 +1,6 @@
 # ALU
 
-- **File:** `rtl/core/alu.sv` (written by the project owner)
+- **File:** `rtl/core/alu.sv` (written with AI assistance)
 - **Tests:** suite `U-ALU`, 12 tests in `tb/unit/alu_tb.sv`
 - **Purpose:** computes the result of every RV32I arithmetic, logic and shift instruction, and compares
   its two inputs for branches. It is purely combinational: no clock and no stored state.
@@ -54,16 +54,27 @@ timing path in the design. All six branch types can be built from these three fl
 | `ALU_SLT` | `0xFFFF_FFFF` | `1` | `1`, because -1 < 1 |
 | `ALU_SLTU` | `0xFFFF_FFFF` | `1` | `0` |
 
-## Questions to answer before writing it
+## Design questions
 
-1. SystemVerilog `logic` vectors are unsigned by default. What does that mean for `<` and `>>>`?
-2. Why is the sign bit of a - b not a correct signed comparison? Try `0x7FFF_FFFF` and `0x8000_0000`.
-3. `op_i` has 16 possible codes and 10 are named. What hardware appears if a combinational block does not
-   assign an output for the other 6?
-4. How does each of `beq`, `bne`, `blt`, `bge`, `bltu` and `bgeu` use the three flags?
+1. **Why does `>>>` need `$signed`?** SystemVerilog vectors are unsigned by default, and `>>>` copies the
+   sign bit only when its left operand is signed. Without `$signed`, SRA would behave like SRL.
+2. **Why is the sign bit of a - b not a signed comparison?** The subtraction can overflow. For
+   `0x7FFF_FFFF` and `0x8000_0000` the difference is `0xFFFF_FFFF`, which looks negative although a is
+   larger. The design uses the borrow when the signs match, and otherwise picks the negative operand.
+3. **Why does the `case` need a default?** Only 10 of 16 codes are named. Without a value for the rest, the
+   logic would have to remember its old output, which synthesizes to a latch.
+4. **How do branches use the flags?** `beq` uses `eq_o`, `blt` uses `lt_o` and `bltu` uses `ltu_o`. `bne`,
+   `bge` and `bgeu` use their inverses.
 
-## Definition of done
+## Size
 
-- `make test TEST=U-ALU` passes all 12 tests, with no lint waivers left in the file.
-- The header comment explains the purpose and any design choice that is not obvious.
-- You can answer the four questions above without notes.
+Estimated with Yosys for the 7-series, before placement and routing. This is not a Vivado result.
+
+| Version | Yosys 0.72 | Yosys 0.33 |
+| --- | --- | --- |
+| This design: one subtractor shared by SUB and both comparisons | 479 LUTs, 17 `CARRY4` | 407 LUTs, 17 `CARRY4` |
+| Separate subtractor and comparators, for comparison | 497 LUTs, 22 `CARRY4` | 419 LUTs, 22 `CARRY4` |
+
+Sharing the subtractor saves 12 to 18 LUTs, about 3%. The tool version changes the result more than that,
+so treat these as rough figures. Sources were converted with sv2v 0.0.13 because Yosys cannot read an
+`import` inside a module.
