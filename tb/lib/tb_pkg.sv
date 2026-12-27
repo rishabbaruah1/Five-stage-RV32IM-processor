@@ -34,6 +34,14 @@ package tb_pkg;
     // verilator lint_on ZERODLY
   endtask
 
+  // Without this check, a program that was not built shows up only as a timeout.
+  task automatic require_file(input string path);
+    int file;
+    file = $fopen(path, "r");
+    if (file == 0) $fatal(1, "%s does not exist, run: make programs", path);
+    $fclose(file);
+  endtask
+
   // Records every signal when the runner asks for it (make wave).
   function automatic void start_wave();
     string path;

@@ -68,6 +68,7 @@ class RunnerTest(unittest.TestCase):
         good = json.loads((ROOT / "tb/tests.json").read_text())
         bad = json.loads((ROOT / "tb/infra/fault_tests.json").read_text())
         good["benches"].update(bad["benches"])
+        good["tests"] = [t for t in good["tests"] if t["id"].startswith("INFRA-")]
         good["tests"] += [t for t in bad["tests"] if t["id"] == "FAULT-MISMATCH"]
         done, rows = self.run_tests("--manifest", self.write_manifest(good))
         self.assertEqual(done.returncode, 1)

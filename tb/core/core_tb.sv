@@ -144,6 +144,7 @@ module core_tb;
     start_wave();
     if (!$value$plusargs("image=%s", image)) $fatal(1, "missing +image=<hex file>");
     if (!$value$plusargs("waits=%d", max_waits)) max_waits = 0;
+    require_file(image);
     $readmemh(image, ram);
     rst = 1'b1;
     repeat (3) @(negedge clk);

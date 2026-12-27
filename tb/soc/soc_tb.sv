@@ -309,6 +309,8 @@ module soc_tb #(
     start_wave();
     if (!$value$plusargs("case=%s", case_name)) case_name = "";
     if (!$value$plusargs("image=%s", image)) $fatal(1, "missing +image=<program>");
+    require_file({image, ".bin"});
+    require_file("build/fw/boot/boot.hex");
     pins_external = '0;
     if (case_name inside {"loader", "loader_errors"}) begin
       pins_external[PIN_BOOT_LOADER] = 1'b1;
