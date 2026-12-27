@@ -89,6 +89,21 @@ Any other address raises an access fault. Address 0 is unmapped so that null poi
 
 [Architecture](docs/architecture.md) explains these in detail.
 
+## Getting started
+
+On an Apple silicon Mac:
+
+```bash
+xcode-select --install            # skip if already installed
+brew install verilator
+scripts/install_riscv_gcc.sh      # pinned RISC-V GCC, installed under ~/tools
+make doctor                       # checks tools and versions
+```
+
+On Ubuntu 24.04, the only difference is that Verilator 5.054 must be
+[built from source](https://verilator.org/guide/latest/install.html), because the packaged version is
+older.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)
