@@ -18,4 +18,10 @@ cd "$work"
   chparam -set ROM_INIT "boot.mem" -set RAM_INIT "program.mem" soc_top
   synth_xilinx -family xc7 -flatten -abc9 -top soc_top
   tee -o estimate.txt stat -tech xilinx'
+# A second run keeps the modules separate, to compare them with each other.
+"${YOSYS:-yosys}" -q -p '
+  read_verilog -sv soc.v
+  chparam -set ROM_INIT "boot.mem" -set RAM_INIT "program.mem" soc_top
+  synth_xilinx -family xc7 -abc9 -noiopad -noclkbuf -top soc_top
+  tee -o hierarchy.txt stat -tech xilinx -hierarchy' > /dev/null
 cat estimate.txt

@@ -37,6 +37,7 @@ help:
 	@echo "  make netlist-sim  run the self-test on the synthesized netlist (needs Vivado)"
 	@echo "  make program      load the bitstream into the FPGA; make flash keeps it"
 	@echo "  scripts/board.py  load programs, test and measure a board"
+	@echo "  make media        draw the pictures and videos in docs/media"
 	@echo "  make clean        delete build/"
 
 .PHONY: check
@@ -126,6 +127,20 @@ $(SIM_BOARD): $(shell cat rtl/soc.f) tb/lib/tb_pkg.sv tb/lib/uart_model.sv tb/so
 .PHONY: sim-board
 sim-board: programs $(SIM_BOARD)
 	@$(SIM_BOARD) $(if $(LOADER),+loader,+image=build/fw/apps/$(PROGRAM).hex)
+
+# Pictures and videos in docs/media. The charts need only Python; the videos also
+# need cairosvg, Pillow and ffmpeg. See docs/media/README.md.
+.PHONY: media media-trace
+media:
+	$(PYTHON) scripts/media/diagrams.py
+	$(PYTHON) scripts/media/charts.py
+	$(PYTHON) scripts/media/animate.py
+
+media-trace: build/programs/demo/pipeline.hex
+	@mkdir -p build/media
+	@$(RUN_TESTS) --test I-ISA-01 --wave --build-dir build/wave > /dev/null
+	@build/wave/core/sim +id=demo +image=$< +wave=build/media/pipeline.vcd | grep TB_RESULT
+	@$(RISCV_PREFIX)objdump -d build/programs/demo/pipeline.elf > build/media/pipeline.dis
 
 .PHONY: selftest
 selftest:
