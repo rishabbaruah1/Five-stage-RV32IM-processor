@@ -1,0 +1,108 @@
+# rv32-soc
+
+A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
+assembly.
+
+**Status: Phase 2 of 9. No processor RTL exists yet.** This README separates what is planned from what
+has been built and tested. The [roadmap](docs/roadmap.md) lists every phase and its exit criteria.
+
+## Planned hardware and software
+
+- **Processor:** RV32I, two pipeline stages, machine mode only, written in SystemVerilog
+- **Peripherals:** UART, GPIO, timer and interrupt controller on an APB bus
+- **Memory:** 64 KiB dual-port block RAM and a 4 KiB boot ROM
+- **Clock target:** 50 MHz on an Artix-7 XC7A35T
+- **Firmware:** startup code, interrupt handlers and drivers, with no operating system
+
+## Architecture
+
+```text
+              Planned design, single 50 MHz clock
+
+   timer, software irq  +---------------------+  external irq
+        +-------------->|     RV32I core      |<--------------+
+        |               | fetch  |  execute   |               |
+        |               +---+--------+--------+               |
+        |                   |        |                        |
+        |        fetch port |        | data port              |
+        |                   |        v                        |
+        |                   |   +-----------------+           |
+        |                   |   | address decoder |           |
+        |                   |   +--+-----------+--+           |
+        |                   |      |           |              |
+        |                   v      v           v              |
+        |          +------------------+  +------------+       |
+        |          | 64 KiB RAM       |  | APB bridge |       |
+        |          | (code and data,  |  +-----+------+       |
+        |          |  dual port)      |        |              |
+        |          | 4 KiB boot ROM   |        |              |
+        |          +------------------+        |              |
+        |                                      |              |
+        |   APB bus                            |              |
+        |   ---+-----------+-----------+-------+---+--------- |
+        |      |           |           |           |          |
+        |  +---+---+   +---+---+   +---+---+  +----+-------+  |
+        +--| timer |   | UART  |   | GPIO  |  | interrupt  |--+
+           +-------+   +---+---+   +---+---+  | controller |
+                           |           |      +--+------+--+
+                           |  irq      |  irq    ^      ^
+                           +-----------|---------+      |
+                                       +----------------+
+```
+
+Instructions and data share one RAM. It has two ports, so a fetch and a data access can happen in the
+same cycle.
+
+### Instruction set
+
+| Extension | Purpose |
+| --- | --- |
+| RV32I | Base integer instructions |
+| Zicsr | Control registers, needed for traps and interrupts |
+| Zifencei | Lets the boot loader run code it has just written |
+
+There is no hardware multiply, compressed instruction, cache or branch prediction.
+
+### Memory map
+
+| Start | Size | Region |
+| --- | --- | --- |
+| `0x0000_1000` | 4 KiB | Boot ROM |
+| `0x0200_0000` | 64 KiB | Timer and software interrupt |
+| `0x1000_0000` | 4 KiB | UART |
+| `0x1000_1000` | 4 KiB | GPIO |
+| `0x1000_2000` | 4 KiB | Interrupt controller |
+| `0x1000_3000` | 4 KiB | System information |
+| `0x8000_0000` | 64 KiB | RAM |
+
+Any other address raises an access fault. Address 0 is unmapped so that null pointers fault.
+
+## Design decisions
+
+| Choice | Alternative | Cost of the choice |
+| --- | --- | --- |
+| Original core | Integrate Ibex | More verification work |
+| Two pipeline stages | Five stages | Lower maximum clock, but no forwarding logic |
+| APB for peripherals | AXI4-Lite | A few extra cycles per register access |
+| Traps on misaligned access | Hardware support | Software must align its data |
+| One interrupt vector, no nesting | Vectored, nested interrupts | Longer worst-case response when handlers overlap |
+
+[Architecture](docs/architecture.md) explains these in detail.
+
+## Documentation
+
+- [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)
+- [Acceptance criteria](docs/acceptance-criteria.md) and [verification plan](docs/verification.md)
+- [Toolchain](docs/toolchain.md) and [roadmap](docs/roadmap.md)
+- [Evidence](docs/evidence/README.md) and phase reviews: [Phase 1](docs/phase-reviews/phase-1.md)
+
+## Authorship
+
+The project owner approved the architecture and criteria and will write the modules listed under
+[Modules to write by hand](docs/roadmap.md#modules-to-write-by-hand). The documents, test runner and
+build scripts so far were written with AI assistance (Claude). This section will list the author of each
+RTL module and driver as it is added.
+
+## License
+
+[MIT](LICENSE). Tools and libraries from other projects are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

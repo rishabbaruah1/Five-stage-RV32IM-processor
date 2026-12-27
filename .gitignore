@@ -1,0 +1,15 @@
+# Everything generated goes under build/.
+build/
+
+__pycache__/
+.DS_Store
+.vscode/
+
+# Raw traces are large and can be recreated.
+*.fst
+*.vcd
+
+# Vivado working files
+*.jou
+*.log
+.Xil/
