@@ -92,7 +92,7 @@ def simulate(binary, test, seed, log, args):
         command.append(f"+verilator+coverage+file+{log.with_suffix('.dat')}")
     if args.wave:
         command.append(f"+wave={log.with_suffix('.vcd')}")
-    timeout = test.get("timeout_s", DEFAULT_TIMEOUT_S)
+    timeout = min(test.get("timeout_s", DEFAULT_TIMEOUT_S), args.max_timeout)
     with log.open("w") as out:
         # A separate process group lets a timeout stop the simulator and anything
         # it started.
@@ -173,6 +173,8 @@ def main():
                         help="run this test, or a whole suite such as U-ALU, even if pending")
     parser.add_argument("--build-dir", default="build/sim")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--max-timeout", type=int, default=3600, metavar="SECONDS",
+                        help="upper limit for the timeout of every test")
     parser.add_argument("--coverage", action="store_true", help="also save line coverage data")
     parser.add_argument("--wave", action="store_true", help="also save VCD waveforms")
     parser.add_argument("--lint-only", action="store_true", help="check sources, run nothing")

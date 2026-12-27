@@ -1,0 +1,23 @@
+[
+  {"id": "BUG-01", "file": "rtl/core/alu.sv", "purpose": "SRA shifts in zeros instead of the sign",
+   "old": "$signed(a_i) >>> shamt", "new": "a_i >> shamt"},
+  {"id": "BUG-02", "file": "rtl/core/lsu.sv", "purpose": "LB does not extend the sign",
+   "old": "{{24{!unsigned_i && shifted[7]}}, shifted[7:0]}", "new": "{24'b0, shifted[7:0]}"},
+  {"id": "BUG-03", "file": "rtl/core/rv32_core.sv", "purpose": "JALR keeps bit 0 of the target",
+   "old": "{alu_result[31:1], 1'b0}", "new": "alu_result"},
+  {"id": "BUG-04", "file": "rtl/core/rv32_core.sv", "purpose": "An instruction that causes an exception still takes effect",
+   "old": "assign retire = active && !exception && !stall;", "new": "assign retire = active && !stall;"},
+  {"id": "BUG-05", "file": "rtl/core/csr.sv", "purpose": "The timer interrupt has priority over the software interrupt",
+   "old": "else if (pending[IRQ_SOFTWARE]) irq_cause_o = IRQ_SOFTWARE;\n    else                            irq_cause_o = IRQ_TIMER;",
+   "new": "else if (pending[IRQ_TIMER]) irq_cause_o = IRQ_TIMER;\n    else irq_cause_o = IRQ_SOFTWARE;"},
+  {"id": "BUG-06", "file": "rtl/core/rv32_core.sv", "purpose": "An interrupt can cancel a bus access that has already started",
+   "old": "csr_irq && !lsu_busy && !wfi", "new": "csr_irq && !(lsu_busy && 1'b0) && !wfi"},
+  {"id": "BUG-07", "file": "rtl/soc/soc_bus.sv", "purpose": "Writes to the boot ROM are accepted without an error",
+   "old": "(to_rom && !dmem_we_i)", "new": "to_rom"},
+  {"id": "BUG-08", "file": "rtl/periph/uart_rx.sv", "purpose": "The UART receiver samples at the start of each bit, not the middle",
+   "old": "{1'b0, clks_per_bit_i[15:1]} - 16'd1", "new": "16'd1"},
+  {"id": "BUG-09", "file": "rtl/periph/timer.sv", "purpose": "The 64-bit timer does not carry into its upper half",
+   "old": "mtime <= mtime + 64'd1;", "new": "mtime[31:0] <= mtime[31:0] + 32'd1;"},
+  {"id": "BUG-10", "file": "rtl/periph/gpio.sv", "purpose": "A pin event is lost if software clears its flag in the same cycle",
+   "old": "(irq_status & ~pwdata_i) | events", "new": "irq_status & ~pwdata_i"}
+]
