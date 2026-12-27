@@ -27,6 +27,14 @@
     "csr": {
       "top": "csr_tb",
       "sources": ["rtl/common/rv32_pkg.sv", "rtl/core/csr.sv", "tb/lib/tb_pkg.sv", "tb/unit/csr_tb.sv"]
+    },
+    "mem": {
+      "top": "mem_tb",
+      "sources": ["rtl/soc/ram.sv", "rtl/soc/rom.sv", "tb/lib/tb_pkg.sv", "tb/unit/mem_tb.sv"]
+    },
+    "soc_bus": {
+      "top": "soc_bus_tb",
+      "sources": ["rtl/soc/soc_pkg.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/soc_bus.sv", "tb/lib/tb_pkg.sv", "tb/unit/soc_bus_tb.sv"]
     }
   },
   "tests": [
@@ -259,6 +267,54 @@
     {"id": "I-TRAP-23", "bench": "core", "case": "irq_latency", "counted": true, "plusargs": ["image=build/programs/trap/irq_latency.hex", "waits=0"], "seeds": [1, 2],
      "purpose": "Interrupt latency is at most 8 cycles for all three interrupts (AC-13)"},
     {"id": "I-TRAP-24", "bench": "core", "case": "irq_and_exception", "counted": true, "plusargs": ["image=build/programs/trap/irq_and_exception.hex", "waits=3"], "seeds": [1, 2],
-     "purpose": "A pending interrupt is taken before the exception at the same instruction"}
+     "purpose": "A pending interrupt is taken before the exception at the same instruction"},
+    {"id": "U-MEM-01", "bench": "mem", "case": "data_port", "counted": true,
+     "purpose": "Every RAM word can be written and read back"},
+    {"id": "U-MEM-02", "bench": "mem", "case": "byte_enables", "counted": true,
+     "purpose": "All 16 byte-enable patterns change only the selected bytes"},
+    {"id": "U-MEM-03", "bench": "mem", "case": "fetch_port", "counted": true,
+     "purpose": "The fetch port reads what the data port wrote"},
+    {"id": "U-MEM-04", "bench": "mem", "case": "collision", "counted": true,
+     "purpose": "Reading an address while it is written returns the old value on both ports"},
+    {"id": "U-MEM-05", "bench": "mem", "case": "hold", "counted": true,
+     "purpose": "Both ports hold their output while disabled"},
+    {"id": "U-MEM-06", "bench": "mem", "case": "random", "counted": true,
+     "purpose": "Random traffic on both ports matches an array model"},
+    {"id": "U-MEM-07", "bench": "mem", "case": "ram_init", "counted": true,
+     "purpose": "The RAM starts with the contents of its file"},
+    {"id": "U-MEM-08", "bench": "mem", "case": "rom", "counted": true,
+     "purpose": "Both ROM ports read the contents of its file"},
+    {"id": "U-BUS-01", "bench": "soc_bus", "case": "ram_access", "counted": true,
+     "purpose": "RAM accepts word and byte accesses"},
+    {"id": "U-BUS-02", "bench": "soc_bus", "case": "ram_edges", "counted": true,
+     "purpose": "The first and last RAM words work and their neighbours fail"},
+    {"id": "U-BUS-03", "bench": "soc_bus", "case": "rom_edges", "counted": true,
+     "purpose": "The ROM region starts and ends where documented"},
+    {"id": "U-BUS-04", "bench": "soc_bus", "case": "timer_region", "counted": true,
+     "purpose": "The timer region reaches slave 4 with 16 address bits"},
+    {"id": "U-BUS-05", "bench": "soc_bus", "case": "peripheral_slots", "counted": true,
+     "purpose": "Each 4 KiB slot reaches its own slave"},
+    {"id": "U-BUS-06", "bench": "soc_bus", "case": "null_page", "counted": true,
+     "purpose": "Addresses around zero always fail"},
+    {"id": "U-BUS-07", "bench": "soc_bus", "case": "holes", "counted": true,
+     "purpose": "500 random unmapped addresses, many one bit away from a region, all fail"},
+    {"id": "U-BUS-08", "bench": "soc_bus", "case": "rom_write", "counted": true,
+     "purpose": "Writing to the ROM fails and changes nothing"},
+    {"id": "U-BUS-09", "bench": "soc_bus", "case": "fetch_sources", "counted": true,
+     "purpose": "Instructions can be fetched from ROM and RAM"},
+    {"id": "U-BUS-10", "bench": "soc_bus", "case": "fetch_fault", "counted": true,
+     "purpose": "Fetching from anywhere else reports an error"},
+    {"id": "U-BUS-11", "bench": "soc_bus", "case": "fetch_hold", "counted": true,
+     "purpose": "A stalled fetch keeps its instruction"},
+    {"id": "U-BUS-12", "bench": "soc_bus", "case": "apb_word_only", "counted": true,
+     "purpose": "Peripherals reject byte and halfword accesses without a transfer"},
+    {"id": "U-BUS-13", "bench": "soc_bus", "case": "apb_error", "counted": true,
+     "purpose": "An APB error response reaches the core"},
+    {"id": "U-BUS-14", "bench": "soc_bus", "case": "apb_waits", "counted": true,
+     "purpose": "APB wait states extend one transfer without repeating it"},
+    {"id": "U-BUS-15", "bench": "soc_bus", "case": "random_traffic", "counted": true, "seeds": [1, 2, 3],
+     "purpose": "Mixed RAM, APB and fetch traffic follows the APB protocol and matches a model"},
+    {"id": "U-BUS-16", "bench": "soc_bus", "case": "latency", "counted": true,
+     "purpose": "RAM takes two cycles and APB four"}
   ]
 }
