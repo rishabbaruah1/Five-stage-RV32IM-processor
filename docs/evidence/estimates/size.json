@@ -1,0 +1,72 @@
+{
+ "label": "Estimated",
+ "tool": "Yosys and sv2v, before placement",
+ "command": "fpga/estimate.sh",
+ "flattened": {
+  "LUTs": 2391,
+  "Flip-flops": 999,
+  "Block RAM tiles": 17
+ },
+ "modules": [
+  {
+   "name": "Control registers",
+   "core": true,
+   "luts": 526
+  },
+  {
+   "name": "ALU",
+   "core": true,
+   "luts": 479
+  },
+  {
+   "name": "Pipeline control",
+   "core": true,
+   "luts": 364
+  },
+  {
+   "name": "Decoder",
+   "core": true,
+   "luts": 129
+  },
+  {
+   "name": "Register file",
+   "core": true,
+   "luts": 112
+  },
+  {
+   "name": "Load/store unit",
+   "core": true,
+   "luts": 92
+  },
+  {
+   "name": "GPIO",
+   "core": false,
+   "luts": 250
+  },
+  {
+   "name": "Timer",
+   "core": false,
+   "luts": 193
+  },
+  {
+   "name": "UART",
+   "core": false,
+   "luts": 184
+  },
+  {
+   "name": "Bus and memories",
+   "core": false,
+   "luts": 189
+  },
+  {
+   "name": "System info",
+   "core": false,
+   "luts": 72
+  },
+  {
+   "name": "Interrupt controller",
+   "core": false,
+   "luts": 12
+  }
+ ]
+}

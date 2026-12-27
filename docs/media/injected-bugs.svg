@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 570" width="1060" height="570">
+<title>Tests that caught each injected bug</title>
+<rect width="1060" height="570" rx="8" fill="#ffffff"/>
+<text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">10 of 10 deliberately injected RTL bugs are caught</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Number of failing tests in each area for every bug. Simulated.</text>
+<text x="583" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">ALU</text>
+<text x="629" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Load</text>
+<text x="675" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">CSR</text>
+<text x="721" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Bus</text>
+<text x="767" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">UART</text>
+<text x="813" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">GPIO</text>
+<text x="859" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Timer</text>
+<text x="905" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Instr.</text>
+<text x="951" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Traps</text>
+<text x="997" y="136" font-size="11" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">System</text>
+<text x="30" y="172" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">SRA shifts in zeros instead of the sign</text>
+<rect x="561" y="151" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="583" y="173" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2</text>
+<rect x="607" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="151" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="905" y="173" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2</text>
+<rect x="929" y="151" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="151" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="997" y="173" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<text x="30" y="210" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">LB does not extend the sign</text>
+<rect x="561" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="189" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="629" y="211" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="653" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="189" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="905" y="211" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="929" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="189" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="248" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">JALR keeps bit 0 of the target</text>
+<rect x="561" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="227" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="905" y="249" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="929" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="227" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="286" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">An instruction that causes an exception still takes effect</text>
+<rect x="561" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="265" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="951" y="287" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">4</text>
+<rect x="975" y="265" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="324" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">The timer interrupt has priority over the software interrupt</text>
+<rect x="561" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="303" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="675" y="325" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="699" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="303" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="951" y="325" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="975" y="303" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="362" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">An interrupt can cancel a bus access that has already started</text>
+<rect x="561" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="341" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="341" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="951" y="363" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="975" y="341" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="997" y="363" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">5</text>
+<text x="30" y="400" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Writes to the boot ROM are accepted without an error</text>
+<rect x="561" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="379" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="721" y="401" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="745" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="379" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="379" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="997" y="401" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2</text>
+<text x="30" y="438" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">The UART receiver samples at the start of each bit, not the middle</text>
+<rect x="561" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="417" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="767" y="439" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2</text>
+<rect x="791" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="417" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="476" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">The 64-bit timer does not carry into its upper half</text>
+<rect x="561" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="837" y="455" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="859" y="477" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="883" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="455" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<text x="30" y="514" font-size="14" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">A pin event is lost if software clears its flag in the same cycle</text>
+<rect x="561" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="607" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="653" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="699" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="745" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="791" y="493" width="44" height="34" rx="4" fill="#257de0"/>
+<text x="813" y="515" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1</text>
+<rect x="837" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="883" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="929" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+<rect x="975" y="493" width="44" height="34" rx="4" fill="#f0f0f0"/>
+</svg>

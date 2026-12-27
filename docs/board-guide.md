@@ -79,7 +79,21 @@ show the number of failures.
 `blink` and `buttons` are checked by eye: LEDs 0 to 7 count 8 times per second, and each button press prints
 one line.
 
-## 4. If a test fails on the board but not in simulation
+## 4. Photos and video for the README
+
+These replace the placeholders. Use only pictures of this design running on the board.
+
+| Picture | How |
+| --- | --- |
+| Board running `blink` | Photo from above, LEDs lit, center button and switch 7 visible |
+| Video of 10 to 15 seconds | Load `blink`, then press buttons with `buttons` running |
+| UART output | Screenshot of the terminal with the monitor's start message and an `i` command |
+| Chip layout | In Vivado: `open_checkpoint build/fpga/post_route.dcp`, then a screenshot of the Device view |
+
+Save them in `docs/evidence/hardware/`, or `docs/evidence/vivado/` for the layout, with the commit of the
+bitstream.
+
+## 5. If a test fails on the board but not in simulation
 
 1. Run `scripts/board.py test --only NAME` a few times. Is it repeatable?
 2. Load the monitor and read registers of the peripheral with `r ADDRESS`.

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590">
+<title>Passing tests by area</title>
+<rect width="1000" height="590" rx="8" fill="#ffffff"/>
+<text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">222 of 222 original tests pass</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Tests by area, 116,652 comparisons in total. Simulated with Verilator.</text>
+<polyline points="230,94 230,558" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="218" y="114" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Instructions</text>
+<path d="M230,100h642.0q4,0 4,4v10q0,4 -4,4h-642.0z" fill="#257de0"/>
+<text x="884" y="114" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">38</text>
+<text x="218" y="143" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">UART</text>
+<path d="M230,129h404.0q4,0 4,4v10q0,4 -4,4h-404.0z" fill="#257de0"/>
+<text x="646" y="143" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">24</text>
+<text x="218" y="172" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Traps</text>
+<path d="M230,158h404.0q4,0 4,4v10q0,4 -4,4h-404.0z" fill="#257de0"/>
+<text x="646" y="172" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">24</text>
+<text x="218" y="201" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Firmware on the SoC</text>
+<path d="M230,187h370.0q4,0 4,4v10q0,4 -4,4h-370.0z" fill="#257de0"/>
+<text x="612" y="201" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">22</text>
+<text x="218" y="230" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Bus</text>
+<path d="M230,216h268.0q4,0 4,4v10q0,4 -4,4h-268.0z" fill="#257de0"/>
+<text x="510" y="230" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">16</text>
+<text x="218" y="259" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Control registers</text>
+<path d="M230,245h234.0q4,0 4,4v10q0,4 -4,4h-234.0z" fill="#257de0"/>
+<text x="476" y="259" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">14</text>
+<text x="218" y="288" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">GPIO</text>
+<path d="M230,274h234.0q4,0 4,4v10q0,4 -4,4h-234.0z" fill="#257de0"/>
+<text x="476" y="288" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">14</text>
+<text x="218" y="317" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">ALU</text>
+<path d="M230,303h200.0q4,0 4,4v10q0,4 -4,4h-200.0z" fill="#257de0"/>
+<text x="442" y="317" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">12</text>
+<text x="218" y="346" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Decoder</text>
+<path d="M230,332h166.0q4,0 4,4v10q0,4 -4,4h-166.0z" fill="#257de0"/>
+<text x="408" y="346" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">10</text>
+<text x="218" y="375" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Load/store unit</text>
+<path d="M230,361h166.0q4,0 4,4v10q0,4 -4,4h-166.0z" fill="#257de0"/>
+<text x="408" y="375" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">10</text>
+<text x="218" y="404" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Timer</text>
+<path d="M230,390h166.0q4,0 4,4v10q0,4 -4,4h-166.0z" fill="#257de0"/>
+<text x="408" y="404" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">10</text>
+<text x="218" y="433" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Memories</text>
+<path d="M230,419h132.0q4,0 4,4v10q0,4 -4,4h-132.0z" fill="#257de0"/>
+<text x="374" y="433" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">8</text>
+<text x="218" y="462" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Interrupt controller</text>
+<path d="M230,448h132.0q4,0 4,4v10q0,4 -4,4h-132.0z" fill="#257de0"/>
+<text x="374" y="462" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">8</text>
+<text x="218" y="491" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Reset</text>
+<path d="M230,477h98.0q4,0 4,4v10q0,4 -4,4h-98.0z" fill="#257de0"/>
+<text x="340" y="491" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">6</text>
+<text x="218" y="520" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Register file</text>
+<path d="M230,506h64.0q4,0 4,4v10q0,4 -4,4h-64.0z" fill="#257de0"/>
+<text x="306" y="520" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">4</text>
+<text x="218" y="549" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Board wrapper</text>
+<path d="M230,535h30.0q4,0 4,4v10q0,4 -4,4h-30.0z" fill="#257de0"/>
+<text x="272" y="549" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2</text>
+</svg>

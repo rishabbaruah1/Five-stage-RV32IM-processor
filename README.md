@@ -15,7 +15,26 @@ been built in Vivado or measured on a board. The [roadmap](docs/roadmap.md) show
 | Firmware | Boot loader with CRC-32, startup code, trap handling, drivers, six applications |
 | Target | Artix-7 XC7A35T, single 50 MHz clock |
 
+## See it run
+
+The processor executing a short loop, cycle by cycle, drawn from a simulation trace. Orange marks the
+instruction that is discarded after a taken branch, and a load or store makes both stages wait:
+
+![Pipeline animation](docs/media/pipeline.gif)
+
+The boot loader and monitor on the simulated board. The text and LED states are recorded; the board is a
+drawing:
+
+![Session with the simulated board](docs/media/serial-session.gif)
+
+[Overview video](docs/media/overview.mp4), 90 seconds, no sound.
+
 ## Architecture
+
+![Block diagram of the SoC](docs/media/soc-block-diagram.svg)
+
+<details>
+<summary>The same diagram as text</summary>
 
 ```text
    timer, software irq  +---------------------+  external irq
@@ -49,8 +68,12 @@ been built in Vivado or measured on a board. The [roadmap](docs/roadmap.md) show
                                        +----------------+
 ```
 
+</details>
+
 Instructions and data share one RAM. It has two ports, so a fetch and a data access can happen in the
 same cycle.
+
+![Datapath of the processor](docs/media/pipeline-datapath.svg)
 
 | Instruction | Cycles |
 | --- | --- |
@@ -141,21 +164,20 @@ scripts/board.py test              # load and run the system tests on the board
 | Official RISC-V tests | [46 of 46 pass](docs/evidence/simulation/phase-4/README.md) | Simulated |
 | Deliberate RTL bugs caught | [10 of 10](docs/evidence/simulation/phase-6/README.md) | Simulated |
 | Line coverage of `rtl/` | [99.6%](docs/evidence/simulation/phase-6/README.md) | Simulated |
+| Cycles per instruction in firmware | [1.59 to 1.83](docs/results.md#speed) | Simulated |
 | Interrupt latency, bus idle | [3 cycles](docs/evidence/simulation/phase-4/README.md) | Simulated |
 | Size | [About 2,400 LUTs, 1,000 flip-flops, 17 block RAMs](docs/phase-reviews/phase-7.md#size-estimate) | Estimated with Yosys |
 | Timing at 50 MHz | Not yet run in Vivado | |
 | Physical board | Not yet run | |
 
-The boot loader receiving a program, simulated:
+![Tests by area](docs/media/tests-by-area.svg)
 
-```text
-rv32-soc loader
-KHello from RV32I
-Clock: 50000000 Hz
-```
+![Injected bugs](docs/media/injected-bugs.svg)
+
+[Results in detail](docs/results.md) has the remaining charts and the data behind them.
 
 Placeholders, to be replaced only by real artifacts: *Vivado timing and utilization report*, *UART output
-from the board*, *photograph of the running board*.
+from the board*, *photograph and video of the running board*.
 
 ## Repository
 

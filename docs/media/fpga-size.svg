@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330">
+<title>Estimated share of the FPGA</title>
+<rect width="1000" height="330" rx="8" fill="#ffffff"/>
+<text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">The design uses a small part of the chip</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Share of an XC7A35T. Estimated with Yosys before placement, not a Vivado result.</text>
+<polyline points="200,100 200,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="200" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">0%</text>
+<polyline points="340,100 340,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="340" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">10%</text>
+<polyline points="480,100 480,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="480" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">20%</text>
+<polyline points="620,100 620,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="620" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">30%</text>
+<polyline points="760,100 760,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="760" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">40%</text>
+<polyline points="900,100 900,270" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="900" y="290" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">50%</text>
+<text x="188" y="127" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">LUTs</text>
+<text x="188" y="144" font-size="12" fill="#666666" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2,391 of 20,800</text>
+<path d="M200,118h156.9q4,0 4,4v14q0,4 -4,4h-156.9z" fill="#257de0"/>
+<text x="368.933" y="134" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">11.5%</text>
+<polyline points="550,110 550,148" fill="none" stroke="#666666" stroke-width="2" stroke-linejoin="round"/>
+<text x="556" y="134" font-size="12" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">limit 25%</text>
+<text x="188" y="179" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Flip-flops</text>
+<text x="188" y="196" font-size="12" fill="#666666" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">999 of 41,600</text>
+<path d="M200,170h29.6q4,0 4,4v14q0,4 -4,4h-29.6z" fill="#257de0"/>
+<text x="241.62" y="186" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">2.4%</text>
+<polyline points="410,162 410,200" fill="none" stroke="#666666" stroke-width="2" stroke-linejoin="round"/>
+<text x="416" y="186" font-size="12" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">limit 15%</text>
+<text x="188" y="231" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Block RAM tiles</text>
+<text x="188" y="248" font-size="12" fill="#666666" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">17 of 50</text>
+<path d="M200,222h472.0q4,0 4,4v14q0,4 -4,4h-472.0z" fill="#257de0"/>
+<text x="684" y="238" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">34.0%</text>
+<polyline points="760,214 760,252" fill="none" stroke="#666666" stroke-width="2" stroke-linejoin="round"/>
+<text x="766" y="238" font-size="12" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">limit 40%</text>
+</svg>

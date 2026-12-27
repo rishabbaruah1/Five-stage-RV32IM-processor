@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 388" width="1000" height="388">
+<title>Cycles per instruction by program</title>
+<rect width="1000" height="388" rx="8" fill="#ffffff"/>
+<text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Real programs need 1.6 to 1.8 cycles per instruction</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Complete run of each firmware program, from mcycle and minstret. Simulated.</text>
+<polyline points="330,98 330,336" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="318" y="118" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Memory march test</text>
+<path d="M330,104h361.3q4,0 4,4v10q0,4 -4,4h-361.3z" fill="#257de0"/>
+<text x="703.259" y="118" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.59</text>
+<text x="318" y="152" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Interrupted computation</text>
+<path d="M330,138h366.3q4,0 4,4v10q0,4 -4,4h-366.3z" fill="#257de0"/>
+<text x="708.255" y="152" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.61</text>
+<text x="318" y="186" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Interrupt-driven UART</text>
+<path d="M330,172h391.3q4,0 4,4v10q0,4 -4,4h-391.3z" fill="#257de0"/>
+<text x="733.342" y="186" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.72</text>
+<text x="318" y="220" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Self-test</text>
+<path d="M330,206h391.6q4,0 4,4v10q0,4 -4,4h-391.6z" fill="#257de0"/>
+<text x="733.588" y="220" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.72</text>
+<text x="318" y="254" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Echo at 115,200 baud</text>
+<path d="M330,240h402.1q4,0 4,4v10q0,4 -4,4h-402.1z" fill="#257de0"/>
+<text x="744.086" y="254" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.77</text>
+<text x="318" y="288" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Overlapping interrupts</text>
+<path d="M330,274h410.3q4,0 4,4v10q0,4 -4,4h-410.3z" fill="#257de0"/>
+<text x="752.293" y="288" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.80</text>
+<text x="318" y="322" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Boot loader and hello</text>
+<path d="M330,308h416.6q4,0 4,4v10q0,4 -4,4h-416.6z" fill="#257de0"/>
+<text x="758.589" y="322" font-size="15" fill="#191919" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">1.83</text>
+</svg>

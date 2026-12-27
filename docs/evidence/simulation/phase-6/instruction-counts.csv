@@ -1,0 +1,8 @@
+test,program,instructions,cycles
+S-SOC-02,Memory march test,750585,1191990
+S-SOC-05,Interrupted computation,153715,247451
+S-SOC-09,Interrupt-driven UART,459885,790486
+S-SOC-10,Overlapping interrupts,235450,424110
+S-SOC-14,"Echo at 115,200 baud",29182882,51525077
+S-SOC-15,Self-test,536918,923470
+S-SOC-16,Boot loader and hello,3961162,7243573

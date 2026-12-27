@@ -50,8 +50,9 @@ Each instruction reads registers, computes and writes back in the same stage. Th
 | Taken branch, jump, trap, `MRET` | 2 | The fetched instruction is discarded |
 | Peripheral access | 4 | Bus registers on both sides isolate timing |
 
-With 30% memory operations and 12% taken control transfers, that averages about 1.4 cycles per instruction. This average is an estimate. `S-SOC-12`
-measures the cycles in the table with `mcycle`.
+The planning estimate was 1.4 cycles per instruction, assuming 30% memory operations and 12% taken control
+transfers. Real firmware is slower: seven complete programs need [1.59 to 1.83](results.md#speed) cycles per
+instruction in simulation. `S-SOC-12` measures the cycles in the table with `mcycle`.
 
 **Expected critical path:** instruction RAM output, decode, register read, ALU, and then either the
 register file or the fetch address register. The branch target goes into that register instead of
