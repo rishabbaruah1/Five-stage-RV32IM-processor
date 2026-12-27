@@ -339,6 +339,8 @@ module soc_tb #(
       "reset":         test_reset();
       default:         $fatal(1, "unknown +case=%s", case_name);
     endcase
+    $display("\nRan %0d instructions in %0d cycles", dut.u_core.u_csr.minstret,
+             dut.u_core.u_csr.mcycle);
     finish_test(32'($time / CLK_PERIOD));
   end
 
