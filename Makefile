@@ -43,18 +43,35 @@ RUN_TESTS := VERILATOR="$(VERILATOR)" $(PYTHON) scripts/run_tests.py
 lint:
 	@$(RUN_TESTS) --lint-only --build-dir build/lint
 
+# Programs that run on the core testbench, one .S file each
+CORE_PROGRAMS := $(patsubst tb/core/%.S,build/programs/%.hex,$(wildcard tb/core/isa/*.S))
+
+.PHONY: programs
+programs: $(CORE_PROGRAMS)
+
+build/programs/%.elf: tb/core/%.S tb/core/test_macros.h tb/core/test.ld
+	@mkdir -p $(dir $@)
+	@$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -Itb/core -T tb/core/test.ld $< -o $@
+
+build/%.hex: build/%.elf
+	@$(RISCV_PREFIX)objcopy -O binary $< build/$*.bin
+	@$(PYTHON) scripts/bin2hex.py build/$*.bin $@
+
+# Keep the .elf files: they are needed to disassemble a failing program.
+.SECONDARY:
+
 .PHONY: test
-test:
+test: programs
 	@$(RUN_TESTS) $(if $(TEST),--test $(TEST))
 
 .PHONY: wave
-wave:
+wave: programs
 	@test -n "$(TEST)" || { echo "Usage: make wave TEST=U-RF-04"; exit 2; }
 	@$(RUN_TESTS) --test $(TEST) --wave --build-dir build/wave; \
 	  status=$$?; ls build/wave/$(TEST)*.vcd; exit $$status
 
 .PHONY: coverage
-coverage:
+coverage: programs
 	@rm -rf build/coverage
 	@$(RUN_TESTS) --coverage --build-dir build/coverage
 	@VERILATOR_COVERAGE="$(VERILATOR)_coverage" $(PYTHON) scripts/coverage.py

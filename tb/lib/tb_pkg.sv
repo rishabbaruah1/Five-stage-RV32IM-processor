@@ -12,9 +12,18 @@ package tb_pkg;
                                    input logic [31:0] want);
     checks++;
     if (got !== want) begin
-      errors++;
-      $display("MISMATCH at %0d ns: %s: got 0x%08x, want 0x%08x", $time, what, got, want);
+      report_error($sformatf("%s: got 0x%08x, want 0x%08x", what, got, want));
     end
+  endfunction
+
+  // For checks made outside the testbench, such as by a program under test.
+  function automatic void count_check();
+    checks++;
+  endfunction
+
+  function automatic void report_error(input string what);
+    errors++;
+    $display("MISMATCH at %0d ns: %s", $time, what);
   endfunction
 
   // Records every signal when the runner asks for it (make wave).

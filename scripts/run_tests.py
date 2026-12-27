@@ -86,6 +86,7 @@ def simulate(binary, test, seed, log, args):
     """Run one seed and return (status, detail, checks, cycles)."""
     command = [str(binary), f"+id={test['id']}", f"+case={test['case']}",
                f"+verilator+seed+{seed}", "+verilator+rand+reset+2"]
+    command += [f"+{option}" for option in test.get("plusargs", [])]
     if args.coverage:
         # Older Verilator releases reject this option in a build without coverage.
         command.append(f"+verilator+coverage+file+{log.with_suffix('.dat')}")
