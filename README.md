@@ -118,6 +118,24 @@ A test passes only if the simulation ends cleanly, prints one verdict and made a
 Results are saved in `build/sim/results.csv` with the tool version and Git commit. The current tests
 exercise a small example counter, not the SoC, so none of them count toward the 200-test criterion.
 
+### Firmware
+
+```bash
+make fw          # build the toolchain check and verify its instructions
+```
+
+This builds a small RV32I program with the project's compiler flags and memory layout, then checks that
+every instruction in it, including library code, is one the core will support. It is a compiler check,
+not the SoC firmware, and it has not run on any processor.
+
+To run everything above except coverage and the deliberate failure:
+
+```bash
+make check
+```
+
+The FPGA build and programming commands will be added in Phases 7 and 8.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)

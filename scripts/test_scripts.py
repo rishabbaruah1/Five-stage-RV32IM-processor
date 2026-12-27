@@ -7,6 +7,7 @@ deliberate fault must be reported, and reported for the right reason.
 
 import csv
 import json
+import os
 import re
 import subprocess
 import sys
@@ -15,6 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+RISCV_PREFIX = os.environ.get("RISCV_PREFIX", "riscv-none-elf-")
 
 # Fault ID: (expected status, pattern that its explanation must match)
 EXPECTED_FAULTS = {
@@ -104,6 +106,31 @@ class RunnerTest(unittest.TestCase):
         empty = subprocess.run(report + ["docs"], cwd=ROOT, capture_output=True, text=True)
         self.assertIn("No coverable lines", empty.stdout)
         self.assertNotIn("%", empty.stdout)
+
+
+class InstructionCheckTest(unittest.TestCase):
+    def check(self, isa):
+        with tempfile.TemporaryDirectory() as folder:
+            source, image = Path(folder) / "mul.c", Path(folder) / "mul.o"
+            source.write_text("unsigned f(unsigned a, unsigned b) { return a * b + 1; }\n")
+            subprocess.run([RISCV_PREFIX + "gcc", f"-march={isa}", "-mabi=ilp32", "-Os", "-c",
+                            str(source), "-o", str(image)], check=True)
+            return subprocess.run([sys.executable, "scripts/check_rv32i.py", str(image),
+                                   "--objdump", RISCV_PREFIX + "objdump"],
+                                  cwd=ROOT, capture_output=True, text=True)
+
+    def test_rv32i_code_is_accepted(self):
+        self.assertEqual(self.check("rv32i").returncode, 0)
+
+    def test_multiply_is_rejected(self):
+        done = self.check("rv32im")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("'mul' is not supported", done.stderr)
+
+    def test_compressed_code_is_rejected(self):
+        done = self.check("rv32ic")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("'c.", done.stderr)
 
 
 if __name__ == "__main__":

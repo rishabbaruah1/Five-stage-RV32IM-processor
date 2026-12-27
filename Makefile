@@ -22,11 +22,12 @@ help:
 	@echo "make coverage   run the regression and report line coverage of rtl/"
 	@echo "make selftest   check that the test tools detect deliberate faults"
 	@echo "make demo-fail  show one deliberate failure; this command must fail"
-	@echo "make check      run doctor, lint, selftest and test"
+	@echo "make fw         build the firmware toolchain check"
+	@echo "make check      run doctor, lint, selftest, test and fw"
 	@echo "make clean      delete build/"
 
 .PHONY: check
-check: doctor lint selftest test
+check: doctor lint selftest test fw
 	@echo "All checks passed"
 
 .PHONY: doctor
@@ -54,13 +55,33 @@ coverage:
 .PHONY: selftest
 selftest:
 	@VERILATOR="$(VERILATOR)" VERILATOR_COVERAGE="$(VERILATOR)_coverage" \
-	  $(PYTHON) scripts/test_scripts.py
+	  RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/test_scripts.py
 
 # Runs a design with an injected bug, so a non-zero exit is the correct result.
 .PHONY: demo-fail
 demo-fail:
 	@$(RUN_TESTS) --manifest tb/infra/fault_tests.json --test FAULT-MISMATCH \
 	  --build-dir build/demo-fail
+
+# ---- Firmware ---------------------------------------------------------------
+
+FW_CFLAGS := -march=rv32i_zicsr_zifencei -mabi=ilp32 -mstrict-align \
+             -std=c11 -Os -g -Wall -Wextra -Werror -ffreestanding
+# Code and data share one RAM and there is no memory protection, so a segment
+# that is both writable and executable is expected.
+FW_LDFLAGS := -nostdlib -Wl,--no-warn-rwx-segments
+FW_SRC    := fw/toolchain_check
+FW_ELF    := build/fw/toolchain_check.elf
+
+.PHONY: fw
+fw: $(FW_ELF)
+	@$(PYTHON) scripts/check_rv32i.py $(FW_ELF) --objdump $(RISCV_PREFIX)objdump
+	@$(RISCV_PREFIX)size $(FW_ELF)
+
+$(FW_ELF): $(FW_SRC)/start.S $(FW_SRC)/main.c $(FW_SRC)/link.ld Makefile
+	@mkdir -p $(dir $@)
+	$(RISCV_PREFIX)gcc $(FW_CFLAGS) $(FW_LDFLAGS) -T $(FW_SRC)/link.ld \
+	  $(FW_SRC)/start.S $(FW_SRC)/main.c -lgcc -o $@
 
 .PHONY: clean
 clean:
