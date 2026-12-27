@@ -26,6 +26,14 @@ package tb_pkg;
     $display("MISMATCH at %0d ns: %s", $time, what);
   endfunction
 
+  // A delay held in a variable draws a lint warning that it might be zero. Callers
+  // must pass a nonzero time.
+  task automatic wait_for(input time duration);
+    // verilator lint_off ZERODLY
+    #(duration);
+    // verilator lint_on ZERODLY
+  endtask
+
   // Records every signal when the runner asks for it (make wave).
   function automatic void start_wave();
     string path;

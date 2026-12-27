@@ -1,8 +1,11 @@
 # Peripheral registers
 
-Status: approved design, not yet implemented. The RTL constants must match this file.
+The RTL in `rtl/periph/` and the firmware header `fw/lib/soc.h` implement this file.
 
 All registers are 32 bits wide. Reserved bits read as zero and ignore writes. "Write 1 to clear" bits stay set if a new event arrives in the same cycle, so no event is lost.
+
+Writes to read-only registers are ignored. An offset that is not listed returns a bus error, which the core
+reports as an access fault. Registers accept only word accesses.
 
 ## UART, base `0x1000_0000`
 
@@ -14,6 +17,10 @@ Format is 8 data bits, no parity, 1 stop bit. Transmit and receive each have a 1
 | `0x04` | `STATUS` | Mixed | `0x0000_000A` | 0 receive data ready, 1 transmit FIFO empty, 2 transmit FIFO full, 3 transmitter idle, 4 receive overrun, 5 framing error, 6 transmit overflow. Bits 4 to 6 are write 1 to clear |
 | `0x08` | `CTRL` | Read, write | `0` | 0 transmit enable, 1 receive enable, 2 receive interrupt enable, 3 transmit-empty interrupt enable, 4 internal loopback |
 | `0x0C` | `BAUDDIV` | Read, write | `434` | Bits 15:0 = clocks per bit. Values below 16 are stored as 16. Change only while idle |
+
+A byte that arrives without a valid stop bit is dropped and sets the framing error flag. The receiver then
+waits for the line to return high, so a long break counts as one error. During loopback the transmit pin
+stays high.
 
 50 MHz ÷ 434 = 115,207 baud, which is 0.006% fast. The receiver samples mid-bit, and tests will check tolerance to a ±2% sender.
 
