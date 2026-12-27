@@ -39,6 +39,18 @@ module soc_tb #(
   // Pins behave like FPGA pads: a driven pin also reads back its own output.
   assign pins = (gpio_out & gpio_oe) | (pins_external & ~gpio_oe);
 
+  // ---- Bus rules, checked while all programs run -----------------------------------
+
+  assert property (@(posedge clk) disable iff (rst) dut.dmem_req && !dut.dmem_ready |=>
+                   dut.dmem_req && $stable({dut.dmem_we, dut.dmem_be, dut.dmem_addr}) &&
+                   (!dut.dmem_we || $stable(dut.dmem_wdata)))
+      else report_error("a data request changed before its reply");
+  assert property (@(posedge clk) disable iff (rst) $onehot0(dut.psel))
+      else report_error("two peripherals are selected");
+  assert property (@(posedge clk) disable iff (rst) (dut.psel != 0) && !dut.penable |=>
+                   $stable({dut.psel, dut.pwrite, dut.paddr, dut.pwdata}) && dut.penable)
+      else report_error("an APB transfer has no access phase");
+
   // ---- Serial line -----------------------------------------------------------
 
   uart_model peer (.line_o(rxd), .line_i(txd));
