@@ -7,7 +7,7 @@
 // instruction instead of undefined data.
 module ram #(
     parameter int unsigned ADDR_W = 14,  // in 32-bit words
-    parameter string INIT_FILE = ""
+    parameter INIT_FILE = ""
 ) (
     input  logic              clk_i,
     // Fetch port

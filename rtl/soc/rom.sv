@@ -1,7 +1,7 @@
 // Boot ROM: read-only block RAM with a fetch port and a data port.
 module rom #(
     parameter int unsigned ADDR_W = 10,  // in 32-bit words
-    parameter string INIT_FILE = ""
+    parameter INIT_FILE = ""
 ) (
     input  logic              clk_i,
     input  logic              a_en_i,

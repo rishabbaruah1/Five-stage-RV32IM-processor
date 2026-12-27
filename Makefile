@@ -6,6 +6,9 @@ include versions.env
 PYTHON    ?= python3
 VERILATOR ?= verilator
 
+# Application for sim-board and for the bitstream: a name from fw/apps
+PROGRAM   ?= monitor
+
 # Use the compiler from scripts/install_riscv_gcc.sh when it is there, otherwise
 # the one on PATH. Tools are passed by name because Make 3.81 can ignore an
 # exported PATH when it starts a simple command.
@@ -16,17 +19,25 @@ RISCV_PREFIX ?= $(if $(wildcard $(XPACK_BIN)riscv-none-elf-gcc),$(XPACK_BIN),)ri
 
 .PHONY: help
 help:
-	@echo "make doctor     check that the required tools are installed"
-	@echo "make lint       check all SystemVerilog, warnings are errors"
-	@echo "make test       run the regression suite, or one test or suite with TEST=<id>"
-	@echo "make wave       save waveforms for one test or suite, with TEST=<id>"
-	@echo "make official   run the 46 official RISC-V tests"
-	@echo "make coverage   run the regression and report line coverage of rtl/"
-	@echo "make selftest   check that the test tools detect deliberate faults"
-	@echo "make demo-fail  show one deliberate failure; this command must fail"
-	@echo "make fw         build the firmware toolchain check"
-	@echo "make check      run doctor, lint, selftest, test and fw"
-	@echo "make clean      delete build/"
+	@echo "Simulation"
+	@echo "  make check        run doctor, lint, selftest, test and fw"
+	@echo "  make doctor       check that the required tools are installed"
+	@echo "  make lint         check all SystemVerilog, warnings are errors"
+	@echo "  make test         run the regression, or one test or suite with TEST=<id>"
+	@echo "  make wave         save waveforms for one test or suite, with TEST=<id>"
+	@echo "  make coverage     run the regression and report line coverage of rtl/"
+	@echo "  make official     run the 46 official RISC-V tests"
+	@echo "  make inject-bugs  check that the regression catches 10 deliberate RTL bugs"
+	@echo "  make selftest     check that the test tools detect deliberate faults"
+	@echo "  make demo-fail    show one deliberate failure; this command must fail"
+	@echo "  make sim-board    run PROGRAM=<app> on a simulated board with a serial port"
+	@echo "Firmware and FPGA"
+	@echo "  make fw           build the boot ROM, applications and firmware tests"
+	@echo "  make bitstream    build the bitstream with PROGRAM=<app> (needs Vivado)"
+	@echo "  make netlist-sim  run the self-test on the synthesized netlist (needs Vivado)"
+	@echo "  make program      load the bitstream into the FPGA; make flash keeps it"
+	@echo "  scripts/board.py  load programs, test and measure a board"
+	@echo "  make clean        delete build/"
 
 .PHONY: check
 check: doctor lint selftest test fw
@@ -95,6 +106,27 @@ coverage: programs
 	@$(RUN_TESTS) --coverage --build-dir build/coverage
 	@VERILATOR_COVERAGE="$(VERILATOR)_coverage" $(PYTHON) scripts/coverage.py
 
+# Takes about 2 minutes for each of the 10 bugs.
+.PHONY: inject-bugs
+inject-bugs: programs
+	@VERILATOR="$(VERILATOR)" $(PYTHON) scripts/inject_bugs.py
+
+# Runs a program on a simulated board with a serial port. LOADER=1 turns switch 7
+# on. SIM_CLK_HZ=50000000 matches the real board but runs far below real time.
+SIM_CLK_HZ ?= 1843200
+SIM_BOARD  := build/sim_board_$(SIM_CLK_HZ)/sim
+
+$(SIM_BOARD): $(shell cat rtl/soc.f) tb/lib/tb_pkg.sv tb/lib/uart_model.sv tb/soc/sim_board.sv \
+              tb/soc/serial_port.cpp
+	@mkdir -p $(dir $@)
+	@$(VERILATOR) --binary -Wall --timescale 1ns/1ps -O3 --Mdir $(dir $@) -o sim \
+	  --top-module sim_board -GCLK_HZ=$(SIM_CLK_HZ) $(filter-out %reset_sync.sv,$^) > $(dir $@)build.log \
+	  || { cat $(dir $@)build.log; exit 1; }
+
+.PHONY: sim-board
+sim-board: programs $(SIM_BOARD)
+	@$(SIM_BOARD) $(if $(LOADER),+loader,+image=build/fw/apps/$(PROGRAM).hex)
+
 .PHONY: selftest
 selftest:
 	@VERILATOR="$(VERILATOR)" VERILATOR_COVERAGE="$(VERILATOR)_coverage" \
@@ -151,6 +183,43 @@ build/%.bin: build/%.elf
 	@$(RISCV_PREFIX)objcopy -O binary $< $@
 
 -include $(wildcard build/fw/*/*.d)
+
+# ---- FPGA (Basys 3) ---------------------------------------------------------
+
+VIVADO         ?= vivado
+OPENFPGALOADER ?= openFPGALoader
+BITSTREAM      := build/fpga/basys3_top.bit
+
+# Memory contents for the bitstream. A Vivado machine without the RISC-V compiler
+# can use a copy of build/fpga from another machine.
+.PHONY: fpga-images
+fpga-images: build/fw/boot/boot.hex build/fw/apps/$(PROGRAM).hex
+	@mkdir -p build/fpga
+	@cp build/fw/boot/boot.hex build/fpga/boot.mem
+	@cp build/fw/apps/$(PROGRAM).hex build/fpga/program.mem
+	@echo "The bitstream will start $(PROGRAM)"
+
+.PHONY: vivado
+vivado:
+	cd build/fpga && $(VIVADO) -mode batch -nojournal -log vivado.log \
+	  -source ../../fpga/basys3/build.tcl
+	$(PYTHON) scripts/check_reports.py
+
+.PHONY: bitstream
+bitstream: fpga-images
+	$(MAKE) vivado
+
+.PHONY: netlist-sim
+netlist-sim:
+	cd build/fpga && $(VIVADO) -mode batch -nojournal -log netlist_vivado.log \
+	  -source ../../fpga/basys3/netlist_sim.tcl
+	@grep "TB_RESULT .* verdict=PASS" build/fpga/netlist_sim.log
+
+.PHONY: program flash
+program:   # until power-off
+	$(OPENFPGALOADER) -b basys3 $(BITSTREAM)
+flash:     # permanent; needs the mode jumper JP1 on QSPI
+	$(OPENFPGALOADER) -b basys3 -f $(BITSTREAM)
 
 .PHONY: clean
 clean:

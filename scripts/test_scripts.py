@@ -154,5 +154,53 @@ class InstructionCheckTest(unittest.TestCase):
         self.assertIn("'c.", done.stderr)
 
 
+class ReportCheckTest(unittest.TestCase):
+    """The numbers below are invented. Only their layout follows Vivado's reports."""
+
+    TIMING = """
+    WNS(ns)  TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  WHS(ns)  THS(ns)  ...  WPWS(ns) ...
+    -------  -------  ---------------------  -------------------  -------  -------       --------
+      {setup}    0.000    0    100    0.050    0.000    0    100    4.500    0.000    0    50
+
+ There are 0 register/latch pins with no clock.
+ There are 0 pins that are not constrained for maximum delay.
+clk_100mhz        {{0.000 5.000}}      10.000          100.000
+  clk_unbuffered  {{0.000 10.000}}     20.000          50.000
+"""
+    UTILIZATION = """
+| Slice LUTs                 | {luts} |     0 |          0 |     20800 |
+| Slice Registers            | 1000 |     0 |          0 |     41600 |
+| Block RAM Tile    |   17 |     0 |          0 |        50 |
+"""
+
+    def check(self, setup="1.500", luts=2000, cdc="CDC Report\nCDC-3  Info  1", log="INFO: ok"):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, text in (("timing_summary.rpt", self.TIMING.format(setup=setup)),
+                               ("utilization.rpt", self.UTILIZATION.format(luts=luts)),
+                               ("cdc.rpt", cdc), ("vivado.log", log)):
+                (Path(folder) / name).write_text(text)
+            done = subprocess.run([sys.executable, "scripts/check_reports.py", "--dir", folder],
+                                  cwd=ROOT, capture_output=True, text=True)
+        return [line for line in done.stdout.splitlines() if line.startswith("AC-")], done
+
+    def test_good_reports_pass(self):
+        lines, done = self.check()
+        self.assertEqual(lines, ["AC-6: pass", "AC-7: pass", "AC-8: pass"], done.stdout)
+        self.assertEqual(done.returncode, 0)
+
+    def test_each_criterion_can_fail(self):
+        self.assertIn("AC-6: FAIL", self.check(setup="-0.001")[0])
+        self.assertIn("AC-7: FAIL", self.check(cdc="CDC Report\nCDC-1  Critical  1")[0])
+        self.assertIn("AC-7: FAIL", self.check(log="CRITICAL WARNING: [x] y")[0])
+        self.assertIn("AC-8: FAIL", self.check(luts=5201)[0])
+
+    def test_missing_reports_fail(self):
+        with tempfile.TemporaryDirectory() as folder:
+            done = subprocess.run([sys.executable, "scripts/check_reports.py", "--dir", folder],
+                                  cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1)
+        self.assertEqual(done.stdout.count("FAIL"), 3)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

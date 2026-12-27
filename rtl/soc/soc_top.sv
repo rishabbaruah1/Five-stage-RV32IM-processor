@@ -1,8 +1,8 @@
 // The complete SoC without any FPGA-specific parts.
 module soc_top #(
     parameter logic [31:0] CLK_HZ = 32'd50_000_000,
-    parameter string ROM_INIT = "",
-    parameter string RAM_INIT = ""
+    parameter ROM_INIT = "",
+    parameter RAM_INIT = ""
 ) (
     input  logic        clk_i,
     input  logic        rst_i,        // synchronous, active high

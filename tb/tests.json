@@ -64,6 +64,16 @@
       "top": "soc_tb",
       "params": {"CLK_HZ": 1843200},
       "sources": ["rtl/common/rv32_pkg.sv", "rtl/soc/soc_pkg.sv", "rtl/common/synchronizer.sv", "rtl/common/fifo.sv", "rtl/core/decoder.sv", "rtl/core/regfile.sv", "rtl/core/alu.sv", "rtl/core/lsu.sv", "rtl/core/csr.sv", "rtl/core/rv32_core.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "rtl/periph/gpio.sv", "rtl/periph/timer.sv", "rtl/periph/intc.sv", "rtl/periph/sysinfo.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/soc_bus.sv", "rtl/soc/soc_top.sv", "tb/lib/tb_pkg.sv", "tb/lib/uart_model.sv", "tb/soc/soc_tb.sv"]
+    },
+    "basys3_selftest": {
+      "top": "basys3_tb",
+      "params": {"PROGRAM": "\"build/fw/apps/selftest.hex\""},
+      "sources": ["rtl/common/rv32_pkg.sv", "rtl/soc/soc_pkg.sv", "rtl/common/synchronizer.sv", "rtl/common/reset_sync.sv", "rtl/common/fifo.sv", "rtl/core/decoder.sv", "rtl/core/regfile.sv", "rtl/core/alu.sv", "rtl/core/lsu.sv", "rtl/core/csr.sv", "rtl/core/rv32_core.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "rtl/periph/gpio.sv", "rtl/periph/timer.sv", "rtl/periph/intc.sv", "rtl/periph/sysinfo.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/soc_bus.sv", "rtl/soc/soc_top.sv", "tb/fpga/unisim_models.sv", "fpga/basys3/basys3_top.sv", "tb/lib/tb_pkg.sv", "tb/lib/uart_model.sv", "tb/fpga/basys3_tb.sv"]
+    },
+    "basys3_monitor": {
+      "top": "basys3_tb",
+      "params": {"PROGRAM": "\"build/fw/apps/monitor.hex\""},
+      "sources": ["rtl/common/rv32_pkg.sv", "rtl/soc/soc_pkg.sv", "rtl/common/synchronizer.sv", "rtl/common/reset_sync.sv", "rtl/common/fifo.sv", "rtl/core/decoder.sv", "rtl/core/regfile.sv", "rtl/core/alu.sv", "rtl/core/lsu.sv", "rtl/core/csr.sv", "rtl/core/rv32_core.sv", "rtl/periph/uart_tx.sv", "rtl/periph/uart_rx.sv", "rtl/periph/uart.sv", "rtl/periph/gpio.sv", "rtl/periph/timer.sv", "rtl/periph/intc.sv", "rtl/periph/sysinfo.sv", "rtl/soc/apb_bridge.sv", "rtl/soc/ram.sv", "rtl/soc/rom.sv", "rtl/soc/soc_bus.sv", "rtl/soc/soc_top.sv", "tb/fpga/unisim_models.sv", "fpga/basys3/basys3_top.sv", "tb/lib/tb_pkg.sv", "tb/lib/uart_model.sv", "tb/fpga/basys3_tb.sv"]
     }
   },
   "tests": [
@@ -512,6 +522,10 @@
     {"id": "S-SOC-21", "bench": "soc_slow_clock", "case": "reset", "counted": true, "plusargs": ["image=build/fw/apps/monitor"], "timeout_s": 300,
      "purpose": "Twenty resets at random times each restart the program"},
     {"id": "S-SOC-22", "bench": "soc_slow_clock", "case": "crash", "counted": true, "plusargs": ["image=build/fw/tests/crash"], "timeout_s": 300,
-     "purpose": "An unexpected exception prints its cause and stops the program"}
+     "purpose": "An unexpected exception prints its cause and stops the program"},
+    {"id": "S-BRD-01", "bench": "basys3_selftest", "case": "selftest", "counted": true,
+     "purpose": "The board wrapper starts the clock, releases reset and passes the self-test"},
+    {"id": "S-BRD-02", "bench": "basys3_monitor", "case": "pins", "counted": true,
+     "purpose": "Every switch, button, LED and Pmod pin reaches its GPIO bit"}
   ]
 }
