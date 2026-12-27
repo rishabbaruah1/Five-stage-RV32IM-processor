@@ -1,0 +1,20 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+INFRA-01,sat_counter,reset,False,PASS,1,,2,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,"Example counter clears on reset, even while enabled"
+INFRA-02,sat_counter,saturate,False,PASS,1,,18,20,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,Example counter counts up and holds at its maximum
+INFRA-03,sat_counter,random_enable,False,PASS,3,,600,606,0.01,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,Example counter matches a separate model under random enables
+U-RF-01,regfile,read_write,True,PASS,1,,128,66,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,Every register holds its own value and reads back on both ports
+U-RF-02,regfile,write_enable,True,PASS,1,,64,65,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,Registers keep their values when write enable is low
+U-RF-03,regfile,x0,True,PASS,3,,18,9,0.01,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,x0 reads as zero before and after a write to it
+U-RF-04,regfile,same_cycle,True,PASS,1,,16,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,Reading and writing one register in the same cycle returns the old value until the clock edge
+U-ALU-01,alu,add,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,ADD wraps on overflow
+U-ALU-02,alu,sub,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,SUB computes a minus b and wraps on underflow
+U-ALU-03,alu,and,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,AND combines each bit pair
+U-ALU-04,alu,or,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,OR combines each bit pair
+U-ALU-05,alu,xor,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,XOR combines each bit pair
+U-ALU-06,alu,sll,True,PASS,1,,35,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,SLL shifts left by every amount and uses only the low 5 bits of b
+U-ALU-07,alu,srl,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,SRL fills with zeros and uses only the low 5 bits of b
+U-ALU-08,alu,sra,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,SRA fills with the sign bit and uses only the low 5 bits of b
+U-ALU-09,alu,slt,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,"SLT compares as signed, including pairs whose difference overflows"
+U-ALU-10,alu,sltu,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,SLTU compares as unsigned
+U-ALU-11,alu,flags,True,PASS,1,,210,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,"Equal, signed and unsigned less-than flags are correct for every operation"
+U-ALU-12,alu,random,True,PASS,3,,6000,0,0.01,,Verilator 5.054 2026-11-01 rev v5.054,dd1b3dc42218,True,All operations match an independent model on random and boundary operands

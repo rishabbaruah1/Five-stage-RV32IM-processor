@@ -3,9 +3,11 @@
 A 32-bit RISC-V system-on-chip for the Digilent Basys 3 FPGA board, with bare-metal firmware in C and
 assembly.
 
-**Status: Phase 3 of 9. The test infrastructure works on macOS and Linux. The register file and ALU
-pass their unit tests in simulation. The rest of the processor does not exist yet.** This README separates what is planned from what
-has been built and tested. The [roadmap](docs/roadmap.md) lists every phase and its exit criteria.
+**Status: Phase 3 of 9.** The test infrastructure works on macOS and Linux. The register file and ALU
+pass their unit tests in simulation. The rest of the processor does not exist yet.
+
+This README separates what is planned from what has been built and tested. The
+[roadmap](docs/roadmap.md) lists every phase and its exit criteria.
 
 ## Planned hardware and software
 
