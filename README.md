@@ -112,12 +112,17 @@ make lint        # check all SystemVerilog, warnings are errors
 make test        # run the regression suite
 make selftest    # check that the test tools detect deliberate faults
 make demo-fail   # show one deliberate failure; this command must fail
+make wave TEST=INFRA-02   # save waveforms for one test or suite
 make coverage    # report line coverage of rtl/
 ```
 
 A test passes only if the simulation ends cleanly, prints one verdict and made at least one comparison.
 Results are saved in `build/sim/results.csv` with the tool version and Git commit. The current tests
 exercise a small example counter, not the SoC, so none of them count toward the 200-test criterion.
+
+Tests for an unfinished module are marked pending. `make test` skips and reports them, and
+`make test TEST=U-ALU` runs them by name. The register file and ALU suites are pending now, and they fail
+because those modules are still stubs.
 
 ### Firmware
 
@@ -144,8 +149,8 @@ silicon Mac with macOS 15.5. GitHub Actions has not run yet.
 
 | Result | Status |
 | --- | --- |
-| Test infrastructure | 10 of 10 self-tests and 3 of 3 example tests pass on [Linux](docs/evidence/simulation/phase-2/README.md) and [macOS](docs/evidence/simulation/phase-2/macos-check.md) |
-| Original tests counted toward the 200-test criterion | 0 |
+| Test infrastructure at the end of Phase 2 | 10 of 10 self-tests and 3 of 3 example tests pass on [Linux](docs/evidence/simulation/phase-2/README.md) and [macOS](docs/evidence/simulation/phase-2/macos-check.md) |
+| Original tests counted toward the 200-test criterion | 0 passing; 16 written and pending |
 | Official RISC-V tests | Not yet run |
 | FPGA utilization and timing | Not yet run |
 | Tests on physical hardware | Not yet run |
@@ -160,6 +165,7 @@ Placeholders, to be replaced only by real artifacts:
 
 - [Architecture](docs/architecture.md) and [peripheral registers](docs/registers.md)
 - [Acceptance criteria](docs/acceptance-criteria.md) and [verification plan](docs/verification.md)
+- [Module specifications](docs/modules/README.md)
 - [Toolchain](docs/toolchain.md) and [roadmap](docs/roadmap.md)
 - [Evidence](docs/evidence/README.md) and phase reviews: [Phase 1](docs/phase-reviews/phase-1.md),
   [Phase 2](docs/phase-reviews/phase-2.md)
@@ -168,8 +174,12 @@ Placeholders, to be replaced only by real artifacts:
 
 The project owner approved the architecture and criteria and will write the modules listed under
 [Modules to write by hand](docs/roadmap.md#modules-to-write-by-hand). The documents, test runner and
-build scripts so far were written with AI assistance (Claude). This section will list the author of each
-RTL module and driver as it is added.
+build scripts so far were written with AI assistance (Claude).
+
+| Module | Implementation | Specification and tests | Status |
+| --- | --- | --- | --- |
+| Register file | Project owner | AI-assisted | Not yet written |
+| ALU | Project owner | AI-assisted | Not yet written |
 
 ## License
 
