@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 324" font-family="Menlo, Consolas, monospace" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="12" y="22" font-size="14" font-weight="bold">MRET returns to the interrupted instruction (I-TRAP-13)</text>
+<line x1="170.0" y1="50" x2="170.0" y2="314" stroke="#e3e3e3"/>
+<line x1="282.5" y1="50" x2="282.5" y2="314" stroke="#e3e3e3"/>
+<text x="282.5" y="44" text-anchor="middle" fill="#666" font-size="10">720 ns</text>
+<line x1="395.0" y1="50" x2="395.0" y2="314" stroke="#e3e3e3"/>
+<line x1="507.5" y1="50" x2="507.5" y2="314" stroke="#e3e3e3"/>
+<text x="507.5" y="44" text-anchor="middle" fill="#666" font-size="10">760 ns</text>
+<line x1="620.0" y1="50" x2="620.0" y2="314" stroke="#e3e3e3"/>
+<line x1="732.5" y1="50" x2="732.5" y2="314" stroke="#e3e3e3"/>
+<text x="732.5" y="44" text-anchor="middle" fill="#666" font-size="10">800 ns</text>
+<line x1="845.0" y1="50" x2="845.0" y2="314" stroke="#e3e3e3"/>
+<line x1="957.5" y1="50" x2="957.5" y2="314" stroke="#e3e3e3"/>
+<text x="957.5" y="44" text-anchor="middle" fill="#666" font-size="10">840 ns</text>
+<line x1="1070.0" y1="50" x2="1070.0" y2="314" stroke="#e3e3e3"/>
+<text x="160" y="77" text-anchor="end">clk</text>
+<polyline points="170.0,77 226.2,77 226.2,61 282.5,61 282.5,77 338.8,77 338.8,61 395.0,61 395.0,77 451.2,77 451.2,61 507.5,61 507.5,77 563.8,77 563.8,61 620.0,61 620.0,77 676.2,77 676.2,61 732.5,61 732.5,77 788.8,77 788.8,61 845.0,61 845.0,77 901.2,77 901.2,61 957.5,61 957.5,77 1013.8,77 1013.8,61 1070.0,61" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="105" text-anchor="end">fetch_pc</text>
+<rect x="170.0" y="89" width="281.2" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="310.6" y="101" text-anchor="middle">80000104</text>
+<rect x="451.2" y="89" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="507.5" y="101" text-anchor="middle">80000108</text>
+<rect x="563.8" y="89" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="620.0" y="101" text-anchor="middle">80000038</text>
+<rect x="676.2" y="89" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="732.5" y="101" text-anchor="middle">8000003c</text>
+<rect x="788.8" y="89" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="845.0" y="101" text-anchor="middle">80000040</text>
+<rect x="901.2" y="89" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="957.5" y="101" text-anchor="middle">80000044</text>
+<rect x="1013.8" y="89" width="56.2" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="160" y="133" text-anchor="end">ex_valid</text>
+<polyline points="170.0,117 563.8,117 563.8,133 676.2,133 676.2,117 1070.0,117" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="161" text-anchor="end">ex_pc</text>
+<rect x="170.0" y="145" width="281.2" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="310.6" y="157" text-anchor="middle">80000100</text>
+<rect x="451.2" y="145" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="507.5" y="157" text-anchor="middle">80000104</text>
+<rect x="563.8" y="145" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="620.0" y="157" text-anchor="middle">80000108</text>
+<rect x="676.2" y="145" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="732.5" y="157" text-anchor="middle">80000038</text>
+<rect x="788.8" y="145" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="845.0" y="157" text-anchor="middle">8000003c</text>
+<rect x="901.2" y="145" width="112.5" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="957.5" y="157" text-anchor="middle">80000040</text>
+<rect x="1013.8" y="145" width="56.2" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="160" y="189" text-anchor="end">mret</text>
+<polyline points="170.0,189 451.2,189 451.2,173 563.8,173 563.8,189 1070.0,189" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="217" text-anchor="end">redirect</text>
+<polyline points="170.0,217 451.2,217 451.2,201 563.8,201 563.8,217 1070.0,217" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="245" text-anchor="end">mstatus.MIE</text>
+<polyline points="170.0,245 563.8,245 563.8,229 1070.0,229" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="273" text-anchor="end">mstatus.MPIE</text>
+<polyline points="170.0,257 1070.0,257" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="301" text-anchor="end">mepc</text>
+<rect x="170.0" y="285" width="900.0" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="620.0" y="297" text-anchor="middle">80000038</text>
+</svg>

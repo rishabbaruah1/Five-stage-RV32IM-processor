@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 380" font-family="Menlo, Consolas, monospace" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="12" y="22" font-size="14" font-weight="bold">Loads and stores stall both stages until the bus answers (I-ISA-13)</text>
+<line x1="170.0" y1="50" x2="170.0" y2="370" stroke="#e3e3e3"/>
+<line x1="251.8" y1="50" x2="251.8" y2="370" stroke="#e3e3e3"/>
+<text x="251.8" y="44" text-anchor="middle" fill="#666" font-size="10">160 ns</text>
+<line x1="333.6" y1="50" x2="333.6" y2="370" stroke="#e3e3e3"/>
+<line x1="415.5" y1="50" x2="415.5" y2="370" stroke="#e3e3e3"/>
+<text x="415.5" y="44" text-anchor="middle" fill="#666" font-size="10">200 ns</text>
+<line x1="497.3" y1="50" x2="497.3" y2="370" stroke="#e3e3e3"/>
+<line x1="579.1" y1="50" x2="579.1" y2="370" stroke="#e3e3e3"/>
+<text x="579.1" y="44" text-anchor="middle" fill="#666" font-size="10">240 ns</text>
+<line x1="660.9" y1="50" x2="660.9" y2="370" stroke="#e3e3e3"/>
+<line x1="742.7" y1="50" x2="742.7" y2="370" stroke="#e3e3e3"/>
+<text x="742.7" y="44" text-anchor="middle" fill="#666" font-size="10">280 ns</text>
+<line x1="824.5" y1="50" x2="824.5" y2="370" stroke="#e3e3e3"/>
+<line x1="906.4" y1="50" x2="906.4" y2="370" stroke="#e3e3e3"/>
+<text x="906.4" y="44" text-anchor="middle" fill="#666" font-size="10">320 ns</text>
+<line x1="988.2" y1="50" x2="988.2" y2="370" stroke="#e3e3e3"/>
+<line x1="1070.0" y1="50" x2="1070.0" y2="370" stroke="#e3e3e3"/>
+<text x="1070.0" y="44" text-anchor="middle" fill="#666" font-size="10">360 ns</text>
+<text x="160" y="77" text-anchor="end">clk</text>
+<polyline points="170.0,77 210.9,77 210.9,61 251.8,61 251.8,77 292.7,77 292.7,61 333.6,61 333.6,77 374.5,77 374.5,61 415.5,61 415.5,77 456.4,77 456.4,61 497.3,61 497.3,77 538.2,77 538.2,61 579.1,61 579.1,77 620.0,77 620.0,61 660.9,61 660.9,77 701.8,77 701.8,61 742.7,61 742.7,77 783.6,77 783.6,61 824.5,61 824.5,77 865.5,77 865.5,61 906.4,61 906.4,77 947.3,77 947.3,61 988.2,61 988.2,77 1029.1,77 1029.1,61 1070.0,61" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="105" text-anchor="end">fetch_pc</text>
+<rect x="170.0" y="89" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<rect x="210.9" y="89" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="292.7" y="101" text-anchor="middle">80000014</text>
+<rect x="374.5" y="89" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="415.5" y="101" text-anchor="middle">80000018</text>
+<rect x="456.4" y="89" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="497.3" y="101" text-anchor="middle">8000001c</text>
+<rect x="538.2" y="89" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="579.1" y="101" text-anchor="middle">80000020</text>
+<rect x="620.0" y="89" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="660.9" y="101" text-anchor="middle">80000024</text>
+<rect x="701.8" y="89" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="783.6" y="101" text-anchor="middle">80000028</text>
+<rect x="865.5" y="89" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="947.3" y="101" text-anchor="middle">8000002c</text>
+<rect x="1029.1" y="89" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="160" y="133" text-anchor="end">ex_valid</text>
+<polyline points="170.0,117 1070.0,117" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="161" text-anchor="end">ex_pc</text>
+<rect x="170.0" y="145" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<rect x="210.9" y="145" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="292.7" y="157" text-anchor="middle">80000010</text>
+<rect x="374.5" y="145" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="415.5" y="157" text-anchor="middle">80000014</text>
+<rect x="456.4" y="145" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="497.3" y="157" text-anchor="middle">80000018</text>
+<rect x="538.2" y="145" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="579.1" y="157" text-anchor="middle">8000001c</text>
+<rect x="620.0" y="145" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="660.9" y="157" text-anchor="middle">80000020</text>
+<rect x="701.8" y="145" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="783.6" y="157" text-anchor="middle">80000024</text>
+<rect x="865.5" y="145" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="947.3" y="157" text-anchor="middle">80000028</text>
+<rect x="1029.1" y="145" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="160" y="189" text-anchor="end">instr</text>
+<rect x="170.0" y="173" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<rect x="210.9" y="173" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="292.7" y="185" text-anchor="middle">5a503</text>
+<rect x="374.5" y="173" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="415.5" y="185" text-anchor="middle">118193</text>
+<rect x="456.4" y="173" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="497.3" y="185" text-anchor="middle">89abdfb7</text>
+<rect x="538.2" y="173" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="579.1" y="185" text-anchor="middle">deff8f93</text>
+<rect x="620.0" y="173" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="660.9" y="185" text-anchor="middle">7f51c63</text>
+<rect x="701.8" y="173" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="783.6" y="185" text-anchor="middle">42223</text>
+<rect x="865.5" y="173" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="947.3" y="185" text-anchor="middle">ffc5a503</text>
+<rect x="1029.1" y="173" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="160" y="217" text-anchor="end">stall</text>
+<polyline points="170.0,217 210.9,217 210.9,201 292.7,201 292.7,217 701.8,217 701.8,201 783.6,201 783.6,217 865.5,217 865.5,201 947.3,201 947.3,217 1070.0,217" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="245" text-anchor="end">dmem_req</text>
+<polyline points="170.0,245 210.9,245 210.9,229 374.5,229 374.5,245 701.8,245 701.8,229 1029.1,229 1029.1,245 1070.0,245" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="273" text-anchor="end">dmem_ready</text>
+<polyline points="170.0,273 292.7,273 292.7,257 374.5,257 374.5,273 783.6,273 783.6,257 865.5,257 865.5,273 947.3,273 947.3,257 1029.1,257 1029.1,273 1070.0,273" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="301" text-anchor="end">dmem_rdata</text>
+<rect x="170.0" y="285" width="122.7" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="231.4" y="297" text-anchor="middle">46b3733b</text>
+<rect x="292.7" y="285" width="490.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="538.2" y="297" text-anchor="middle">89abcdef</text>
+<rect x="783.6" y="285" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="865.5" y="297" text-anchor="middle">b722072d</text>
+<rect x="947.3" y="285" width="122.7" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="1008.6" y="297" text-anchor="middle">7f80ff01</text>
+<text x="160" y="329" text-anchor="end">rd_we</text>
+<polyline points="170.0,313 210.9,313 210.9,329 292.7,329 292.7,313 620.0,313 620.0,329 947.3,329 947.3,313 1070.0,313" fill="none" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="160" y="357" text-anchor="end">rd_data</text>
+<rect x="170.0" y="341" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<rect x="210.9" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="251.8" y="353" text-anchor="middle">46b3733b</text>
+<rect x="292.7" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="333.6" y="353" text-anchor="middle">89abcdef</text>
+<rect x="374.5" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="415.5" y="353" text-anchor="middle">1</text>
+<rect x="456.4" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="497.3" y="353" text-anchor="middle">89abd000</text>
+<rect x="538.2" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="579.1" y="353" text-anchor="middle">89abcdef</text>
+<rect x="620.0" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="660.9" y="353" text-anchor="middle">13579bde</text>
+<rect x="701.8" y="341" width="163.6" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="783.6" y="353" text-anchor="middle">f0000004</text>
+<rect x="865.5" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="906.4" y="353" text-anchor="middle">b722072d</text>
+<rect x="947.3" y="341" width="81.8" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="988.2" y="353" text-anchor="middle">7f80ff01</text>
+<rect x="1029.1" y="341" width="40.9" height="16" fill="#eef4fd" stroke="#1f5fbf"/>
+<text x="1049.5" y="353" text-anchor="middle">2</text>
+</svg>

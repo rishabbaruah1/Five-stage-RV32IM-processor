@@ -1,7 +1,7 @@
 # Architecture
 
-Status: approved design. No RTL or firmware exists yet, so every size, speed and cycle count here is
-an estimate. Register details are in [registers.md](registers.md).
+Status: the processor is implemented and tested. The rest of the SoC is not built yet. Sizes and speeds
+are estimates. Register details are in [registers.md](registers.md).
 
 ## Processor
 
@@ -52,7 +52,10 @@ Each instruction reads registers, computes and writes back in the same stage. Th
 
 With 30% memory operations and 12% taken control transfers, that averages about 1.4 cycles per instruction. This is an estimate; `mcycle` and `minstret` will give the real figure.
 
-**Expected critical path:** instruction RAM output, decode, register read, compare, next-PC select, RAM address. The estimate is 12 to 16 ns of the 20 ns budget. If the report disagrees, the first fix is to register the branch decision, which costs one cycle per taken branch.
+**Expected critical path:** instruction RAM output, decode, register read, ALU, and then either the
+register file or the fetch address register. The branch target goes into that register instead of
+straight to the RAM address. This costs one cycle per taken branch and keeps the RAM address pins off
+the longest path. No timing figure exists until Vivado runs in Phase 5 or later.
 
 **Trade-off:** a classic five-stage pipeline would clock faster but needs forwarding, load-use stalls and harder trap logic. At a fixed 50 MHz that extra speed goes unused.
 

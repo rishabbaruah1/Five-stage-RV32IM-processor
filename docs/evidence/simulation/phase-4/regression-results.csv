@@ -1,0 +1,116 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+INFRA-01,sat_counter,reset,False,PASS,1,,2,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Example counter clears on reset, even while enabled"
+INFRA-02,sat_counter,saturate,False,PASS,1,,18,20,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Example counter counts up and holds at its maximum
+INFRA-03,sat_counter,random_enable,False,PASS,3,,600,606,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Example counter matches a separate model under random enables
+U-RF-01,regfile,read_write,True,PASS,1,,128,66,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Every register holds its own value and reads back on both ports
+U-RF-02,regfile,write_enable,True,PASS,1,,64,65,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Registers keep their values when write enable is low
+U-RF-03,regfile,x0,True,PASS,3,,18,9,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,x0 reads as zero before and after a write to it
+U-RF-04,regfile,same_cycle,True,PASS,1,,16,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Reading and writing one register in the same cycle returns the old value until the clock edge
+U-ALU-01,alu,add,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ADD wraps on overflow
+U-ALU-02,alu,sub,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SUB computes a minus b and wraps on underflow
+U-ALU-03,alu,and,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,AND combines each bit pair
+U-ALU-04,alu,or,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,OR combines each bit pair
+U-ALU-05,alu,xor,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,XOR combines each bit pair
+U-ALU-06,alu,sll,True,PASS,1,,35,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLL shifts left by every amount and uses only the low 5 bits of b
+U-ALU-07,alu,srl,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRL fills with zeros and uses only the low 5 bits of b
+U-ALU-08,alu,sra,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRA fills with the sign bit and uses only the low 5 bits of b
+U-ALU-09,alu,slt,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"SLT compares as signed, including pairs whose difference overflows"
+U-ALU-10,alu,sltu,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLTU compares as unsigned
+U-ALU-11,alu,flags,True,PASS,1,,210,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Equal, signed and unsigned less-than flags are correct for every operation"
+U-ALU-12,alu,random,True,PASS,3,,6000,0,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,All operations match an independent model on random and boundary operands
+U-DEC-01,decoder,imm_i,True,PASS,1,,500,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,I-type immediates are sign-extended
+U-DEC-02,decoder,imm_s,True,PASS,1,,500,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,S-type immediates are reassembled from two fields
+U-DEC-03,decoder,imm_b,True,PASS,1,,500,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,B-type immediates are reassembled as even byte offsets
+U-DEC-04,decoder,imm_u,True,PASS,1,,2000,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"U-type immediates fill the upper 20 bits, with zero or PC as first operand"
+U-DEC-05,decoder,imm_j,True,PASS,1,,500,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,J-type immediates are reassembled as even byte offsets
+U-DEC-06,decoder,arithmetic,True,PASS,1,,114,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Every arithmetic instruction selects its ALU operation and operands
+U-DEC-07,decoder,memory,True,PASS,1,,58,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Loads and stores select size, extension and address operands"
+U-DEC-08,decoder,control_flow,True,PASS,1,,18,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Branches and jumps set the right control signals and link value
+U-DEC-09,decoder,system,True,PASS,1,,24,0,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"CSR, trap, WFI and fence instructions are told apart"
+U-DEC-10,decoder,illegal,True,PASS,1,,70972,0,0.03,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Legality matches the ISA manual for 50,000 random words, and illegal words have no effect"
+U-LSU-01,lsu,load_word,True,PASS,1,,7,4,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A word load returns the bus data unchanged
+U-LSU-02,lsu,load_signed,True,PASS,1,,42,14,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Signed byte and halfword loads pick the lane and extend the sign
+U-LSU-03,lsu,load_unsigned,True,PASS,1,,28,10,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Unsigned byte and halfword loads fill with zeros
+U-LSU-04,lsu,store_word,True,PASS,1,,7,4,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A word store enables all four lanes
+U-LSU-05,lsu,store_half,True,PASS,1,,14,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Halfword stores enable the addressed half
+U-LSU-06,lsu,store_byte,True,PASS,1,,28,10,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Byte stores enable the addressed lane
+U-LSU-07,lsu,misaligned_load,True,PASS,1,,24,3,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Misaligned loads are reported and never reach the bus
+U-LSU-08,lsu,misaligned_store,True,PASS,1,,24,3,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Misaligned stores are reported and never reach the bus
+U-LSU-09,lsu,wait_cycles,True,PASS,3,,2908,1310,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,The request stays stable through random wait cycles
+U-LSU-10,lsu,error,True,PASS,1,,17,9,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A bus error is reported with the access that caused it
+I-ISA-01,core,lui,True,PASS,2,,8,64,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LUI behaves as specified when executed from memory
+I-ISA-02,core,auipc,True,PASS,2,,6,69,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,AUIPC behaves as specified when executed from memory
+I-ISA-03,core,jal,True,PASS,2,,8,88,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,JAL behaves as specified when executed from memory
+I-ISA-04,core,jalr,True,PASS,2,,4,79,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,JALR behaves as specified when executed from memory
+I-ISA-05,core,beq,True,PASS,2,,12,190,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BEQ behaves as specified when executed from memory
+I-ISA-06,core,bne,True,PASS,2,,12,190,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BNE behaves as specified when executed from memory
+I-ISA-07,core,blt,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BLT behaves as specified when executed from memory
+I-ISA-08,core,bge,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BGE behaves as specified when executed from memory
+I-ISA-09,core,bltu,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BLTU behaves as specified when executed from memory
+I-ISA-10,core,bgeu,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,BGEU behaves as specified when executed from memory
+I-ISA-11,core,lb,True,PASS,2,,18,170,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LB behaves as specified when executed from memory
+I-ISA-12,core,lh,True,PASS,2,,14,148,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LH behaves as specified when executed from memory
+I-ISA-13,core,lw,True,PASS,2,,10,115,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LW behaves as specified when executed from memory
+I-ISA-14,core,lbu,True,PASS,2,,18,170,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LBU behaves as specified when executed from memory
+I-ISA-15,core,lhu,True,PASS,2,,12,135,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,LHU behaves as specified when executed from memory
+I-ISA-16,core,sb,True,PASS,2,,10,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SB behaves as specified when executed from memory
+I-ISA-17,core,sh,True,PASS,2,,6,123,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SH behaves as specified when executed from memory
+I-ISA-18,core,sw,True,PASS,2,,6,123,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SW behaves as specified when executed from memory
+I-ISA-19,core,addi,True,PASS,2,,16,148,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ADDI behaves as specified when executed from memory
+I-ISA-20,core,slti,True,PASS,2,,20,181,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLTI behaves as specified when executed from memory
+I-ISA-21,core,sltiu,True,PASS,2,,20,181,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLTIU behaves as specified when executed from memory
+I-ISA-22,core,xori,True,PASS,2,,12,128,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,XORI behaves as specified when executed from memory
+I-ISA-23,core,ori,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ORI behaves as specified when executed from memory
+I-ISA-24,core,andi,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ANDI behaves as specified when executed from memory
+I-ISA-25,core,slli,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLLI behaves as specified when executed from memory
+I-ISA-26,core,srli,True,PASS,2,,12,122,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRLI behaves as specified when executed from memory
+I-ISA-27,core,srai,True,PASS,2,,16,158,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRAI behaves as specified when executed from memory
+I-ISA-28,core,add,True,PASS,2,,16,186,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ADD behaves as specified when executed from memory
+I-ISA-29,core,sub,True,PASS,2,,16,174,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SUB behaves as specified when executed from memory
+I-ISA-30,core,sll,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLL behaves as specified when executed from memory
+I-ISA-31,core,slt,True,PASS,2,,16,172,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLT behaves as specified when executed from memory
+I-ISA-32,core,sltu,True,PASS,2,,16,172,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SLTU behaves as specified when executed from memory
+I-ISA-33,core,xor,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,XOR behaves as specified when executed from memory
+I-ISA-34,core,srl,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRL behaves as specified when executed from memory
+I-ISA-35,core,sra,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,SRA behaves as specified when executed from memory
+I-ISA-36,core,or,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,OR behaves as specified when executed from memory
+I-ISA-37,core,and,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,AND behaves as specified when executed from memory
+I-ISA-38,core,fence,True,PASS,2,,4,62,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,FENCE behaves as specified when executed from memory
+U-CSR-01,csr,reset_values,True,PASS,1,,17,2,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Every register has its documented reset value and no interrupt is active
+U-CSR-02,csr,write,True,PASS,1,,10,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,CSRRW replaces all 32 bits and leaves other registers alone
+U-CSR-03,csr,set_clear,True,PASS,1,,4,5,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,CSRRS sets and CSRRC clears only the selected bits
+U-CSR-04,csr,commit,True,PASS,1,,2,5,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A cancelled CSR instruction does not write
+U-CSR-05,csr,fixed_values,True,PASS,1,,20,4,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Identification and unimplemented counter registers read as fixed values
+U-CSR-06,csr,read_only,True,PASS,1,,10,2,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Writing a read-only register is illegal, reading it is not"
+U-CSR-07,csr,unknown,True,PASS,1,,4096,206,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Exactly the documented addresses exist, checked over all 4,096"
+U-CSR-08,csr,legal_values,True,PASS,1,,14,9,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Reserved and fixed fields ignore writes
+U-CSR-09,csr,mcycle,True,PASS,1,,10,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,mcycle counts every cycle and carries into its upper half
+U-CSR-10,csr,minstret,True,PASS,1,,10,14,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,minstret counts only retired instructions
+U-CSR-11,csr,trap_entry,True,PASS,1,,14,6,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"A trap saves its cause, address, value and interrupt enable"
+U-CSR-12,csr,mret,True,PASS,1,,4,8,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,MRET restores the interrupt enable
+U-CSR-13,csr,interrupts,True,PASS,1,,586,258,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"Every combination of pending and enable bits gives the right request, wake-up and priority"
+U-CSR-14,csr,trap_priority,True,PASS,1,,2,4,0.0,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A trap overrides a CSR write in the same cycle
+I-TRAP-01,core,illegal_instruction,True,PASS,2,,34,385,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Illegal encodings trap and change nothing
+I-TRAP-02,core,illegal_csr,True,PASS,2,,40,434,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Unknown and read-only CSR accesses trap
+I-TRAP-03,core,ebreak,True,PASS,2,,8,114,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,EBREAK traps with its own address
+I-TRAP-04,core,ecall,True,PASS,2,,8,114,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,ECALL traps as a machine-mode call
+I-TRAP-05,core,jump_misaligned,True,PASS,2,,18,228,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Jumps to misaligned targets trap without writing the link register
+I-TRAP-06,core,branch_misaligned,True,PASS,2,,8,118,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A branch to a misaligned target traps only when taken
+I-TRAP-07,core,load_misaligned,True,PASS,2,,14,223,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Misaligned loads trap and keep the destination register
+I-TRAP-08,core,store_misaligned,True,PASS,2,,14,206,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Misaligned stores trap and leave memory unchanged
+I-TRAP-09,core,load_fault,True,PASS,2,,18,235,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A load with a bus error traps and keeps the destination
+I-TRAP-10,core,store_fault,True,PASS,2,,16,215,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A store with a bus error traps
+I-TRAP-11,core,fetch_fault,True,PASS,2,,10,134,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A fetch without memory behind it traps at the target address
+I-TRAP-12,core,mstatus_stack,True,PASS,2,,10,170,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Trap entry and return save and restore the interrupt enable in a real program
+I-TRAP-13,core,irq_external,True,PASS,2,,12,176,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,An external interrupt is taken with the right cause and return address
+I-TRAP-14,core,irq_software,True,PASS,2,,12,172,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A software interrupt is taken with the right cause and return address
+I-TRAP-15,core,irq_timer,True,PASS,2,,12,172,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A timer interrupt is taken with the right cause and return address
+I-TRAP-16,core,irq_priority,True,PASS,2,,10,255,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Simultaneous interrupts are taken in the specified order
+I-TRAP-17,core,irq_global_mask,True,PASS,2,,12,176,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,No interrupt is taken while globally disabled
+I-TRAP-18,core,irq_individual_mask,True,PASS,2,,6,143,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A disabled interrupt stays pending while another is taken
+I-TRAP-19,core,irq_during_load,True,PASS,2,,174,3474,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A bus read in progress completes exactly once before an interrupt
+I-TRAP-20,core,irq_anywhere,True,PASS,2,,476,38815,0.02,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Interrupts at 119 different points never change a loop's result
+I-TRAP-21,core,wfi_interrupt,True,PASS,2,,10,564,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,"WFI waits, then the handler returns after it"
+I-TRAP-22,core,wfi_masked,True,PASS,2,,6,294,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,WFI wakes without a trap when interrupts are globally disabled
+I-TRAP-23,core,irq_latency,True,PASS,2,,232,5666,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,Interrupt latency is at most 8 cycles for all three interrupts (AC-13)
+I-TRAP-24,core,irq_and_exception,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev v5.054,7b9ee8b91e5d,False,A pending interrupt is taken before the exception at the same instruction

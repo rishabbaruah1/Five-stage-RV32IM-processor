@@ -1,4 +1,4 @@
-# Phase 3 evidence so far: register file and ALU
+# Phase 3 evidence: register file, ALU and datapath
 
 - **Commit:** `dd1b3dc`, from a clean clone
 - **Machine:** Ubuntu 24.04, x86-64. Not yet run on the Mac.
@@ -24,3 +24,13 @@ yosys -p "read_verilog alu.v; synth_xilinx -family xc7 -flatten -noiopad -noclkb
 ```
 
 No timing figure exists. That needs Vivado, starting in Phase 5.
+
+## Datapath waveforms
+
+Loads and stores hold both stages while `stall` is high:
+
+![Load stall](load-stall.svg)
+
+The jump at `8000000c` discards the instruction at `80000010`, whose `ex_valid` is low:
+
+![Jump flush](jump-flush.svg)

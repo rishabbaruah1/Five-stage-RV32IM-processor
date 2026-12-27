@@ -5,8 +5,8 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
 
 | ID | Passes when | Evidence | Phase | Status |
 | --- | --- | --- | --- | --- |
-| AC-1 | All original instruction tests pass, plus 46 of 46 applicable official RISC-V tests | Simulated | 4 | Not yet run |
-| AC-2 | All 9 exception and 3 interrupt causes set `mcause`, `mepc` and `mtval` correctly | Simulated | 4 | Not yet run |
+| AC-1 | All original instruction tests pass, plus 46 of 46 applicable official RISC-V tests | Simulated | 4 | [Pass](evidence/simulation/phase-4/README.md): 38 of 38 and 46 of 46 |
+| AC-2 | All 9 exception and 3 interrupt causes set `mcause`, `mepc` and `mtval` correctly | Simulated | 4 | [Pass](evidence/simulation/phase-4/README.md): all 12 |
 | AC-3 | One `make test` runs at least 200 distinct original tests with 0 failures and saves the results | Simulated | 6 | Not yet run |
 | AC-4 | 10 of 10 deliberately injected RTL bugs are caught | Simulated | 6 | Not yet run |
 | AC-5 | Line coverage of `rtl/` is at least 95%, and every gap is explained | Simulated | 6 | Not yet run |
@@ -17,7 +17,7 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
 | AC-10 | Every system test that can run on the board passes 10 runs in a row | Physically measured | 8 | Not yet run |
 | AC-11 | A 1-hour UART echo at 115,200 baud has 0 byte errors and 0 timeouts | Physically measured | 8 | Not yet run |
 | AC-12 | 20 of 20 reconfigurations and 20 of 20 reset presses reach the boot message | Physically measured | 8 | Not yet run |
-| AC-13 | The first handler instruction starts within 8 cycles of a pending interrupt, with the bus idle | Simulated | 6 | Not yet run |
+| AC-13 | The first handler instruction starts within 8 cycles of a pending interrupt, with the bus idle | Simulated | 6 | [Pass](evidence/simulation/phase-4/README.md): 3 cycles |
 | AC-14 | Using only the README, a clean clone builds simulation and firmware natively on an Apple silicon Mac and on Linux, and the bitstream on a supported x86-64 machine | Reproduced build | 9 | Not yet run |
 
 ## AC-1: official tests
@@ -74,6 +74,7 @@ Coverage gaps that are explained instead of excluded:
 | File and lines | Reason |
 | --- | --- |
 | `rtl/core/alu.sv`, `default` branch | Handles operation codes that are never sent, and exists to avoid a latch |
+| `rtl/core/csr.sv`, empty `default` of the write `case` | Contains no statement |
 
 ## AC-8: block RAM units
 
