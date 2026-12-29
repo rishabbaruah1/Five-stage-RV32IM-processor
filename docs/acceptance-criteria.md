@@ -1,5 +1,8 @@
 # Acceptance criteria
 
+This document describes the original two-stage baseline. See the [five-stage design](pipeline.md)
+and [measurement protocol](measurements.md) for the extension.
+
 Approved on December 26, 2026. A criterion passes only when its evidence is committed under
 [`evidence/`](evidence/README.md). Anything short of the pass condition is a fail.
 

@@ -42,6 +42,15 @@ help:
 	@echo "  make program      load the bitstream into the FPGA; make flash keeps it"
 	@echo "  scripts/board.py  load programs, test and measure a board"
 	@echo "  make media        draw the pictures and videos in docs/media"
+	@echo "Pipeline and physical design"
+	@echo "  make pipe         five-stage IM regression"
+	@echo "  make pipe-official pipe-coverage pipe-mutations"
+	@echo "  make differential bypass-verify   Spike and bypass checks"
+	@echo "  make formal storage-proof          local SAT proofs"
+	@echo "  make bench bench-long bench-bypass  CoreMark experiments"
+	@echo "  make rtos         run FreeRTOS on both cores"
+	@echo "  make route-pipe25 route-bypass40 SEEDS=1"
+	@echo "  make asic-core asic-soc            SKY130 implementation and checks"
 	@echo "  make clean        delete build/"
 
 .PHONY: check

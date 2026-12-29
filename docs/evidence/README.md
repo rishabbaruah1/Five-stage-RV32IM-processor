@@ -1,7 +1,6 @@
 # Evidence
 
-Each artifact records the Git commit it was produced from, the exact command, the tool versions and one
-label:
+The original phase records use the following categories.
 
 | Label | Meaning | Folder |
 | --- | --- | --- |
@@ -11,10 +10,13 @@ label:
 | Tool-reported | Taken from a saved Vivado report | `vivado/` |
 | Physically measured | Observed on the board, with the method stated | `hardware/` |
 
-An artifact is always committed after the code it describes, so it names an earlier commit. Raw trace
-files are too large for Git; waveform images are committed with the command that recreates them.
+The [expansion results](expansion) include development runs from working trees.
+CSV commit and clean flags record their original state. Treat a dirty run as evidence
+from development, not exact reproduction from the listed commit alone. The
+[measurement protocol](../measurements.md) describes the comparisons. The
+[SKY130 records](sky130) contain extracted estimates and layout checks.
 
-[`simulation/release/`](simulation/release/README.md) describes the current state. The `phase-` folders are the
+[`simulation/release/`](simulation/release/README.md) describes the original baseline. The `phase-` folders are the
 history of the project and are not updated.
 
 Vivado and physical-board runs have been completed, but their reports and measurements are not included in this

@@ -1,0 +1,17 @@
+rv32_core bounds (um) (0,0;467.445,467.445)
+GDS SHA256 1bcba800b2fa9819bccec47ef64e06f52150536d41e1ba787eafda04ea5c27e6
+setup slack (ns) 23.722
+hold slack (ns) 0.199141
+slew slack 0.046327609568834305
+capacitance slack 0.0013136668130755424
+PASS top cell
+PASS setup
+PASS hold
+PASS slew
+PASS capacitance
+PASS routing
+PASS antenna
+PASS deck DRC
+PASS LVS
+PASS 6_lvs.lvsdb
+PASS 6_drc.lyrdb

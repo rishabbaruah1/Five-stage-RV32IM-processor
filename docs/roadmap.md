@@ -14,6 +14,19 @@ and archived results apply only to that configuration. The confirmed board is a 
 | A1 | Map the processor to SKY130 HD without unresolved cells, route it, report clock, area, power assumptions and setup/hold slack. |
 | A2 | Require nonnegative setup/hold slack, zero routing and deck DRC errors, matching LVS and a readable streamed GDS before calling the layout complete. |
 
+### Current evidence
+
+P1 through P3 have simulation evidence in the [expanded results](evidence/expansion)
+and [counter analysis](measurements.md). P4 remains open. The best tested passing
+clock target for the five-stage configuration is 40 MHz with the late bypass.
+Vivado and physical validation are outstanding for this release.
+
+A1 and A2 use the two-stage CPU with a 40 ns clock. Check the unrounded maximum
+slew and capacitance margins in addition to setup, hold, antenna, route and deck
+results. Apply these tests independently to the standalone CPU and the logic-only
+SoC with synchronous memory ports. See [physical design](physical-design.md).
+The scope excludes packaging and foundry sign-off.
+
 ## Baseline milestones
 
 | Phase | State |

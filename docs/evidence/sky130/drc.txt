@@ -1,0 +1,7 @@
+Reading /workspace/scratch/cf5e8a23a68b/project/build/resized/results/sky130hd/rv32_core/base/6_final.gds ..
+    1.8s DRC section
+    1.8s BEOL section
+  216.8s OFFGRID-ANGLES section
+  222.1s Writing report database: /workspace/scratch/cf5e8a23a68b/project/build/resized/reports/sky130hd/rv32_core/base/6_drc.lyrdb ..
+  222.1s Total violations: 0
+Elapsed time: 3:42.64[h:]min:sec. CPU time: user 167.93 sys 2.79 (76%). Peak memory: 1391444KB.

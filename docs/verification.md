@@ -1,5 +1,8 @@
 # Verification plan
 
+This document describes the original two-stage baseline. See the [five-stage design](pipeline.md)
+and [measurement protocol](measurements.md) for the extension.
+
 Status: all suites exist and pass in simulation. Results are in the [evidence](evidence/simulation/release/README.md).
 
 There are 222 original tests, 22 above the target. One test means one named, self-checking scenario with its own pass/fail result. The counting rules are in [acceptance-criteria.md](acceptance-criteria.md#ac-3-counting-tests).

@@ -1,5 +1,8 @@
 # Results
 
+This document describes the original two-stage baseline. See the [five-stage design](pipeline.md)
+and [measurement protocol](measurements.md) for the extension.
+
 The checked-in measurements below come from simulation or open-source FPGA tools. The project has also been built
 with Vivado and run on a physical board, but those reports and measurements are not included in this repository.
 Each chart is drawn by `make media` from the linked data file.

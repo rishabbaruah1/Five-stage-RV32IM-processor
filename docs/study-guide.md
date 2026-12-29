@@ -1,5 +1,8 @@
 # Study guide
 
+This document describes the original two-stage baseline. See the [five-stage design](pipeline.md)
+and [measurement protocol](measurements.md) for the extension.
+
 A reading order for understanding the design, with the file to open at each step and something to try.
 
 ## Reading order

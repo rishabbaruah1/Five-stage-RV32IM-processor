@@ -1,5 +1,8 @@
 # Architecture
 
+This document describes the original two-stage baseline. See the [five-stage design](pipeline.md)
+and [measurement protocol](measurements.md) for the extension.
+
 Status: implemented, tested in simulation, and placed and routed with open-source tools. Cycle counts are
 checked by tests. Register details are in [registers.md](registers.md).
 

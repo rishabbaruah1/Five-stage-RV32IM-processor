@@ -1,10 +1,62 @@
-# Board guide
+# Basys 3 bring-up
 
-How to build the bitstream, run the design on a Basys 3 and collect the evidence for AC-6 to AC-12.
+The target is the Digilent Basys 3, XC7A35T-1CPG236C. The project owner previously
+used Vivado and the board with the baseline. The archive contains no vendor reports
+or physical measurements for these images. Recheck every image independently.
 
-**None of these steps has been run on a board or in Vivado yet.** The Vivado script was only checked for syntax
-with mocked commands, and the board tool was only used with the simulated SoC. The open-source build in section 1
-has been run and gives a complete bitstream, which no FPGA has loaded so far.
+## Quick test with the hardware archive
+
+Place `rv32-hardware.zip` beside the checkout and run these commands from its root.
+Install openFPGALoader once. Disconnect external Pmods, set JP1 to JTAG, select USB
+power, connect the programming USB port with a data cable and turn the board on.
+Use switch 7 down for the monitor. These commands program volatile configuration RAM.
+
+```bash
+unzip ../rv32-hardware.zip -d build/release
+(cd build/release && shasum -a 256 -c SHA256SUMS)
+brew install openfpgaloader
+make programs
+make program BITSTREAM=build/release/fpga/baseline50/basys3_top.bit
+ls /dev/cu.usbserial-*
+```
+
+Use the serial channel ending in `1`. Set `PORT` to the observed path. With only
+one board attached, the following selects it. Open 115200 baud, 8N1, no flow control.
+Press the center reset button, then type `h` and press Return.
+
+```bash
+PORT=$(ls /dev/cu.usbserial-*1 | head -1)
+screen "$PORT" 115200
+```
+
+Expect `rv32-soc monitor, h for help`. Run `r 10003000` to check the
+system ID `52563332`. Write `w 10001008 ff` followed by `w 10001004 a5`
+to light the low LEDs in pattern A5. Leave screen with Ctrl-A then backslash and
+confirm. Flip switch 7 up and press reset to enter the UART loader.
+
+```bash
+scripts/board.py --port "$PORT" test --repeat 10
+scripts/board.py --port "$PORT" load build/fw/apps/buttons.bin --listen 25
+```
+
+During the 25-second window press and release each directional button. The UART
+should report both edges, with the corresponding high LED following the debounced
+state. This exercises GPIO, periodic timer interrupts, WFI and the serial driver.
+Press reset before starting the next loader command. Use `load build/fw/apps/blink.bin`
+to see the low eight LEDs count. Save the terminal output and one photo showing the
+board, switches and display. Record the bitstream digest and the source revision.
+
+For the five-stage 25 MHz image, repeat the programming step with
+`BITSTREAM=build/release/fpga/pipeline25/basys3_top.bit` and run
+`scripts/board.py --port "$PORT" test --pipeline --repeat 10`. This omits only
+the cycle-table check specific to the baseline. With switch 7 down, reset into the
+monitor and use `scripts/board.py --port "$PORT" clock --nominal 25000000`.
+The pipeline has its own performance gate. Running it at 25 MHz cannot close P4.
+
+For the 40 MHz late bypass build, program
+`BITSTREAM=build/release/fpga/bypass40/basys3_top.bit`. Repeat the same pipeline
+tests with `clock --nominal 40000000`. The 40 MHz run passed the open-source
+clock model after one hold detour. The nominal UART rate remains 115200.
 
 ## 1. Build the bitstream
 
@@ -34,7 +86,9 @@ AC-8 still need Vivado's reports.
 
 ```bash
 scripts/install_open_fpga.sh         # once
-make route PROGRAM=monitor           # writes build/route/basys3_top.bit
+make route PROGRAM=monitor SEEDS=1   # writes build/route/basys3_top.bit
+make route-pipe25 PROGRAM=monitor SEEDS=1
+make wrapper40 route-bypass40 SEEDS=1
 make program BITSTREAM=build/route/basys3_top.bit
 ```
 
@@ -43,14 +97,16 @@ make program BITSTREAM=build/route/basys3_top.bit
 Save as evidence in `docs/evidence/vivado/`: `timing_summary.rpt`, `critical_paths.rpt`,
 `utilization.rpt`, `utilization_hierarchical.rpt`, `cdc.rpt`, `methodology.rpt`, `drc.rpt`, and the commit.
 
-**Before buying a board**, AC-6 to AC-8 should pass here. This step needs no hardware.
+For the five-stage 50 MHz Vivado run use `make bitstream PROGRAM=monitor PIPE5=1`
+or `make vivado PIPE5=1` after transferring the images. Save each configuration's
+reports before the next run replaces them. The vendor script has not been exercised
+on the new pipeline. Only use a build after timing and design-rule review.
 
 ## 2. Program the board
 
 ```bash
 brew install openfpgaloader          # on the Mac
 make program                         # until power-off
-make flash                           # permanent, needs jumper JP1 on QSPI
 ```
 
 | Part | Use |
@@ -95,7 +151,7 @@ one line.
 
 ## 4. Photos and video for the README
 
-These replace the placeholders. Use only pictures of this design running on the board.
+Use only pictures of this design running on the board.
 
 | Picture | How |
 | --- | --- |
