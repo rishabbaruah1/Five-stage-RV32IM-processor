@@ -166,9 +166,11 @@ module soc_bus_tb;
     check_eq("write data", last_write, 32'h1234_0000 + slave);
   endtask
 
+  // Every hole has the same low address bits as some RAM word, which must not change.
   task automatic test_holes();
     logic [31:0] value;
     int unsigned tried = 0;
+    foreach (u_ram.mem[i]) u_ram.mem[i] = 32'(i);
     while (tried < 500) begin
       value = $urandom;
       // Half of the attempts differ from a real region in a single address bit.
@@ -185,6 +187,7 @@ module soc_bus_tb;
       if (value inside {[32'h0000_1000:32'h0000_1FFF], [32'h0200_0000:32'h0200_FFFF],
                         [32'h1000_0000:32'h1000_3FFF], [32'h8000_0000:32'h8000_FFFF]}) continue;
       check_error(1'($urandom), value);
+      check_eq("RAM is unchanged", u_ram.mem[value[15:2]], 32'(value[15:2]));
       tried++;
     end
   endtask

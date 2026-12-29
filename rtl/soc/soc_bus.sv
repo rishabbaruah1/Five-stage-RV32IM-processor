@@ -86,7 +86,11 @@ module soc_bus (
 
   // The reply comes one cycle after the request. In that cycle the request is
   // still active and must not start a second access.
-  logic direct_ready, direct_err, reply_from_rom;
+  //
+  // The address is decoded in the first cycle, and only registers see the result. A
+  // read starts in the same cycle without waiting for it, because reading a memory
+  // that was not addressed has no effect. A write waits for the second cycle.
+  logic direct_ready, direct_err, reply_from_ram, reply_from_rom;
   logic start_direct;
   assign start_direct = dmem_req_i && !to_apb && !direct_ready;
 
@@ -97,15 +101,16 @@ module soc_bus (
       direct_ready <= start_direct;
     end
     direct_err     <= !(to_ram || (to_rom && !dmem_we_i));
+    reply_from_ram <= to_ram;
     reply_from_rom <= to_rom;
   end
 
-  assign ram_b_en_o    = start_direct && to_ram;
-  assign ram_b_we_o    = dmem_we_i;
+  assign ram_b_en_o    = !direct_ready || reply_from_ram;
+  assign ram_b_we_o    = direct_ready && reply_from_ram && dmem_we_i;
   assign ram_b_be_o    = dmem_be_i;
   assign ram_b_addr_o  = dmem_addr_i[RAM_TAG-1:2];
   assign ram_b_wdata_o = dmem_wdata_i;
-  assign rom_b_en_o    = start_direct && to_rom;
+  assign rom_b_en_o    = !direct_ready;
   assign rom_b_addr_o  = dmem_addr_i[ROM_TAG-1:2];
 
   // ---- Data: peripherals -----------------------------------------------------
