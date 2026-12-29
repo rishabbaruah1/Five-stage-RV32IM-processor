@@ -117,6 +117,10 @@ module soc_bus (
 
   logic        apb_ready, apb_err;
   logic [31:0] apb_rdata;
+  logic [15:0] apb_addr;
+
+  // The timer uses its whole 64 KiB region, the others 4 KiB each.
+  assign paddr_o = psel_o[SLAVE_TIMER] ? apb_addr : {4'b0, apb_addr[11:0]};
 
   apb_bridge #(
       .SLAVES(APB_SLAVES)
@@ -127,8 +131,7 @@ module soc_bus (
       .slave_i(to_timer ? 3'(SLAVE_TIMER) : {1'b0, dmem_addr_i[13:12]}),
       .we_i(dmem_we_i),
       .be_i(dmem_be_i),
-      // The timer uses its whole 64 KiB region, the others 4 KiB each.
-      .addr_i(to_timer ? dmem_addr_i[15:0] : {4'b0, dmem_addr_i[11:0]}),
+      .addr_i(dmem_addr_i[15:0]),
       .wdata_i(dmem_wdata_i),
       .ready_o(apb_ready),
       .err_o(apb_err),
@@ -136,7 +139,7 @@ module soc_bus (
       .psel_o(psel_o),
       .penable_o(penable_o),
       .pwrite_o(pwrite_o),
-      .paddr_o(paddr_o),
+      .paddr_o(apb_addr),
       .pwdata_o(pwdata_o),
       .pready_i(pready_i),
       .pslverr_i(pslverr_i),

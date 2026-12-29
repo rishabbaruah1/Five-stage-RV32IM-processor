@@ -43,6 +43,11 @@ module apb_bridge #(
     end else begin
       case (state)
         IDLE: begin
+          // Captured in any case, so that only psel_o depends on the late req_i.
+          slave    <= slave_i;
+          pwrite_o <= we_i;
+          paddr_o  <= addr_i;
+          pwdata_o <= wdata_i;
           if (req_i) begin
             if (be_i != 4'b1111) begin
               // Peripheral registers accept only whole words.
@@ -50,12 +55,8 @@ module apb_bridge #(
               err_o   <= 1'b1;
               state   <= REPLY;
             end else begin
-              psel_o   <= SLAVES'(1) << slave_i;
-              slave    <= slave_i;
-              pwrite_o <= we_i;
-              paddr_o  <= addr_i;
-              pwdata_o <= wdata_i;
-              state    <= SETUP;
+              psel_o <= SLAVES'(1) << slave_i;
+              state  <= SETUP;
             end
           end
         end
