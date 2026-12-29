@@ -45,13 +45,14 @@ Each phase review ends with questions and answers: [core](phase-reviews/phase-3.
 1. **Describe the project in one minute.** A 32-bit RISC-V system-on-chip in SystemVerilog: a two-stage
    processor with precise traps, a small bus, four peripherals, a boot loader and bare-metal C firmware for
    an Artix-7 board. It is checked by 222 original tests, the official RISC-V tests, injected bugs and line
-   coverage.
+   coverage, and it meets 50 MHz after an open-source place and route.
 2. **Why two stages?** The target is 50 MHz. Two stages avoid forwarding and make traps simple, because only
    one instruction can change state at a time. More stages would raise the clock but not the speed at a
    fixed 50 MHz.
 3. **What limits performance?** Every load, store and taken branch costs a second cycle, and there is no
    hardware multiplier. A branch target buffer or an M extension would be the first improvements.
-4. **What is the weakest part?** Until Vivado and the board have run, timing and clock crossings are argued
-   from the structure, not measured. There is also no memory protection and no nesting of interrupts.
+4. **What is the weakest part?** The timing result comes from open-source tools with about 0.5 ns to spare in the worst
+   placement, and nothing has been measured on a board. There is also no memory protection and no nesting of
+   interrupts.
 5. **What did you do yourself?** Answer this truthfully. The [README](../README.md#authorship) says how the
    work was divided. Being able to explain, change and debug the design is what an interviewer can test.

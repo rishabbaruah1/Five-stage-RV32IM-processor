@@ -3,8 +3,8 @@
 | Phase | State |
 | --- | --- |
 | 1 to 4, 6 | Complete in simulation |
-| 5 | Complete in simulation. The trial Vivado build is open; a Yosys estimate replaces it for now |
-| 7 | Design, constraints and scripts are written. Vivado has not run |
+| 5 | Complete in simulation. The early size and timing check was done with open-source tools instead of Vivado |
+| 7 | Placed and routed at 50 MHz with open-source tools. The Vivado build for AC-6 to AC-8 is open |
 | 8 | Board tool written and tested against the simulated SoC. No board yet |
 | 9 | Open until AC-14 is checked with the final version |
 
@@ -40,7 +40,7 @@ Vivado or the board.
 | Risk | Effect | Response |
 | --- | --- | --- |
 | Trap or stall bug survives directed tests | Rare firmware crashes | Official tests, assertions, fault injection; Ibex fallback after Phase 4 |
-| Fetch-to-branch path misses 20 ns | AC-6 fails | Trial synthesis in Phase 5, then register the branch decision |
+| Fetch-to-branch path misses 20 ns | AC-6 fails | Happened in the first place and route, and [was fixed](phase-reviews/phase-7.md#timing-closure) without extra cycles. The branch decision can still be registered if Vivado disagrees |
 | Same-cycle fetch and store to one RAM address | Undefined fetch data | Choose the RAM's read-first mode; `fence.i` is required before running new code, so the case does not occur in correct software |
 | Official tests need more than 64 KiB | They will not load | Enlarge RAM in simulation only, and state it in the results |
 | No supported Vivado machine is available, or licensing changes | No timing results or bitstream | Pin 2025.2, keep the installer, and use a lab PC or cloud Linux machine |

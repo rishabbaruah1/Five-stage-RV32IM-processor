@@ -1,7 +1,7 @@
 # Architecture
 
-Status: implemented and tested in simulation. Cycle counts are checked by tests. Sizes are estimates, and no
-timing figure exists yet. Register details are in [registers.md](registers.md).
+Status: implemented, tested in simulation, and placed and routed with open-source tools. Cycle counts are
+checked by tests. Register details are in [registers.md](registers.md).
 
 ## Processor
 
@@ -32,13 +32,14 @@ the documentation changes to say the processor is third-party.
 ```text
   Stage 1: fetch            Stage 2: execute
  +-----------------+       +------------------------------------------------+
- | next-PC select  |       | decoder --> register file --> ALU + compare    |
- |       |         |       |    |             ^                 |           |
- |       v         |       |    v             |                 v           |
- | RAM or boot ROM |------>| traps, CSRs      +---------- load/store ------>|--> data port
- +-----------------+       +------------------------------------------------+
-         ^                      |                               |
-         +---- trap vector -----+---- branch or jump target ----+
+ | next-PC select  |       | decoder --> registers --+--> ALU, compare      |
+ |       |         |       |                 ^       |                      |
+ |       v         |       |                 |       +--> address adder     |
+ | RAM or boot ROM |------>|                 |                    |         |
+ +-----------------+       | traps, CSRs     +--------------- load/store    |--> data port
+         ^                 +------------------------------------------------+
+         |                      |                          |
+         +---- trap vector -----+- branch or jump target --+
 ```
 
 Each instruction reads registers, computes and writes back in the same stage. The next instruction therefore always sees current values, and a trap never has to cancel an older instruction.
@@ -54,10 +55,15 @@ The planning estimate was 1.4 cycles per instruction, assuming 30% memory operat
 transfers. Real firmware is slower: seven complete programs need [1.59 to 1.83](results.md#speed) cycles per
 instruction in simulation. `S-SOC-12` measures the cycles in the table with `mcycle`.
 
-**Expected critical path:** instruction RAM output, decode, register read, ALU, and then either the
-register file or the fetch address register. The branch target goes into that register instead of
-straight to the RAM address. This costs one cycle per taken branch and keeps the RAM address pins off
-the longest path. No timing figure exists until Vivado runs.
+**Critical path:** instruction memory output, decode, register read, and then either the ALU and the register
+file, or the address adder and the data memory. After place and route with open-source tools this takes 18 to
+19.5 ns of the 20 ns cycle. Four properties keep it that short:
+
+- Branches, jumps, loads and stores compute their address in one adder outside the ALU.
+- A taken branch goes into the fetch address register instead of straight to the memory. This costs one cycle.
+- A memory read starts before its address has been decoded. A write uses the registered decoder output one
+  cycle later, when the access completes anyway.
+- Only the fields that change state wait until an instruction is known to be legal.
 
 **Trade-off:** a classic five-stage pipeline would clock faster but needs forwarding, load-use stalls and harder trap logic. At a fixed 50 MHz that extra speed goes unused.
 
@@ -93,7 +99,7 @@ The core issues one data request at a time and waits for a done-or-error reply. 
 
 Every other address raises an access fault. So do ROM writes, byte or halfword accesses to peripherals, undefined register offsets, and fetches outside ROM and RAM.
 
-RAM needs 16 RAMB36 blocks and the ROM needs 1, so 17 of the 50 block RAM tiles (34%, Yosys estimate).
+RAM needs 16 RAMB36 blocks and the ROM needs 1, so 17 of the 50 block RAM tiles (34%).
 
 ### Clock and reset
 
