@@ -123,8 +123,9 @@ module csr (
       mcycle      <= '0;
       minstret    <= '0;
     end else begin
-      mcycle   <= mcycle + 64'd1;
-      minstret <= minstret + 64'(retire_i);
+      mcycle <= mcycle + 64'd1;
+      // As an enable instead of an addend: retire_i arrives too late for a 64-bit carry.
+      if (retire_i) minstret <= minstret + 64'd1;
 
       if (trap_i) begin
         status_mie  <= 1'b0;

@@ -224,7 +224,8 @@ module rv32_core #(
       // Set and clear with x0 or a zero immediate only read.
       .write_i((dec.csr_op == CSR_WRITE) || (instr[19:15] != 5'd0)),
       .operand_i(dec.csr_use_imm ? {27'b0, instr[19:15]} : rs1_data),
-      .commit_i(retire),
+      // The only exception of a CSR instruction is an illegal one, which csr.sv handles.
+      .commit_i(active),
       .rdata_o(csr_rdata),
       .illegal_o(csr_illegal),
       .trap_i(trap),
