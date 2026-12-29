@@ -1,0 +1,24 @@
+No coverage points: rtl/common/rv32_pkg.sv (not built by any test, or has no coverable lines)
+No coverage points: rtl/soc/soc_pkg.sv (not built by any test, or has no coverable lines)
+No coverage points: rtl/soc/soc_top.sv (not built by any test, or has no coverable lines)
+rtl/common/fifo.sv: 9 of 9 lines
+rtl/common/reset_sync.sv: 7 of 7 lines
+rtl/common/synchronizer.sv: 7 of 7 lines
+rtl/core/alu.sv: 12 of 13 lines, missed [49]
+rtl/core/csr.sv: 80 of 81 lines, missed [159]
+rtl/core/decoder.sv: 79 of 79 lines
+rtl/core/lsu.sv: 19 of 19 lines
+rtl/core/regfile.sv: 3 of 3 lines
+rtl/core/rv32_core.sv: 55 of 55 lines
+rtl/periph/gpio.sv: 33 of 33 lines
+rtl/periph/intc.sv: 12 of 12 lines
+rtl/periph/sysinfo.sv: 18 of 18 lines
+rtl/periph/timer.sv: 27 of 27 lines
+rtl/periph/uart.sv: 27 of 27 lines
+rtl/periph/uart_rx.sv: 25 of 25 lines
+rtl/periph/uart_tx.sv: 16 of 16 lines
+rtl/soc/apb_bridge.sv: 37 of 37 lines
+rtl/soc/ram.sv: 8 of 8 lines
+rtl/soc/rom.sv: 4 of 4 lines
+rtl/soc/soc_bus.sv: 16 of 16 lines
+Line coverage of rtl: 494 of 496 = 99.6%

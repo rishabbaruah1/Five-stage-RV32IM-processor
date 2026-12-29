@@ -1,0 +1,11 @@
+id,file,purpose,caught,failed_tests
+BUG-01,rtl/core/alu.sv,SRA shifts in zeros instead of the sign,True,U-ALU-08:FAIL U-ALU-12:FAIL I-ISA-27:FAIL I-ISA-35:FAIL S-SOC-02:FAIL
+BUG-02,rtl/core/lsu.sv,LB does not extend the sign,True,U-LSU-02:FAIL I-ISA-11:FAIL
+BUG-03,rtl/core/rv32_core.sv,JALR keeps bit 0 of the target,True,I-ISA-04:FAIL
+BUG-04,rtl/core/rv32_core.sv,An instruction that causes an exception still takes effect,True,I-TRAP-02:FAIL I-TRAP-05:FAIL I-TRAP-07:FAIL I-TRAP-09:FAIL
+BUG-05,rtl/core/csr.sv,The timer interrupt has priority over the software interrupt,True,U-CSR-13:FAIL I-TRAP-16:FAIL
+BUG-06,rtl/core/rv32_core.sv,An interrupt can cancel a bus access that has already started,True,I-TRAP-13:TIMEOUT I-TRAP-14:TIMEOUT I-TRAP-15:TIMEOUT I-TRAP-16:TIMEOUT I-TRAP-18:TIMEOUT I-TRAP-19:FAIL S-SOC-05:FAIL S-SOC-07:TIMEOUT S-SOC-09:FAIL S-SOC-10:FAIL S-SOC-14:FAIL S-SOC-15:FAIL
+BUG-07,rtl/soc/soc_bus.sv,Writes to the boot ROM are accepted without an error,True,U-BUS-08:FAIL S-SOC-03:FAIL S-SOC-15:FAIL S-SOC-17:TIMEOUT S-BRD-01:TIMEOUT
+BUG-08,rtl/periph/uart_rx.sv,"The UART receiver samples at the start of each bit, not the middle",True,U-UART-16:FAIL U-UART-18:FAIL
+BUG-09,rtl/periph/timer.sv,The 64-bit timer does not carry into its upper half,True,U-TMR-04:FAIL
+BUG-10,rtl/periph/gpio.sv,A pin event is lost if software clears its flag in the same cycle,True,U-GPIO-12:FAIL
