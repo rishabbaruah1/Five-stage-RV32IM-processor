@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 456" width="1000" height="456">
+<title>Clock frequency after each change</title>
+<rect width="1000" height="456" rx="8" fill="#ffffff"/>
+<text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Five changes to the RTL bring the clock above 50 MHz</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Each row keeps the changes above it. One dot per placement seed. nextpnr, not Vivado.</text>
+<polyline points="400,116 400,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="400" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">36</text>
+<polyline points="512,116 512,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="512" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">40</text>
+<polyline points="624,116 624,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="624" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">44</text>
+<polyline points="736,116 736,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="736" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">48</text>
+<polyline points="848,116 848,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="848" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">52</text>
+<polyline points="960,116 960,392" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
+<text x="960" y="414" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">56</text>
+<text x="960" y="436" font-size="13" fill="#666666" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">MHz</text>
+<polyline points="792,116 792,392" fill="none" stroke="#666666" stroke-width="2" stroke-linejoin="round"/>
+<text x="792" y="108" font-size="13" fill="#666666" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">target 50</text>
+<text x="384" y="151" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Start</text>
+<circle cx="501.1" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="534.1" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="559.9" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="566.3" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="542.2" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384" y="195" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Selects do not wait for the legality check</text>
+<circle cx="461.9" cy="190" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="557.9" cy="190" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="487.6" cy="190" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="583.1" cy="190" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.5" cy="190" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384" y="239" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">One address adder outside the ALU</text>
+<circle cx="632.4" cy="234" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="717.5" cy="234" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="683.9" cy="234" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="558.5" cy="234" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="664.9" cy="234" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384" y="283" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Memories do not wait for the address decoder</text>
+<circle cx="714.2" cy="278" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="637.2" cy="278" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="778.6" cy="278" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="704.9" cy="278" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="619.8" cy="278" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384" y="327" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">APB data does not wait for the decoder</text>
+<circle cx="713.0" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="674.7" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="698.5" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="739.4" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="629.0" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="384" y="371" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Counters and control registers</text>
+<circle cx="882.4" cy="366" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="932.3" cy="366" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="827.0" cy="366" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="930.3" cy="366" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="937.0" cy="366" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>

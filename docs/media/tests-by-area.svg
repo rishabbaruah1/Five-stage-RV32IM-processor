@@ -2,7 +2,7 @@
 <title>Passing tests by area</title>
 <rect width="1000" height="590" rx="8" fill="#ffffff"/>
 <text x="30" y="42" font-size="21" fill="#191919" text-anchor="start" font-weight="600" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">222 of 222 original tests pass</text>
-<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Tests by area, 116,652 comparisons in total. Simulated with Verilator.</text>
+<text x="30" y="68" font-size="15" fill="#666666" text-anchor="start" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Tests by area, 117,152 comparisons in total. Simulated with Verilator.</text>
 <polyline points="230,94 230,558" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-linejoin="round"/>
 <text x="218" y="114" font-size="15" fill="#191919" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" xml:space="preserve">Instructions</text>
 <path d="M230,100h642.0q4,0 4,4v10q0,4 -4,4h-642.0z" fill="#257de0"/>

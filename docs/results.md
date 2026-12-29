@@ -1,15 +1,16 @@
 # Results
 
-Everything here is simulated or estimated. Nothing has been measured on hardware, and Vivado has not run.
+Everything here comes from simulation or from open-source FPGA tools. Nothing has been measured on hardware, and
+Vivado has not run.
 Each chart is drawn by `make media` from the linked data file.
 
 ## Tests
 
-[All 225 results](evidence/simulation/phase-6/regression-results.csv), commit `c79ff14`. Simulated.
+[All 225 results](evidence/simulation/release/regression-results.csv), commit `c79ff14`. Simulated.
 
 ![Tests by area](media/tests-by-area.svg)
 
-[Injected bugs](evidence/simulation/phase-6/injected-bugs.csv), one run of the whole regression for each bug.
+[Injected bugs](evidence/simulation/release/injected-bugs.csv), one run of the whole regression for each bug.
 Simulated.
 
 ![Injected bugs](media/injected-bugs.svg)
@@ -19,7 +20,7 @@ to be found.
 
 ## Speed
 
-[Counts](evidence/simulation/phase-6/instruction-counts.csv) of complete programs, including start-up and serial
+[Counts](evidence/simulation/release/instruction-counts.csv) of complete programs, including start-up and serial
 output, commit `cbf23c4`. Simulated.
 
 ![Cycles per instruction](media/cycles-per-instruction.svg)
@@ -37,30 +38,40 @@ output, commit `cbf23c4`. Simulated.
 Programs that send or receive serial data spend much of their time polling a register. Each poll is a
 4-cycle bus access followed by a taken branch, which raises their average.
 
+## Clock
+
+[Data](evidence/route/README.md), five placement seeds for each change. **Routed with nextpnr.** AC-6 will be decided
+by Vivado's report.
+
+![Clock frequency after each change](media/timing-steps.svg)
+
+[Timing closure](phase-reviews/phase-7.md#timing-closure) explains the changes.
+
 ## Size
 
-[Data](evidence/estimates/size.json) from `fpga/estimate.sh`. **Estimated** with Yosys before placement. AC-8 will be
-decided by Vivado's report.
+[After place and route](evidence/route/README.md), the largest of five placements. **Routed with nextpnr.**
 
 ![Share of the FPGA](media/fpga-size.svg)
 
+[By module](evidence/estimates/size.json), from `fpga/estimate.sh`. **Estimated** with Yosys before placement.
+
 ![LUTs by module](media/luts-by-module.svg)
 
-The second chart adds up to more than the first, because Yosys could not optimize across module borders in that
-run.
+The modules add up to more than the first chart shows, because Yosys could not optimize across their borders in
+that run.
 
 | Module | LUTs |
 | --- | --- |
-| Control registers | 526 |
+| Control registers | 634 |
 | ALU | 479 |
-| Pipeline control | 364 |
+| Pipeline control | 323 |
 | GPIO | 250 |
 | Timer | 193 |
-| Bus and memories | 189 |
+| Bus and memories | 191 |
 | UART | 184 |
-| Decoder | 129 |
 | Register file | 112 |
+| Decoder | 106 |
 | Load/store unit | 92 |
 | System info | 72 |
 | Interrupt controller | 12 |
-| Sum | 2,602 |
+| Sum | 2,648 |
