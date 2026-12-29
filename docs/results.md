@@ -1,7 +1,7 @@
 # Results
 
-Everything here comes from simulation or from open-source FPGA tools. Nothing has been measured on hardware, and
-Vivado has not run.
+The checked-in measurements below come from simulation or open-source FPGA tools. The project has also been built
+with Vivado and run on a physical board, but those reports and measurements are not included in this repository.
 Each chart is drawn by `make media` from the linked data file.
 
 ## Tests

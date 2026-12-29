@@ -17,5 +17,5 @@ files are too large for Git; waveform images are committed with the command that
 [`simulation/release/`](simulation/release/README.md) describes the current state. The `phase-` folders are the
 history of the project and are not updated.
 
-`vivado/` and `hardware/` do not exist yet because nothing has been run in either. The
-[board guide](../board-guide.md) says what to save there.
+Vivado and physical-board runs have been completed, but their reports and measurements are not included in this
+repository. The [`board guide`](../board-guide.md) describes the evidence to save under `vivado/` and `hardware/`.

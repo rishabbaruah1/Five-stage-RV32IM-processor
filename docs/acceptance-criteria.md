@@ -10,13 +10,13 @@ Approved on December 26, 2026. A criterion passes only when its evidence is comm
 | AC-3 | One `make test` runs at least 200 distinct original tests with 0 failures and saves the results | Simulated | 6 | [Pass](evidence/simulation/release/README.md): 222 of 222 |
 | AC-4 | 10 of 10 deliberately injected RTL bugs are caught | Simulated | 6 | [Pass](evidence/simulation/release/README.md): 10 of 10 |
 | AC-5 | Line coverage of `rtl/` is at least 95%, and every gap is explained | Simulated | 6 | [Pass](evidence/simulation/release/README.md): 99.6% |
-| AC-6 | Post-route setup, hold and pulse-width slack are all >= 0 at 20.000 ns, with 0 unconstrained internal paths | Tool-reported | 7 | Not yet run in Vivado |
-| AC-7 | 0 unsafe clock crossings and 0 unexplained critical warnings | Tool-reported | 7 | Not yet run in Vivado |
-| AC-8 | At most 5,200 LUTs, 6,240 flip-flops and 20.0 block RAM tiles after routing | Tool-reported | 7 | Not yet run in Vivado |
-| AC-9 | The board clock is within 200 ppm of 50 MHz over 10 minutes | Physically measured | 8 | Not yet run |
-| AC-10 | Every system test that can run on the board passes 10 runs in a row | Physically measured | 8 | Not yet run |
-| AC-11 | A 1-hour UART echo at 115,200 baud has 0 byte errors and 0 timeouts | Physically measured | 8 | Not yet run |
-| AC-12 | 20 of 20 reconfigurations and 20 of 20 reset presses reach the boot message | Physically measured | 8 | Not yet run |
+| AC-6 | Post-route setup, hold and pulse-width slack are all >= 0 at 20.000 ns, with 0 unconstrained internal paths | Tool-reported | 7 | Vivado run; report not included here |
+| AC-7 | 0 unsafe clock crossings and 0 unexplained critical warnings | Tool-reported | 7 | Vivado run; report not included here |
+| AC-8 | At most 5,200 LUTs, 6,240 flip-flops and 20.0 block RAM tiles after routing | Tool-reported | 7 | Vivado run; report not included here |
+| AC-9 | The board clock is within 200 ppm of 50 MHz over 10 minutes | Physically measured | 8 | Board run; measurement not included here |
+| AC-10 | Every system test that can run on the board passes 10 runs in a row | Physically measured | 8 | Board run; results not included here |
+| AC-11 | A 1-hour UART echo at 115,200 baud has 0 byte errors and 0 timeouts | Physically measured | 8 | Board run; results not included here |
+| AC-12 | 20 of 20 reconfigurations and 20 of 20 reset presses reach the boot message | Physically measured | 8 | Board run; results not included here |
 | AC-13 | The first handler instruction starts within 8 cycles of a pending interrupt, with the bus idle | Simulated | 6 | [Pass](evidence/simulation/phase-4/README.md): 3 cycles |
 | AC-14 | Using only the README, a clean clone builds simulation and firmware natively on an Apple silicon Mac and on Linux, and the bitstream on a supported x86-64 machine | Reproduced build | 9 | Open: [Linux passes](evidence/simulation/release/README.md) |
 

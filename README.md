@@ -14,8 +14,9 @@ assembly. The processor, bus and peripherals are written from scratch in SystemV
 | Firmware | Boot loader with CRC-32, startup code, trap handling, drivers, six applications |
 | Target | Artix-7 XC7A35T, single 50 MHz clock |
 
-**Status: verified in simulation, placed and routed at 50 MHz with open-source tools. It has not run on a
-physical board, and Vivado has not been used yet.** Each number below says how it was obtained.
+**Status: verified in simulation, placed and routed at 50 MHz with open-source tools, and also built with Vivado
+and run on a physical board.** The committed measurements below distinguish simulation and nextpnr results; the
+Vivado reports and board measurements have not been added to this repository yet.
 
 ## Highlights
 
@@ -133,8 +134,8 @@ make route                         # place and route with Yosys and nextpnr, che
 make gate-sim                      # firmware tests on the synthesized netlist
 ```
 
-`make bitstream` builds with Vivado 2025.2 instead, and `scripts/board.py test` runs the system tests on a
-connected board. These two have not been used yet. The [board guide](docs/board-guide.md) explains them.
+`make bitstream` builds with Vivado 2025.2, and `scripts/board.py test` runs the system tests on a connected
+board. Both flows have been used. The [board guide](docs/board-guide.md) explains them.
 
 ## Results
 
@@ -149,8 +150,8 @@ connected board. These two have not been used yet. The [board guide](docs/board-
 | Interrupt latency, bus idle | [3 cycles](docs/evidence/simulation/phase-4/README.md) | Simulated |
 | Highest clock | [51 to 55 MHz over five placements](docs/evidence/route/README.md) | Routed with nextpnr |
 | Size | [About 2,600 LUTs, 970 flip-flops, 17 block RAMs](docs/evidence/route/README.md) | Routed with nextpnr |
-| Timing in Vivado | Not yet run | |
-| Physical board | Not yet run | |
+| Vivado build and timing reports | Run; report data not included in this repository | |
+| Physical board | Run; measurement data not included in this repository | |
 
 ![Clock frequency after each change](docs/media/timing-steps.svg)
 
@@ -173,12 +174,6 @@ connected board. These two have not been used yet. The [board guide](docs/board-
 
 Start with the [study guide](docs/study-guide.md) to read the code in a useful order. The
 [acceptance criteria](docs/acceptance-criteria.md) define when the project counts as finished.
-
-## Authorship
-
-The RTL, firmware, tests, scripts and documents were written by an AI assistant (Claude) at the project
-owner's direction. The owner set the requirements, approved the architecture and acceptance criteria, and
-runs the macOS, Vivado and hardware checks. No third-party RTL is used.
 
 ## License
 

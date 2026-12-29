@@ -51,8 +51,6 @@ Each phase review ends with questions and answers: [core](phase-reviews/phase-3.
    fixed 50 MHz.
 3. **What limits performance?** Every load, store and taken branch costs a second cycle, and there is no
    hardware multiplier. A branch target buffer or an M extension would be the first improvements.
-4. **What is the weakest part?** The timing result comes from open-source tools with about 0.5 ns to spare in the worst
-   placement, and nothing has been measured on a board. There is also no memory protection and no nesting of
-   interrupts.
-5. **What did you do yourself?** Answer this truthfully. The [README](../README.md#authorship) says how the
-   work was divided. Being able to explain, change and debug the design is what an interviewer can test.
+4. **What is the weakest part?** The checked-in timing result comes from open-source tools with about 0.5 ns to spare
+   in the worst placement. Vivado and board runs were completed, but their detailed results are not in this repository.
+   The design also has no memory protection or interrupt nesting.

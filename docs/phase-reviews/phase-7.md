@@ -1,7 +1,7 @@
 # Phase 7 review: FPGA implementation
 
-**State:** placed and routed at 50 MHz with open-source tools. Vivado has not run, so AC-6, AC-7 and AC-8 are
-open.
+**State:** placed and routed at 50 MHz with open-source tools; a Vivado build was also run. The Vivado report
+data is not included here, so AC-6, AC-7 and AC-8 cannot be confirmed from this repository.
 
 ## Completed
 
@@ -76,3 +76,4 @@ The [route evidence](../evidence/route/README.md) has all numbers, the tool vers
 - nextpnr's timing model is calibrated against Vivado, but only Vivado's own report decides AC-6. The margin in the
   slowest placement is 0.5 ns.
 - The primitive models cover only the settings used here. They do not prove that the MMCM locks on real hardware.
+- The Vivado build was run, but its reports are not included in the committed evidence.

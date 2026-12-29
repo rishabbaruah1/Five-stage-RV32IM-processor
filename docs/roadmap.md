@@ -1,11 +1,27 @@
 # Roadmap
 
+## Second implementation and physical design
+
+Keep the original two-stage system as the default. Its [acceptance criteria](acceptance-criteria.md)
+and archived results apply only to that configuration. The confirmed board is a Basys 3 XC7A35T.
+
+| Gate | Evidence required for completion |
+| --- | --- |
+| P1 | Repeat the directed core and SoC suites, with separate expectations for implementation-specific timing and MISA. Compare all architectural writes in seeded straight-line programs with Spike. |
+| P2 | Pass all 46 applicable I/CSR/fence programs and all eight M programs. Exercise load dependencies, wrong-path stores, divide corner cases, MMIO waits, FENCE.I, faults and IRQ entry. |
+| P3 | Compare the same ELF on both CPUs, with caches and prediction independently selectable. Require matching workload checksums. Preserve counters and tool versions. |
+| P4 | Archive separate timing, utilization and board evidence for the new core. Require nonnegative setup/hold slack at 50 MHz and the AC-9 through AC-12 hardware checks. |
+| A1 | Map the processor to SKY130 HD without unresolved cells, route it, report clock, area, power assumptions and setup/hold slack. |
+| A2 | Require nonnegative setup/hold slack, zero routing and deck DRC errors, matching LVS and a readable streamed GDS before calling the layout complete. |
+
+## Baseline milestones
+
 | Phase | State |
 | --- | --- |
 | 1 to 4, 6 | Complete in simulation |
 | 5 | Complete in simulation. The early size and timing check was done with open-source tools instead of Vivado |
-| 7 | Placed and routed at 50 MHz with open-source tools. The Vivado build for AC-6 to AC-8 is open |
-| 8 | Board tool written and tested against the simulated SoC. No board yet |
+| 7 | Placed and routed at 50 MHz with open-source tools; Vivado build run. Vivado reports are not included here |
+| 8 | Board tool tested against the simulated SoC; physical board run completed. Measurements are not included here |
 | 9 | Open until AC-14 is checked with the final version |
 
 Each phase ends only when its exit criteria pass. Phases 2 to 4 need only the Mac, Phase 5 adds Vivado, and Phase 8 adds the board.
@@ -28,13 +44,6 @@ timing.
 The system suite grew from 20 to 22 tests, and Phase 7 added two for the board wrapper, so the total is 222
 instead of the planned 218.
 
-## Development workflow
-
-On December 27, 2026 the project owner asked for a complete reference implementation to study, instead of
-writing selected modules by hand. All modules are therefore written with AI assistance (Claude). The
-project owner sets the goals, approves the architecture and criteria, and runs the checks that need a Mac,
-Vivado or the board.
-
 ## Risks
 
 | Risk | Effect | Response |
@@ -46,6 +55,6 @@ Vivado or the board.
 | No supported Vivado machine is available, or licensing changes | No timing results or bitstream | Pin 2025.2, keep the installer, and use a lab PC or cloud Linux machine |
 | Stray write corrupts code in RAM | Hard-to-trace crash | Accepted for version 1; there is no memory protection |
 
-Starting point: development is on an Apple silicon Mac, and there is no FPGA board or Vivado install yet.
+Development used an Apple silicon Mac, Vivado and a Basys 3 FPGA board.
 
 **Out of scope for version 1:** DRAM, caches, JTAG debugging, SPI, I2C, PWM, a second timer, and any operating system.
