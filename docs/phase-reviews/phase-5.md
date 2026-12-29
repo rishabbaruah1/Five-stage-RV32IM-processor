@@ -1,7 +1,7 @@
 # Phase 5 review: bus and peripherals
 
-**State:** complete in simulation. The trial Vivado build is still open; a
-[Yosys estimate](phase-7.md#size-estimate) stands in for its size check.
+**State:** complete in simulation. The planned trial build was done later, with
+[open-source tools](phase-7.md#timing-closure) instead of Vivado, and found a timing problem.
 
 ## Completed
 
