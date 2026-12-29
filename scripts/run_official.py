@@ -134,8 +134,12 @@ def main():
         help="also run this test source; it is not part of the 46",
     )
     parser.add_argument("--pipe", action="store_true")
+    parser.add_argument("--bypass", action="store_true")
     args = parser.parse_args()
-    if args.pipe:
+    if args.bypass:
+        args.pipe = True
+        OUT = ROOT / "build/official-bypass"
+    elif args.pipe:
         OUT = ROOT / "build/official-pipe"
     OUT.mkdir(parents=True, exist_ok=True)
     config = json.loads((CONFIG / "sail.json").read_text())
@@ -147,6 +151,9 @@ def main():
         "simulator": ROOT / ("build/pipe/core/sim" if args.pipe else "build/official/core/sim"),
         "pipe": args.pipe,
     }
+
+    if args.bypass:
+        tools["simulator"] = ROOT / "build/pipe-relaxed/core/sim"
 
     names = [
         line for line in TEST_LIST.read_text().splitlines() if line and not line.startswith("#")

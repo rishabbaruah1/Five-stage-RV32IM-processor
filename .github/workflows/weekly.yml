@@ -45,6 +45,7 @@ jobs:
       - run: scripts/install_open_fpga.sh
       - run: PATH="$HOME/tools/open-fpga/bin:$PATH" make formal storage-proof
       - run: make route-pipe25 SEEDS=1
+      - run: make wrapper40 route-bypass40 SEEDS=1
       - name: Place and route, and check the timing
         run: make route
       - name: System tests on the netlist
@@ -57,6 +58,10 @@ jobs:
             build/route/summary.json
             build/route/seed*.log
             build/route/basys3_top.bit
+            build/route-pipe25/summary.json
+            build/route-pipe25/basys3_top.bit
+            build/route-pipe40-relaxed/summary.json
+            build/route-pipe40-relaxed/basys3_top.bit
 
   differential:
     runs-on: ubuntu-24.04

@@ -115,7 +115,8 @@ for mul in [False, True]:
             ),
             True,
         )
-        for mode in ["pipe", "plain"] if mul else ["ref", "pipe", "plain"]:
+        modes = ["pipe", "plain"] if mul else ["ref", "pipe", "plain"]
+        for mode in ["pipe-relaxed"] if "--bypass" in sys.argv else modes:
             log = run(
                 f"build/{mode}/core/sim",
                 f"+image={path}.hex",

@@ -208,7 +208,8 @@ module core_tb;
   assert property (@(posedge clk) disable iff (rst)
       dut.cached && dut.active |-> !dmem_req && dut.ram);
   assert property (@(posedge clk) disable iff (rst)
-      dut.retire && dut.dec.fence_i |=> dut.u_ic.valid == 0 && !dut.id_hit);
+      dut.retire && dut.dec.fence_i |=> dut.u_ic.valid == 0 && !dut.id_hit)
+      else report_error("FENCE.I preserved stale instructions");
   assert property (@(posedge clk) disable iff (rst)
       dut.hold_ex && !dut.hold_mem |=> !dut.mem_valid);
 `endif

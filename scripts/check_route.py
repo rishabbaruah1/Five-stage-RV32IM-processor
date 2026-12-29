@@ -26,10 +26,15 @@ def read_seed(report_path):
     clocks = [clock["achieved"] for clock in report["fmax"].values()]
     # The last frequency in the log belongs to the final routing, after hold repair.
     final = re.findall(r"^Info: Max frequency for clock.*?: ([\d.]+) MHz", log, re.MULTILINE)
+    holds = re.findall(r"^Info: Hold-fix: (.+)$", log, re.M)
+    clean = bool(holds) and (
+        holds[-1] == "no hold violations to fix."
+        or holds[-1].endswith("; 0 hold violation(s) remain.")
+    )
     return {
         "seed": int(report_path.stem.removeprefix("seed")),
         "fmax_mhz": min(round(min(clocks), 2), float(final[-1])) if clocks and final else 0.0,
-        "hold_clean": "Hold-fix: no hold violations" in log,
+        "hold_clean": clean,
         "luts": used["SLICE_LUTX"],
         "flip_flops": used["SLICE_FFX"],
         "block_ram_tiles": used["RAMB36E1"] + used["RAMB18E1"] / 2,

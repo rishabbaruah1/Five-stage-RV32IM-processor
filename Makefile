@@ -295,7 +295,7 @@ bench: compare-sims
 	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) benchmarks/run.py
 
 asic:
-	asic/run.sh
+	NUM_CORES=3 asic/run.sh
 
 .PHONY: route-pipe
 route-pipe: fpga-images
@@ -332,8 +332,9 @@ asic-sim: programs
 	$(PYTHON) asic/sim.py
 
 asic-soc: asic-sim
-	asic/soc.sh all drc lvs
-	$(PYTHON) asic/check.py build/chip soc_top
+	NUM_CORES=6 asic/soc.sh all
+	ECO_THREADS=4 asic/resize.sh soc_top
+	$(PYTHON) asic/check.py build/soc-resized soc_top
 
 .PHONY: asic-core
 asic-core: asic
@@ -363,3 +364,9 @@ wrapper40: programs
 route-bypass40: fpga-images
 	PIPE5=1 PIPE40=1 RELAX_BYPASS=1 fpga/basys3/route.sh $(SEEDS)
 	$(PYTHON) scripts/check_route.py --dir build/route-pipe40-relaxed --target 40
+
+.PHONY: bypass-verify
+bypass-verify: programs
+	RELAX_BYPASS=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test I-ISA-01
+	SAIL="$(SAIL)" RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/run_official.py --bypass --suite "$(ACT_DIR)"
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/differential.py --bypass

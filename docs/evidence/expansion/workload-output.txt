@@ -18,5 +18,5 @@ Errors detected
 TB_RESULT id=bench verdict=PASS checks=1 errors=0 cycles=1723528
 - tb/lib/tb_pkg.sv:61: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.54
-- Verilator: $finish at 34ms; walltime 0.949 s; speed 36.330 ms/s
-- Verilator: cpu 0.949 s on 1 threads; allocated 4 MB
+- Verilator: $finish at 34ms; walltime 2.164 s; speed 15.930 ms/s
+- Verilator: cpu 1.338 s on 1 threads; allocated 4 MB

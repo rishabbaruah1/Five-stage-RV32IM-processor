@@ -1,0 +1,3 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+S-BRD-01,basys3_selftest,selftest,False,PASS,1,,2,2103625,3.41,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"The board wrapper starts the clock, releases reset and passes the self-test"
+S-BRD-02,basys3_monitor,pins,False,PASS,1,,11,1819800,1.83,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Every switch, button, LED and Pmod pin reaches its GPIO bit"
