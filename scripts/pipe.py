@@ -49,15 +49,19 @@ if relax:
     out = out.with_name(out.name + "-relaxed")
 out.mkdir(parents=True, exist_ok=True)
 manifest = json.loads(Path("tb/tests.json").read_text())
-for spec in manifest["benches"].values():
+for bench, spec in manifest["benches"].items():
     spec["sources"] += Path("rtl/pipe.f").read_text().split()
     spec["flags"] = ["-DPIPE5", f"-DIC={ic}", f"-DDC={dc}", f"-DBP={bp}", "-Wno-UNUSEDSIGNAL"]
     if os.getenv("PIPE40") == "1":
         spec["flags"].append("-DPIPE40")
+        if bench == "soc":
+            spec["flags"].append("-GCLK_HZ=40000000")
     if relax:
         spec["flags"].append("-DRELAX_BYPASS")
     if os.getenv("PIPE25") == "1":
         spec["flags"].append("-DPIPE25")
+        if bench == "soc":
+            spec["flags"].append("-GCLK_HZ=25000000")
 tests = []
 for t in manifest["tests"]:
     if t["bench"] not in ("core", "soc", "soc_slow_clock", "basys3_monitor", "basys3_selftest"):

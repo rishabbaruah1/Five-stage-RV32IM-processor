@@ -1,0 +1,10 @@
+Hello from RV32I
+Clock: 25000000 Hz
+
+Ran 42305 instructions in 82692 cycles
+
+TB_RESULT id=S-SOC-13 verdict=PASS checks=1 errors=0 cycles=82695
+- tb/lib/tb_pkg.sv:61: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 2ms; walltime 0.208 s; speed 7.944 ms/s
+- Verilator: cpu 0.093 s on 1 threads; allocated 2 MB

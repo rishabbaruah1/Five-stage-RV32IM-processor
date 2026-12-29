@@ -379,3 +379,10 @@ bypass-verify: programs
 	RELAX_BYPASS=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test I-ISA-01
 	SAIL="$(SAIL)" RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/run_official.py --bypass --suite "$(ACT_DIR)"
 	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/differential.py --bypass
+
+.PHONY: firmware25 firmware40
+firmware25: programs
+	PIPE25=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test S-SOC
+
+firmware40: programs
+	PIPE40=1 RELAX_BYPASS=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test S-SOC

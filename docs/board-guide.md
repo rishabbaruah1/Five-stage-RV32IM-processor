@@ -12,6 +12,7 @@ power, connect the programming USB port with a data cable and turn the board on.
 Use switch 7 down for the monitor. These commands program volatile configuration RAM.
 
 ```bash
+mkdir -p build/release
 unzip ../rv32-hardware.zip -d build/release
 (cd build/release && shasum -a 256 -c SHA256SUMS)
 brew install openfpgaloader
@@ -57,6 +58,14 @@ For the 40 MHz late bypass build, program
 `BITSTREAM=build/release/fpga/bypass40/basys3_top.bit`. Repeat the same pipeline
 tests with `clock --nominal 40000000`. The 40 MHz run passed the open-source
 clock model after one hold detour. The nominal UART rate remains 115200.
+
+### Simulation before programming
+
+Run `make firmware25 firmware40 wrapper40`. The normal-speed benches set the
+clock register and baud divisor for each image. The [25 MHz](evidence/expansion/hello25.txt)
+and [40 MHz](evidence/expansion/hello40.txt) UART logs were captured in simulation.
+Six longer test cases retain a scaled 1.8432 MHz configuration to speed execution.
+The separate wrapper benches use a behavioral clock generator and GPIO pads.
 
 ## 1. Build the bitstream
 

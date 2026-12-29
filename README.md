@@ -99,6 +99,8 @@ RISC-V port, a 1 kHz tick and two tasks in a 50 MHz simulation.
 | Line coverage | [99.6% baseline](docs/evidence/simulation/release/README.md), [108/108 pipeline](docs/evidence/expansion/coverage.txt) | Separate runs and scopes, default five-stage profile only |
 | Mutation | [10/10 original](docs/evidence/simulation/release/README.md), [3/3 additional](docs/evidence/expansion/mutations.txt) | Includes broken forwarding, divide by zero and stale code after FENCE.I |
 | Gate simulation | [16/16](docs/evidence/expansion/gate.csv) | Zero-delay synthesized FPGA logic with RTL memories |
+| Board clock profiles | [25 MHz](docs/evidence/expansion/firmware25.csv) and [40 MHz](docs/evidence/expansion/firmware40.csv) | 15 regular SoC tests per clock and six accelerated simulations per profile |
+| Board wrapper | [25 MHz](docs/evidence/expansion/wrapper25.csv) and [40 MHz](docs/evidence/expansion/wrapper40.csv) | Self-test and pin-level monitor checks in RTL |
 | Idle interrupt entry | [Three cycles](docs/evidence/expansion/irq.txt) | Pending IRQ to handler EX in the directed test |
 | FreeRTOS | [Both cores passed](docs/evidence/expansion/rtos.txt) | Ten tick and task-progress checks per core |
 | ASIC logic boundary | [16/16](docs/evidence/expansion/arrays.csv) | RTL firmware tests at modeled 25 MHz with external memory models |
@@ -220,7 +222,7 @@ make formal storage-proof
 make gate-sim
 make route PROGRAM=monitor SEEDS=1
 make route-pipe25 SEEDS=1
-make wrapper40
+make firmware25 firmware40 wrapper40
 make route-bypass40 SEEDS=1
 ```
 
