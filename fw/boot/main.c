@@ -16,18 +16,18 @@
 #include "uart.h"
 
 #define REPLY_OK      'K'
-#define REPLY_LENGTH  'L'  /* the length or entry address is not usable */
+#define REPLY_LENGTH  'L' /* the length or entry address is not usable */
 #define REPLY_CRC     'C'
-#define REPLY_TIMEOUT 'T'  /* the sender stopped in the middle of a frame */
+#define REPLY_TIMEOUT 'T' /* the sender stopped in the middle of a frame */
 
-#define FRAME_MARKER  0x32335652u  /* "RV32" in the order of arrival */
-#define TIMEOUT_US    500000u
-#define IMAGE_LIMIT   (RAM_BASE + RAM_SIZE)
+#define FRAME_MARKER 0x32335652u /* "RV32" in the order of arrival */
+#define TIMEOUT_US   500000u
+#define IMAGE_LIMIT  (RAM_BASE + RAM_SIZE)
 
 struct receiver {
     uint32_t crc;
     uint32_t timeout_cycles;
-    bool     timed_out;
+    bool timed_out;
 };
 
 static uint8_t receive_byte(struct receiver *rx)
@@ -72,8 +72,8 @@ static char receive_frame(uint32_t *entry)
     if (rx.timed_out) {
         return REPLY_TIMEOUT;
     }
-    if (length == 0 || length % 4 != 0 || length > IMAGE_LIMIT - IMAGE_BASE ||
-        *entry % 4 != 0 || *entry < IMAGE_BASE || *entry - IMAGE_BASE >= length) {
+    if (length == 0 || length % 4 != 0 || length > IMAGE_LIMIT - IMAGE_BASE || *entry % 4 != 0 ||
+        *entry < IMAGE_BASE || *entry - IMAGE_BASE >= length) {
         return REPLY_LENGTH;
     }
     for (uint32_t address = IMAGE_BASE; address < IMAGE_BASE + length; address += 4) {

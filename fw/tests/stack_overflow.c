@@ -11,6 +11,7 @@ static volatile uint32_t guard[4] = {0xCAFE0001u, 0xCAFE0002u, 0xCAFE0003u, 0xCA
 static uint32_t overflow_stack(void)
 {
     uint32_t address;
+    /* clang-format off */
     __asm__ volatile(
         "   mv   t0, sp         \n"
         "1: addi sp, sp, -16    \n"
@@ -19,6 +20,7 @@ static uint32_t overflow_stack(void)
         "   mv   %0, sp         \n"
         "   mv   sp, t0         \n"
         : "=&r"(address) : "r"(RAM_BASE) : "t0", "memory");
+    /* clang-format on */
     return address;
 }
 
@@ -33,7 +35,7 @@ int main(void)
     CHECK(trap.taken);
     CHECK(trap.cause == CAUSE_STORE_FAULT);
     CHECK(trap.value == address);
-    CHECK(REG32(RAM_BASE) == RAM_BASE);  /* the last frame that fits was written */
+    CHECK(REG32(RAM_BASE) == RAM_BASE); /* the last frame that fits was written */
     for (uint32_t i = 0; i < 4; i++) {
         CHECK(guard[i] == 0xCAFE0001u + i);
     }

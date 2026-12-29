@@ -1,6 +1,6 @@
 #include "crc32.h"
 
-#define CRC32_POLYNOMIAL 0xEDB88320u  /* reflected form */
+#define CRC32_POLYNOMIAL 0xEDB88320u /* reflected form */
 
 uint32_t crc32_update(uint32_t crc, uint8_t byte)
 {

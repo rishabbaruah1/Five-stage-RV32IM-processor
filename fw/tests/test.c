@@ -15,7 +15,7 @@ static void __attribute__((noreturn)) stop(uint32_t result)
 {
     print_text("\n");
     uart_flush();
-    INFO_SCRATCH = checks;  /* the simulator adds these to its own count */
+    INFO_SCRATCH = checks; /* the simulator adds these to its own count */
     INFO_TEST = result;
     program_end();
 }

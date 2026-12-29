@@ -13,7 +13,7 @@ uint64_t timer_now(void)
     do {
         high = TIMER_MTIME_HI;
         low = TIMER_MTIME_LO;
-    } while (high != TIMER_MTIME_HI);  /* the low half rolled over in between */
+    } while (high != TIMER_MTIME_HI); /* the low half rolled over in between */
     return ((uint64_t)high << 32) | low;
 }
 

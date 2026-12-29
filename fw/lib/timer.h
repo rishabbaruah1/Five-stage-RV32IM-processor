@@ -4,9 +4,9 @@
 
 #include <stdint.h>
 
-uint64_t timer_now(void);                      /* clock cycles since reset */
+uint64_t timer_now(void); /* clock cycles since reset */
 void timer_set_deadline(uint64_t deadline);
-uint32_t timer_cycles_from_us(uint32_t us);    /* at most 1 second */
+uint32_t timer_cycles_from_us(uint32_t us); /* at most 1 second */
 
 /* The unit conversion takes about 800 cycles without a hardware divider, so at
  * 50 MHz shorter delays than 16 us are not possible. */

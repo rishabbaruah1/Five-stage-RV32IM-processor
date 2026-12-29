@@ -6,9 +6,9 @@
 #include "uart.h"
 
 struct ring {
-    volatile uint32_t head;  /* next slot to write */
-    volatile uint32_t tail;  /* next slot to read */
-    volatile uint8_t  data[UART_BUFFER_SIZE];
+    volatile uint32_t head; /* next slot to write */
+    volatile uint32_t tail; /* next slot to read */
+    volatile uint8_t data[UART_BUFFER_SIZE];
 };
 
 static struct ring rx, tx;
@@ -47,7 +47,7 @@ static void uart_handler(void)
     if (UART_STATUS & UART_STATUS_TX_EMPTY) {
         for (uint32_t space = UART_FIFO_DEPTH; space != 0; space--) {
             if (!ring_get(&tx, &byte)) {
-                UART_CTRL &= ~UART_CTRL_TX_IRQ;  /* nothing left to send */
+                UART_CTRL &= ~UART_CTRL_TX_IRQ; /* nothing left to send */
                 break;
             }
             UART_DATA = byte;

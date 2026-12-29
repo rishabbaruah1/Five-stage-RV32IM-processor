@@ -7,7 +7,7 @@
 
 #define PERIOD    2000u
 #define TICKS     50u
-#define MAX_DELAY 200u  /* cycles from the deadline to the handler's first read */
+#define MAX_DELAY 200u /* cycles from the deadline to the handler's first read */
 
 static volatile uint32_t ticks;
 static volatile uint64_t tick_time[TICKS];

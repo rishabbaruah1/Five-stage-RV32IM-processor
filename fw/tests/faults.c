@@ -67,7 +67,7 @@ int main(void)
     __asm__ volatile("ebreak");
     CHECK_TRAP(CAUSE_BREAKPOINT, 0);
     trap_expect();
-    __asm__ volatile("csrrs t0, 0x123, zero" : : : "t0");  /* no such register */
+    __asm__ volatile("csrrs t0, 0x123, zero" : : : "t0"); /* no such register */
     CHECK_TRAP(CAUSE_ILLEGAL, 0x123022F3u);
     test_pass();
 }

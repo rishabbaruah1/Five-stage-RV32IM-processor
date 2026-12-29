@@ -7,7 +7,7 @@
 #include "trap.h"
 
 #define SLEEP_CYCLES 5000u
-#define MAX_AWAKE    300u  /* instructions around one sleep */
+#define MAX_AWAKE    300u /* instructions around one sleep */
 
 static volatile uint32_t timer_calls, software_calls;
 
@@ -48,7 +48,7 @@ int main(void)
 
     for (uint32_t i = 1; i <= 10; i++) {
         TIMER_MSIP = 1;
-        CHECK(software_calls == i);  /* taken before the next instruction */
+        CHECK(software_calls == i); /* taken before the next instruction */
     }
     test_pass();
 }

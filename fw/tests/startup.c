@@ -29,7 +29,7 @@ int main(void)
     CHECK(((uint32_t)__trap_stack_top) % 16 == 0);
     CHECK(!(csr_read(mstatus) & MSTATUS_MIE));
     CHECK(csr_read(mie) == 0);
-    CHECK(&__data_start[0] >= &__data_load[__data_end - __data_start]);  /* no overlap */
+    CHECK(&__data_start[0] >= &__data_load[__data_end - __data_start]); /* no overlap */
 
     CHECK(initialized[0] == 0x11111111u);
     CHECK(initialized[1] == 0x22222222u);

@@ -6,7 +6,7 @@
 #include "uart.h"
 
 #define FAST_BAUD 1000000u
-#define PERIOD    1500u   /* odd relation to the 500-cycle byte time */
+#define PERIOD    1500u /* odd relation to the 500-cycle byte time */
 #define BYTES     600u
 
 static volatile uint32_t ticks, software_calls;
@@ -14,7 +14,7 @@ static volatile uint32_t ticks, software_calls;
 static void tick(void)
 {
     ticks++;
-    TIMER_MSIP = 1;  /* raises the software interrupt from inside a handler */
+    TIMER_MSIP = 1; /* raises the software interrupt from inside a handler */
 }
 
 static void software_handler(void)

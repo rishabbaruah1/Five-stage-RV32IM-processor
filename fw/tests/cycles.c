@@ -4,11 +4,12 @@
 #include "soc.h"
 #include "test.h"
 
-#define REPEAT 32u
+#define REPEAT    32u
 #define STRING(x) #x
 #define EXPAND(x) STRING(x)
 
 /* Cycles for REPEAT copies of `code`, without the cost of reading mcycle. */
+/* clang-format off */
 #define MEASURE(code, address) ({                                    \
     uint32_t start, end;                                             \
     __asm__ volatile(                                                \
@@ -18,6 +19,7 @@
         "csrr %1, mcycle      \n"                                    \
         : "=&r"(start), "=&r"(end) : "r"(address) : "t0", "memory"); \
     end - start - 1u; })
+/* clang-format on */
 
 int main(void)
 {

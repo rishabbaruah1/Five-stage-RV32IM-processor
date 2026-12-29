@@ -64,11 +64,11 @@ void serial_pace(int milliseconds)
     if (start.tv_sec == 0) {
         start = now;
     }
-    long long elapsed = (now.tv_sec - start.tv_sec) * 1000LL
-                      + (now.tv_nsec - start.tv_nsec) / 1000000LL;
+    long long elapsed =
+        (now.tv_sec - start.tv_sec) * 1000LL + (now.tv_nsec - start.tv_nsec) / 1000000LL;
     if (milliseconds > elapsed) {
         usleep((useconds_t)((milliseconds - elapsed) * 1000LL));
     }
 }
 
-}  // extern "C"
+} // extern "C"

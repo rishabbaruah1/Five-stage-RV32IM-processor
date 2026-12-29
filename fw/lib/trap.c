@@ -63,16 +63,16 @@ void trap_dispatch(uint32_t cause)
         record.cause = cause;
         record.epc = csr_read(mepc);
         record.value = csr_read(mtval);
-        csr_write(mepc, record.epc + 4);  /* every instruction is 4 bytes long */
+        csr_write(mepc, record.epc + 4); /* every instruction is 4 bytes long */
         break;
     }
 }
 
 void irq_set_handler(enum irq_source source, void (*handler)(void))
 {
-    uint32_t mie_bit = (source == IRQ_TIMER)    ? MIP_TIMER
-                     : (source == IRQ_SOFTWARE) ? MIP_SOFTWARE
-                                                : MIP_EXTERNAL;
+    uint32_t mie_bit = (source == IRQ_TIMER)      ? MIP_TIMER
+                       : (source == IRQ_SOFTWARE) ? MIP_SOFTWARE
+                                                  : MIP_EXTERNAL;
     uint32_t previous = irq_global_disable();
 
     handlers[source] = handler;
@@ -115,7 +115,10 @@ struct trap_record trap_taken(void)
 {
     trap_armed = false;
     return (struct trap_record){
-        .taken = record.taken, .cause = record.cause, .epc = record.epc, .value = record.value,
+        .taken = record.taken,
+        .cause = record.cause,
+        .epc = record.epc,
+        .value = record.value,
     };
 }
 

@@ -8,7 +8,7 @@ int main(void)
 {
     uart_init(UART_BAUD);
     print_text("before");
-    REG32(ROM_BASE + 0x1000u) = 0;  /* unmapped */
+    REG32(ROM_BASE + 0x1000u) = 0; /* unmapped */
     print_text("after");
     return 0;
 }

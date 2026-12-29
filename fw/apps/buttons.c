@@ -13,7 +13,7 @@
 #define FIRST_BUTTON   16u
 
 static const char *const names[BUTTONS] = {"up", "left", "right", "down"};
-static volatile uint32_t stable_pins;  /* debounced state, same bits as GPIO_IN */
+static volatile uint32_t stable_pins; /* debounced state, same bits as GPIO_IN */
 
 static void sample(void)
 {

@@ -74,8 +74,8 @@ static bool test_timer(void)
 static bool test_exceptions(void)
 {
     uint32_t value;
-    return !probe_read(0, &value) && trap_taken().cause == CAUSE_LOAD_FAULT
-        && !probe_write(ROM_BASE, 0) && trap_taken().cause == CAUSE_STORE_FAULT;
+    return !probe_read(0, &value) && trap_taken().cause == CAUSE_LOAD_FAULT &&
+           !probe_write(ROM_BASE, 0) && trap_taken().cause == CAUSE_STORE_FAULT;
 }
 
 int main(void)
@@ -84,8 +84,8 @@ int main(void)
         const char *name;
         bool (*run)(void);
     } tests[] = {
-        {"memory", test_memory},   {"registers", test_registers},   {"uart loopback", test_uart},
-        {"timer", test_timer},     {"exceptions", test_exceptions},
+        {"memory", test_memory}, {"registers", test_registers},   {"uart loopback", test_uart},
+        {"timer", test_timer},   {"exceptions", test_exceptions},
     };
     uint32_t failures = 0;
 

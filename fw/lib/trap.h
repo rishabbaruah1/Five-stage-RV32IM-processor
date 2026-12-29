@@ -28,7 +28,7 @@ bool probe_write(uint32_t address, uint32_t value);
  * trap_expect() arms it, the handler records the cause and skips the
  * instruction, and trap_taken() returns the record. */
 struct trap_record {
-    bool     taken;
+    bool taken;
     uint32_t cause;
     uint32_t epc;
     uint32_t value;
