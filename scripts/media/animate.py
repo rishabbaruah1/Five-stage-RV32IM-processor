@@ -355,7 +355,7 @@ def overview_scenes():
                         [
                             "A 32-bit RISC-V system-on-chip in SystemVerilog",
                             "with bare-metal firmware in C and assembly",
-                            "All results are simulated or estimated. No FPGA has run it yet.",
+                            "Results are from simulation and place and route, not from a board",
                         ],
                         72,
                     ),
@@ -395,6 +395,7 @@ def overview_scenes():
         ("session", session_scene()),
         ("tests", [(plain(charts.tests_by_suite(), 1.18), 5.0)]),
         ("bugs", [(plain(charts.bugs_caught(), 1.15), 6.0)]),
+        ("timing", [(plain(charts.timing_steps(), 1.18), 7.0)]),
         ("size", [(plain(charts.size(), 1.2), 6.0)]),
         (
             "end",
@@ -403,7 +404,7 @@ def overview_scenes():
                     card(
                         "Still open",
                         [
-                            "Vivado build: timing at 50 MHz is not known yet",
+                            "Vivado build, to confirm the timing at 50 MHz",
                             "Tests and measurements on a physical Basys 3",
                             "Source, tests and evidence are in the repository",
                         ],

@@ -115,7 +115,7 @@ coverage: programs
 	@$(RUN_TESTS) --coverage --build-dir build/coverage
 	@VERILATOR_COVERAGE="$(VERILATOR)_coverage" $(PYTHON) scripts/coverage.py --minimum 95
 
-# Takes about 2 minutes for each of the 10 bugs.
+# Takes 2 to 5 minutes for each of the 10 bugs.
 .PHONY: inject-bugs
 inject-bugs: programs
 	@VERILATOR="$(VERILATOR)" $(PYTHON) scripts/inject_bugs.py

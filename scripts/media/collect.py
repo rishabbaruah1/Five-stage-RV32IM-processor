@@ -45,7 +45,7 @@ LUTS_PER_CELL = {"RAM32M": 4}
 
 
 def instruction_counts():
-    target = ROOT / "docs/evidence/simulation/phase-6/instruction-counts.csv"
+    target = ROOT / "docs/evidence/simulation/release/instruction-counts.csv"
     with target.open("w", newline="") as out:
         writer = csv.writer(out)
         writer.writerow(["test", "program", "instructions", "cycles"])

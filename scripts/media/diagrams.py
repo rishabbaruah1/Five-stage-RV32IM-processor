@@ -89,33 +89,35 @@ def pipeline():
 
     c.box(570, 110, 150, 60, "Decoder", size=16)
     c.box(570, 200, 150, 76, "Registers", ["2 reads, 1 write"], size=16)
-    c.box(770, 200, 150, 76, "ALU", ["compare, branch"], size=16)
-    c.box(970, 200, 150, 76, "Load/store", ["bytes, halfwords"], size=16)
-    c.box(770, 330, 150, 64, "CSRs, traps", ["interrupts"], size=16)
+    c.box(770, 178, 150, 56, "ALU", ["results, compare"], size=16)
+    c.box(770, 256, 150, 56, "Address adder", ["rs1 or PC + offset"], size=16)
+    c.box(970, 246, 150, 76, "Load/store", ["bytes, halfwords"], size=16)
+    c.box(770, 344, 150, 60, "CSRs, traps", ["interrupts"], size=16)
     c.line([(530, 220), (548, 220), (548, 140), (570, 140)], BLUE, arrow=True)
     c.line([(530, 238), (570, 238)], BLUE, arrow=True)
-    c.line([(720, 238), (770, 238)], BLUE, arrow=True)
-    c.line([(920, 238), (970, 238)], BLUE, arrow=True)
-    c.line([(720, 140), (1045, 140), (1045, 200)], MUTED, 1.5, True, "5 4")
-    c.line([(845, 140), (845, 200)], MUTED, 1.5, True, "5 4")
+    c.line([(720, 238), (745, 238), (745, 206), (770, 206)], BLUE, arrow=True)
+    c.line([(745, 238), (745, 284), (770, 284)], BLUE, arrow=True)
+    c.line([(920, 284), (970, 284)], BLUE, arrow=True)
+    c.line([(720, 140), (1045, 140), (1045, 246)], MUTED, 1.5, True, "5 4")
+    c.line([(845, 140), (845, 178)], MUTED, 1.5, True, "5 4")
     c.text(740, 130, "control signals", 13, MUTED)
 
-    c.line([(1120, 222), (1175, 222), (1175, 145)], BLUE, arrow=True)
+    c.line([(1120, 268), (1175, 268), (1175, 145)], BLUE, arrow=True)
     c.box(1130, 95, 110, 50, "Data bus", size=15)
 
     # Write-back
-    c.line([(1120, 256), (1150, 256), (1150, 445), (645, 445), (645, 276)], BLUE, arrow=True)
-    c.line([(945, 238), (945, 445)], BLUE)
-    c.line([(845, 394), (845, 445)], BLUE)
+    c.line([(1120, 300), (1150, 300), (1150, 445), (645, 445), (645, 276)], BLUE, arrow=True)
+    c.line([(920, 206), (945, 206), (945, 445)], BLUE)
+    c.line([(845, 404), (845, 445)], BLUE)
     c.text(660, 466, "write-back in the same cycle: no forwarding needed", 14, MUTED)
 
     # Redirect
     c.line(
-        [(820, 276), (820, 305), (740, 305), (740, 362), (115, 362), (115, 276)], ORANGE, arrow=True
+        [(845, 312), (845, 328), (735, 328), (735, 374), (115, 374), (115, 276)], ORANGE, arrow=True
     )
-    c.line([(770, 362), (740, 362)], ORANGE)
-    c.text(130, 383, "branch, jump, trap or MRET target", 14, MUTED)
-    c.text(130, 402, "costs one extra cycle", 14, MUTED)
+    c.line([(770, 374), (735, 374)], ORANGE)
+    c.text(130, 395, "branch, jump, trap or MRET target", 14, MUTED)
+    c.text(130, 414, "costs one extra cycle", 14, MUTED)
 
     c.line([(24, 526), (60, 526)], BLUE, 3)
     c.text(68, 531, "data", 14, MUTED)
