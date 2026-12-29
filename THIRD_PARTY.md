@@ -18,3 +18,7 @@ No third-party RTL or firmware source is in this repository.
 The pin numbers in `fpga/basys3/basys3.xdc` were checked against Digilent's
 [Basys-3-Master.xdc](https://github.com/Digilent/digilent-xdc). The file itself is not copied.
 `tb/fpga/unisim_models.sv` contains small original models of three AMD primitives, not AMD code.
+
+The ten generated register-operation models under `formal/spec` come from
+[riscv-formal](https://github.com/YosysHQ/riscv-formal/tree/main/insns).
+See [COPYING](formal/spec/COPYING) for the ISC permission notice.

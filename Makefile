@@ -266,3 +266,10 @@ flash:     # permanent; needs the mode jumper JP1 on QSPI
 .PHONY: clean
 clean:
 	rm -rf build
+
+.PHONY: formal
+formal:
+	@mkdir -p build/formal
+	sv2v -DRISCV_FORMAL_XLEN=32 -DRISCV_FORMAL_ILEN=32 rtl/common/rv32_pkg.sv \
+	  rtl/core/alu.sv rtl/core/decoder.sv formal/spec/*.v formal/alu_miter.sv > build/formal/miter.v
+	yosys -l build/formal/proof.log -p 'read_verilog -sv build/formal/miter.v; prep -top alu_miter -flatten; sat -verify -prove ok 1 -show-inputs'
