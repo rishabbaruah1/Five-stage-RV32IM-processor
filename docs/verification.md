@@ -1,6 +1,6 @@
 # Verification plan
 
-Status: all suites exist and pass in simulation. Results are in the [evidence](evidence/simulation/phase-6/README.md).
+Status: all suites exist and pass in simulation. Results are in the [evidence](evidence/simulation/release/README.md).
 
 There are 222 original tests, 22 above the target. One test means one named, self-checking scenario with its own pass/fail result. The counting rules are in [acceptance-criteria.md](acceptance-criteria.md#ac-3-counting-tests).
 
@@ -24,11 +24,13 @@ There are 222 original tests, 22 above the target. One test means one named, sel
 | `S-BRD` | Board wrapper | Clock, reset and pin assignment of the Basys 3 design, through its pins only | 2 |
 | **Total** |  |  | **222** |
 
-Three results are reported separately and never added to the 222:
+Four results are reported separately and never added to the 222:
 
 - The 46 applicable tests from the official [RISC-V architecture suite](https://github.com/riscv/riscv-arch-test). They are third-party, and their authors say they do not replace design verification.
 - The system tests repeated on the board with `scripts/board.py test`.
-- The built-in self-test repeated on the post-synthesis netlist with `make netlist-sim`.
+- The system tests repeated on the netlist from Yosys with `make gate-sim`. This shows that synthesis and
+  simulation read the RTL in the same way.
+- The built-in self-test repeated on Vivado's netlist with `make netlist-sim`.
 
 ## Methods
 
@@ -37,6 +39,10 @@ Three results are reported separately and never added to the 222:
 - **Unknown values:** Verilator has no X state, so tests run with randomized initial register and memory contents.
 - **Test quality:** AC-4 injects 10 known bugs, such as a wrong sign extension or a swapped interrupt priority, and confirms that a test fails. `make inject-bugs` runs them from `tb/injected_bugs.json`.
 - **Clock crossings:** simulation cannot show metastability. Evidence is the synchronizer structure, random-phase input tests, and Vivado's crossing report.
+- **Tools:** `make selftest` gives the runner deliberate faults and runs `scripts/board.py` against a fake board that
+  loses, changes or delays bytes. A tool that decides about passing must be seen failing.
+- **Automation:** every push runs style checks, all tests on Linux and macOS, the official tests and the coverage limit.
+  Bug injection, the board tool on the simulated board, place and route and the netlist simulation run weekly.
 - **Results:** one Python runner writes `results.csv` with test ID, seed, status, cycles, tool version and Git commit. It returns an error on any failure.
 
 ## Labels for every reported number
@@ -45,5 +51,6 @@ Three results are reported separately and never added to the 222:
 | --- | --- | --- |
 | Estimated | Calculated or from Yosys, before implementation | Core of 1,200 to 1,800 LUTs |
 | Simulated | Produced by a named test run | Interrupt latency in cycles |
+| Routed with nextpnr | From an open-source place and route, not from Vivado | Highest clock |
 | Tool-reported | From a saved post-route Vivado report | Setup slack at 20 ns |
 | Physically measured | Observed on the board, with the method stated | Clock rate against a host PC |

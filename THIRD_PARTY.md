@@ -9,7 +9,9 @@ No third-party RTL or firmware source is in this repository.
 | libgcc, part of GCC | Software multiply and divide | No, linked into the firmware | GPL-3.0 with the GCC runtime exception |
 | Verilator | Simulation and lint | Tool only | LGPL-3.0 or Artistic-2.0 |
 | xPack GNU RISC-V GCC | Firmware compiler | Tool only | GPL-3.0 |
-| Yosys, sv2v | Size estimates | Tools only | ISC, BSD-3-Clause |
+| Yosys, sv2v | Synthesis for size, timing and netlist simulation | Tools only | ISC, BSD-3-Clause |
+| [nextpnr](https://github.com/openXC7/nextpnr), [Project X-Ray](https://github.com/openXC7/prjxray) | Place and route, bitstream | Tools only | ISC, ISC |
+| Ruff, clang-format, ShellCheck, Verible, actionlint | Style checks | Tools only | MIT, Apache-2.0 with LLVM exception, GPL-3.0, Apache-2.0, MIT |
 | Vivado | Bitstream | Tool only | AMD license terms |
 | openFPGALoader | Board programming | Tool only | Apache-2.0 |
 

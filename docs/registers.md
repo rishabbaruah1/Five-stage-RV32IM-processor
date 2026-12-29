@@ -22,7 +22,7 @@ A byte that arrives without a valid stop bit is dropped and sets the framing err
 waits for the line to return high, so a long break counts as one error. During loopback the transmit pin
 stays high.
 
-50 MHz ÷ 434 = 115,207 baud, which is 0.006% fast. The receiver samples mid-bit, and tests will check tolerance to a ±2% sender.
+50 MHz ÷ 434 = 115,207 baud, which is 0.006% fast. The receiver samples mid-bit, and tests check that a sender may be 2% off in either direction.
 
 ## GPIO, base `0x1000_1000`
 

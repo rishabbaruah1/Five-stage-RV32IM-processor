@@ -2,8 +2,9 @@
 
 How to build the bitstream, run the design on a Basys 3 and collect the evidence for AC-6 to AC-12.
 
-**None of these steps has been run yet.** The Vivado script was only checked for syntax with mocked
-commands, and the board tool was only used with the simulated SoC.
+**None of these steps has been run on a board or in Vivado yet.** The Vivado script was only checked for syntax
+with mocked commands, and the board tool was only used with the simulated SoC. The open-source build in section 1
+has been run and gives a complete bitstream, which no FPGA has loaded so far.
 
 ## 1. Build the bitstream
 
@@ -25,6 +26,19 @@ To run the built-in self-test on the synthesized netlist in Vivado's simulator:
 make bitstream PROGRAM=selftest
 make netlist-sim
 ```
+
+### Without Vivado
+
+On x86-64 Linux, open-source tools also build a bitstream. It is enough for a first try on the board, but AC-6 to
+AC-8 still need Vivado's reports.
+
+```bash
+scripts/install_open_fpga.sh         # once
+make route PROGRAM=monitor           # writes build/route/basys3_top.bit
+make program BITSTREAM=build/route/basys3_top.bit
+```
+
+### Evidence from Vivado
 
 Save as evidence in `docs/evidence/vivado/`: `timing_summary.rpt`, `critical_paths.rpt`,
 `utilization.rpt`, `utilization_hierarchical.rpt`, `cdc.rpt`, `methodology.rpt`, `drc.rpt`, and the commit.

@@ -10,7 +10,9 @@ The primary development machine is an Apple silicon Mac on macOS 15.5. Linux is 
 | Waveforms | Surfer | Latest | Mac, Linux | Phase 3 |
 | Host side of the board tests | `scripts/board.py`, standard library only | Python 3.9 or newer | Mac, Linux | Phase 8 |
 | Official test reference model | RISC-V Sail | 0.13.1 | Mac, Linux | Phase 4 |
-| Size estimates (optional) | Yosys and sv2v, `fpga/estimate.sh` | 0.72, 0.0.13 | Mac, Linux | Phase 3 |
+| Size estimates (optional) | Yosys and sv2v, `fpga/estimate.sh` | OSS CAD Suite 2026-12-01, 0.0.13 | Mac, Linux | Phase 3 |
+| Place and route without Vivado | Yosys, nextpnr and Project X-Ray, `scripts/install_open_fpga.sh` | Commits in `versions.env` | x86-64 Linux | Phase 7 |
+| Style checks | Ruff, clang-format, ShellCheck, Verible, actionlint | `requirements-dev.txt`, `versions.env` | Mac, Linux | Release |
 | Synthesis, timing, bitstream | Vivado ML Standard | 2025.2 | x86-64 Linux or Windows | Phase 5 |
 | Board programming | [openFPGALoader](https://github.com/trabucayre/openFPGALoader) | 1.2.0 | Mac | Phase 8 |
 
