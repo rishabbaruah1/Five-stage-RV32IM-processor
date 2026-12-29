@@ -126,10 +126,16 @@ module decoder (
       default: dec_o.illegal = 1'b1;
     endcase
 
-    // An illegal instruction must not change any state.
+    // An illegal instruction must not change any state. The other fields only select
+    // operands. They keep their value, so that the datapath does not wait for this check.
     if (dec_o.illegal) begin
-      dec_o         = '0;
-      dec_o.illegal = 1'b1;
+      dec_o.rd_we   = 1'b0;
+      dec_o.branch  = 1'b0;
+      dec_o.jal     = 1'b0;
+      dec_o.jalr    = 1'b0;
+      dec_o.load    = 1'b0;
+      dec_o.store   = 1'b0;
+      dec_o.fence_i = 1'b0;
     end
   end
 
