@@ -1,59 +1,70 @@
-# Runs `make check` on both supported platforms.
-name: checks
+# Checks every push: formatting, all tests on both supported platforms, the official
+# RISC-V tests and line coverage. weekly.yml runs the slower checks.
+name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  style:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Python tools
+        run: |
+          python3 -m venv ~/venv
+          ~/venv/bin/pip install -r requirements-dev.txt
+          echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+      - run: scripts/install_verible.sh
+      - run: make style
+
   linux:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
-      - name: Read pinned versions
-        run: grep -E '^[A-Z]' versions.env >> "$GITHUB_ENV"
-      - name: Restore Verilator
-        id: verilator
-        uses: actions/cache@v6
-        with:
-          path: ~/verilator
-          key: verilator-${{ env.VERILATOR_VERSION }}-ubuntu-24.04
-      # Ubuntu packages an older release, so the pinned one is built from source.
-      - name: Build Verilator
-        if: steps.verilator.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y autoconf bison flex help2man libfl-dev zlib1g-dev
-          git clone --depth 1 --branch "v$VERILATOR_VERSION" \
-            https://github.com/verilator/verilator "$RUNNER_TEMP/verilator"
-          cd "$RUNNER_TEMP/verilator"
-          autoconf
-          ./configure --prefix="$HOME/verilator"
-          make -j"$(nproc)"
-          make install
-      - run: echo "$HOME/verilator/bin" >> "$GITHUB_PATH"
-      - run: scripts/install_riscv_gcc.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/setup-tools
       - run: make check
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: results-linux
           path: build/sim/results.csv
 
+  # Starts after the first job, which leaves Verilator in the cache.
+  verification:
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/setup-tools
+      - run: scripts/install_official.sh
+      - name: Official RISC-V tests
+        run: make official
+      - name: Line coverage
+        run: make coverage
+
   mac-apple-silicon:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Homebrew provides its newest release; `make doctor` reports any difference.
       - run: brew install verilator
       - run: scripts/install_riscv_gcc.sh
       - run: make check
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: results-mac

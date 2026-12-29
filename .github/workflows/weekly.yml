@@ -1,0 +1,49 @@
+# The checks that take too long for every push.
+name: Weekly
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inject-bugs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/setup-tools
+      - run: make inject-bugs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: injected-bugs
+          path: build/injected/results.csv
+
+  fpga:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/setup-tools
+      - run: sudo apt-get update && sudo apt-get install -y libboost-all-dev libeigen3-dev
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/tools/open-fpga
+          key: open-fpga-${{ hashFiles('versions.env', 'scripts/install_open_fpga.sh') }}
+      - run: scripts/install_open_fpga.sh
+      - name: Place and route, and check the timing
+        run: make route
+      - name: System tests on the netlist
+        run: make gate-sim
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: route
+          path: |
+            build/route/summary.json
+            build/route/seed*.log
+            build/route/basys3_top.bit

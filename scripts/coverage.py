@@ -32,6 +32,9 @@ def main():
     parser = argparse.ArgumentParser(description="Report merged line coverage.")
     parser.add_argument("--data-dir", default="build/coverage")
     parser.add_argument("--scope", default="rtl", help="folder or file to report on")
+    parser.add_argument(
+        "--minimum", type=float, default=0.0, metavar="PERCENT", help="fail below this coverage"
+    )
     args = parser.parse_args()
 
     data_dir = ROOT / args.data_dir
@@ -72,6 +75,9 @@ def main():
         for number, text in enumerate(path.read_text().splitlines(), 1):
             if "coverage_off" in text:
                 print(f"Exclusion: {path.relative_to(ROOT)}:{number}")
+    if 100 * covered < args.minimum * total:
+        print(f"Coverage is below the minimum of {args.minimum:g}%", file=sys.stderr)
+        return 1
     return 0
 
 

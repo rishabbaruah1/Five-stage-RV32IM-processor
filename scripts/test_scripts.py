@@ -140,6 +140,13 @@ class RunnerTest(unittest.TestCase):
         self.assertTrue(match, done.stdout + done.stderr)
         self.assertEqual(match.group(1), match.group(2))
         self.assertNotIn("sat_counter_tb", done.stdout)
+        strict = subprocess.run(
+            [*report, "tb/infra/sat_counter.sv", "--minimum", "100.1"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual((done.returncode, strict.returncode), (0, 1))
         empty = subprocess.run(report + ["docs"], cwd=ROOT, capture_output=True, text=True)
         self.assertIn("No coverable lines", empty.stdout)
         self.assertNotIn("%", empty.stdout)
