@@ -50,8 +50,10 @@ def main():
     # A file that no test compiled would otherwise vanish and inflate the result.
     for path in files:
         if str(path.relative_to(ROOT)) not in hits:
-            print(f"No coverage points: {path.relative_to(ROOT)} "
-                  "(not built by any test, or has no coverable lines)")
+            print(
+                f"No coverage points: {path.relative_to(ROOT)} "
+                "(not built by any test, or has no coverable lines)"
+            )
     if total == 0:
         # Never print a percentage here: 0 of 0 lines is not 100%.
         print(f"No coverable lines in {args.scope}, so there is no coverage to report")
@@ -60,8 +62,10 @@ def main():
     for source, lines in sorted(hits.items()):
         missed = [line for line, count in sorted(lines.items()) if count == 0]
         covered += len(lines) - len(missed)
-        print(f"{source}: {len(lines) - len(missed)} of {len(lines)} lines"
-              + (f", missed {missed}" if missed else ""))
+        print(
+            f"{source}: {len(lines) - len(missed)} of {len(lines)} lines"
+            + (f", missed {missed}" if missed else "")
+        )
     print(f"Line coverage of {args.scope}: {covered} of {total} = {100 * covered / total:.1f}%")
 
     for path in files:

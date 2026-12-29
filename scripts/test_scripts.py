@@ -37,9 +37,18 @@ class RunnerTest(unittest.TestCase):
         self.dir = Path(self.folder.name)
 
     def run_tests(self, *args):
-        done = subprocess.run([sys.executable, "scripts/run_tests.py", "--build-dir",
-                               str(self.dir.relative_to(ROOT)), *args],
-                              cwd=ROOT, capture_output=True, text=True)
+        done = subprocess.run(
+            [
+                sys.executable,
+                "scripts/run_tests.py",
+                "--build-dir",
+                str(self.dir.relative_to(ROOT)),
+                *args,
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
         path = self.dir / "results.csv"
         rows = list(csv.DictReader(path.read_text().splitlines())) if path.exists() else []
         return done, {row["id"]: row for row in rows}
@@ -72,15 +81,17 @@ class RunnerTest(unittest.TestCase):
         good["tests"] += [t for t in bad["tests"] if t["id"] == "FAULT-MISMATCH"]
         done, rows = self.run_tests("--manifest", self.write_manifest(good))
         self.assertEqual(done.returncode, 1)
-        self.assertEqual([i for i, row in rows.items() if row["status"] != "PASS"],
-                         ["FAULT-MISMATCH"])
+        self.assertEqual(
+            [i for i, row in rows.items() if row["status"] != "PASS"], ["FAULT-MISMATCH"]
+        )
 
     def test_pending_tests_are_skipped_until_named(self):
         manifest = json.loads((ROOT / "tb/tests.json").read_text())
         bad = json.loads((ROOT / "tb/infra/fault_tests.json").read_text())
         manifest["benches"].update(bad["benches"])
         manifest["tests"] = manifest["tests"][:1] + [
-            dict(t, pending=True) for t in bad["tests"] if t["id"] == "FAULT-MISMATCH"]
+            dict(t, pending=True) for t in bad["tests"] if t["id"] == "FAULT-MISMATCH"
+        ]
         path = self.write_manifest(manifest)
         done, rows = self.run_tests("--manifest", path)
         self.assertEqual(done.returncode, 0)
@@ -115,10 +126,16 @@ class RunnerTest(unittest.TestCase):
 
     def test_coverage_counts_only_the_scope(self):
         self.run_tests("--coverage", "--test", "INFRA-01")
-        report = [sys.executable, "scripts/coverage.py", "--data-dir",
-                  str(self.dir.relative_to(ROOT)), "--scope"]
-        done = subprocess.run(report + ["tb/infra/sat_counter.sv"], cwd=ROOT,
-                              capture_output=True, text=True)
+        report = [
+            sys.executable,
+            "scripts/coverage.py",
+            "--data-dir",
+            str(self.dir.relative_to(ROOT)),
+            "--scope",
+        ]
+        done = subprocess.run(
+            report + ["tb/infra/sat_counter.sv"], cwd=ROOT, capture_output=True, text=True
+        )
         match = re.search(r"sat_counter\.sv: (\d+) of (\d+) lines", done.stdout)
         self.assertTrue(match, done.stdout + done.stderr)
         self.assertEqual(match.group(1), match.group(2))
@@ -135,11 +152,31 @@ class InstructionCheckTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             source, image = Path(folder) / "mul.c", Path(folder) / "mul.o"
             source.write_text("unsigned f(unsigned a, unsigned b) { return a * b + 1; }\n")
-            subprocess.run([RISCV_PREFIX + "gcc", f"-march={isa}", "-mabi=ilp32", "-Os", "-c",
-                            str(source), "-o", str(image)], check=True)
-            return subprocess.run([sys.executable, "scripts/check_rv32i.py", str(image),
-                                   "--objdump", RISCV_PREFIX + "objdump"],
-                                  cwd=ROOT, capture_output=True, text=True)
+            subprocess.run(
+                [
+                    RISCV_PREFIX + "gcc",
+                    f"-march={isa}",
+                    "-mabi=ilp32",
+                    "-Os",
+                    "-c",
+                    str(source),
+                    "-o",
+                    str(image),
+                ],
+                check=True,
+            )
+            return subprocess.run(
+                [
+                    sys.executable,
+                    "scripts/check_rv32i.py",
+                    str(image),
+                    "--objdump",
+                    RISCV_PREFIX + "objdump",
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
 
     def test_rv32i_code_is_accepted(self):
         self.assertEqual(self.check("rv32i").returncode, 0)
@@ -176,12 +213,19 @@ clk_100mhz        {{0.000 5.000}}      10.000          100.000
 
     def check(self, setup="1.500", luts=2000, cdc="CDC Report\nCDC-3  Info  1", log="INFO: ok"):
         with tempfile.TemporaryDirectory() as folder:
-            for name, text in (("timing_summary.rpt", self.TIMING.format(setup=setup)),
-                               ("utilization.rpt", self.UTILIZATION.format(luts=luts)),
-                               ("cdc.rpt", cdc), ("vivado.log", log)):
+            for name, text in (
+                ("timing_summary.rpt", self.TIMING.format(setup=setup)),
+                ("utilization.rpt", self.UTILIZATION.format(luts=luts)),
+                ("cdc.rpt", cdc),
+                ("vivado.log", log),
+            ):
                 (Path(folder) / name).write_text(text)
-            done = subprocess.run([sys.executable, "scripts/check_reports.py", "--dir", folder],
-                                  cwd=ROOT, capture_output=True, text=True)
+            done = subprocess.run(
+                [sys.executable, "scripts/check_reports.py", "--dir", folder],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
         return [line for line in done.stdout.splitlines() if line.startswith("AC-")], done
 
     def test_good_reports_pass(self):
@@ -197,8 +241,12 @@ clk_100mhz        {{0.000 5.000}}      10.000          100.000
 
     def test_missing_reports_fail(self):
         with tempfile.TemporaryDirectory() as folder:
-            done = subprocess.run([sys.executable, "scripts/check_reports.py", "--dir", folder],
-                                  cwd=ROOT, capture_output=True, text=True)
+            done = subprocess.run(
+                [sys.executable, "scripts/check_reports.py", "--dir", folder],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
         self.assertEqual(done.returncode, 1)
         self.assertEqual(done.stdout.count("FAIL"), 3)
 

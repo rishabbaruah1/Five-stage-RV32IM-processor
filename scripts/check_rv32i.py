@@ -28,8 +28,12 @@ def main():
 
     total, total_bad = 0, 0
     for elf in args.elf:
-        listing = subprocess.run([args.objdump, "-d", "-M", "no-aliases,numeric", elf],
-                                 capture_output=True, text=True, check=True).stdout
+        listing = subprocess.run(
+            [args.objdump, "-d", "-M", "no-aliases,numeric", elf],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
         found = INSTRUCTION.findall(listing)
         if not found:
             print(f"{elf}: no instructions found", file=sys.stderr)

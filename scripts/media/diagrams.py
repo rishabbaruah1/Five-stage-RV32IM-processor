@@ -41,9 +41,13 @@ def soc():
     c.line([(660, 420), (660, 460)], BLUE, 2)
     c.line([(295, 460), (1100, 460)], BLUE, 5)
     c.text(300, 450, "APB peripheral bus", 14, MUTED)
-    names = [("System info", ["ID, clock rate"]), ("GPIO", ["32 pins, edges"]),
-             ("UART", ["16-byte FIFOs"]), ("Interrupts", ["controller"]),
-             ("Timer", ["64 bit"])]
+    names = [
+        ("System info", ["ID, clock rate"]),
+        ("GPIO", ["32 pins, edges"]),
+        ("UART", ["16-byte FIFOs"]),
+        ("Interrupts", ["controller"]),
+        ("Timer", ["64 bit"]),
+    ]
     for number, (name, lines) in enumerate(names):
         x = 215 + 201 * number
         c.line([(x + 80, 460), (x + 80, 495)], BLUE, arrow=True)
@@ -79,8 +83,7 @@ def pipeline():
 
     c.box(45, 200, 140, 76, "Next PC", ["PC + 4 or target"], size=16)
     c.box(230, 200, 70, 76, "PC", size=16)
-    c.box(330, 178, 200, 120, "RAM or ROM", ["fetch port,", "registered output"], BLUE_WASH,
-          BLUE)
+    c.box(330, 178, 200, 120, "RAM or ROM", ["fetch port,", "registered output"], BLUE_WASH, BLUE)
     c.line([(185, 238), (230, 238)], BLUE, arrow=True)
     c.line([(300, 238), (330, 238)], BLUE, arrow=True)
 
@@ -107,8 +110,9 @@ def pipeline():
     c.text(660, 466, "write-back in the same cycle: no forwarding needed", 14, MUTED)
 
     # Redirect
-    c.line([(820, 276), (820, 305), (740, 305), (740, 362), (115, 362), (115, 276)], ORANGE,
-           arrow=True)
+    c.line(
+        [(820, 276), (820, 305), (740, 305), (740, 362), (115, 362), (115, 276)], ORANGE, arrow=True
+    )
     c.line([(770, 362), (740, 362)], ORANGE)
     c.text(130, 383, "branch, jump, trap or MRET target", 14, MUTED)
     c.text(130, 402, "costs one extra cycle", 14, MUTED)

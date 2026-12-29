@@ -18,20 +18,28 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from wave_svg import read_vcd  # noqa: E402
 
 PROGRAMS = {  # system tests that keep the processor busy, without WFI
-    "S-SOC-02": "Memory march test", "S-SOC-05": "Interrupted computation",
-    "S-SOC-09": "Interrupt-driven UART", "S-SOC-10": "Overlapping interrupts",
-    "S-SOC-14": "Echo at 115,200 baud", "S-SOC-15": "Self-test",
+    "S-SOC-02": "Memory march test",
+    "S-SOC-05": "Interrupted computation",
+    "S-SOC-09": "Interrupt-driven UART",
+    "S-SOC-10": "Overlapping interrupts",
+    "S-SOC-14": "Echo at 115,200 baud",
+    "S-SOC-15": "Self-test",
     "S-SOC-16": "Boot loader and hello",
 }
 # Chart name: (part of the core, {module: instances})
 MODULES = {
-    "Control registers": (True, {"csr": 1}), "ALU": (True, {"alu": 1}),
-    "Pipeline control": (True, {"rv32_core": 1}), "Decoder": (True, {"decoder": 1}),
-    "Register file": (True, {"regfile": 1}), "Load/store unit": (True, {"lsu": 1}),
-    "GPIO": (False, {"gpio": 1}), "Timer": (False, {"timer": 1}),
+    "Control registers": (True, {"csr": 1}),
+    "ALU": (True, {"alu": 1}),
+    "Pipeline control": (True, {"rv32_core": 1}),
+    "Decoder": (True, {"decoder": 1}),
+    "Register file": (True, {"regfile": 1}),
+    "Load/store unit": (True, {"lsu": 1}),
+    "GPIO": (False, {"gpio": 1}),
+    "Timer": (False, {"timer": 1}),
     "UART": (False, {"uart": 1, "uart_tx": 1, "uart_rx": 1, "fifo": 2}),
     "Bus and memories": (False, {"soc_bus": 1, "apb_bridge": 1, "ram": 1, "rom": 1}),
-    "System info": (False, {"sysinfo": 1}), "Interrupt controller": (False, {"intc": 1}),
+    "System info": (False, {"sysinfo": 1}),
+    "Interrupt controller": (False, {"intc": 1}),
 }
 LUTS_PER_CELL = {"RAM32M": 4}
 
@@ -69,25 +77,49 @@ def size():
     for name, body in re.findall(r"=== (\S+) ===\n(.*?)(?=\n=== |\Z)", report, re.DOTALL):
         module = re.sub(r"^\$paramod(?:\$\w+)?\\(\w+).*", r"\1", name)
         own_luts[module] = own_luts.get(module, 0) + sum(
-            own * LUTS_PER_CELL.get(cell, 1) for _, own, cell in cells(body)
-            if cell.startswith("LUT") or cell in LUTS_PER_CELL)
-    modules = [{"name": name, "core": core,
-                "luts": sum(own_luts[m] * count for m, count in parts.items())}
-               for name, (core, parts) in MODULES.items()]
+            own * LUTS_PER_CELL.get(cell, 1)
+            for _, own, cell in cells(body)
+            if cell.startswith("LUT") or cell in LUTS_PER_CELL
+        )
+    modules = [
+        {"name": name, "core": core, "luts": sum(own_luts[m] * count for m, count in parts.items())}
+        for name, (core, parts) in MODULES.items()
+    ]
     target = ROOT / "docs/evidence/estimates/size.json"
     target.parent.mkdir(exist_ok=True)
-    target.write_text(json.dumps({
-        "label": "Estimated", "tool": "Yosys and sv2v, before placement",
-        "command": "fpga/estimate.sh", "flattened": flat, "modules": modules}, indent=1) + "\n")
+    target.write_text(
+        json.dumps(
+            {
+                "label": "Estimated",
+                "tool": "Yosys and sv2v, before placement",
+                "command": "fpga/estimate.sh",
+                "flattened": flat,
+                "modules": modules,
+            },
+            indent=1,
+        )
+        + "\n"
+    )
     print(flat, sum(m["luts"] for m in modules))
 
 
 def pipeline_trace():
-    signals = {"fetch_pc": "dut.fetch_pc", "ex_pc": "dut.ex_pc", "ex_valid": "dut.ex_valid",
-               "stall": "dut.stall", "redirect": "dut.redirect", "instr": "dut.instr",
-               "rd_we": "dut.rd_we", "rd_data": "dut.rd_data", "mem_req": "dmem_req",
-               "mem_we": "dmem_we", "mem_addr": "dmem_addr", "mem_wdata": "dmem_wdata",
-               "mem_ready": "dmem_ready", "mem_rdata": "dmem_rdata"}
+    signals = {
+        "fetch_pc": "dut.fetch_pc",
+        "ex_pc": "dut.ex_pc",
+        "ex_valid": "dut.ex_valid",
+        "stall": "dut.stall",
+        "redirect": "dut.redirect",
+        "instr": "dut.instr",
+        "rd_we": "dut.rd_we",
+        "rd_data": "dut.rd_data",
+        "mem_req": "dmem_req",
+        "mem_we": "dmem_we",
+        "mem_addr": "dmem_addr",
+        "mem_wdata": "dmem_wdata",
+        "mem_ready": "dmem_ready",
+        "mem_rdata": "dmem_rdata",
+    }
     changes = read_vcd(ROOT / "build/media/pipeline.vcd", ["clk", "rst", *signals.values()])
     reset_end = [when for when, value in changes["rst"] if value == "0"][-1]
     falling = [when for when, value in changes["clk"] if value == "0" and when > reset_end]
@@ -100,7 +132,8 @@ def pipeline_trace():
         writer = csv.writer(out)
         writer.writerow(["pc", "instr", "assembly"])
         for pc, instr, name, operands in re.findall(
-                r"^([0-9a-f]+):\t([0-9a-f]{8}) +\t(\S+)(?:\t([^\s<#]+))?", listing, re.MULTILINE):
+            r"^([0-9a-f]+):\t([0-9a-f]{8}) +\t(\S+)(?:\t([^\s<#]+))?", listing, re.MULTILINE
+        ):
             writer.writerow([pc, instr, f"{name} {operands.replace(',', ', ')}"])
 
     with (ROOT / "docs/media/data/pipeline-trace.csv").open("w", newline="") as out:

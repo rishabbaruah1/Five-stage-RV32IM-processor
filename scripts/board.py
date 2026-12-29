@@ -40,8 +40,20 @@ REPLIES = {b"K": "ok", b"L": "bad length or entry address", b"C": "wrong checksu
 FRAME_ERROR = 0x20
 
 # Programs from fw/tests that report their own result
-SELF_CHECKING = ["startup", "memory", "faults", "stack_overflow", "registers", "ticks", "sleep",
-                 "uart_polled", "uart_interrupt", "interrupts", "code_in_ram", "cycles"]
+SELF_CHECKING = [
+    "startup",
+    "memory",
+    "faults",
+    "stack_overflow",
+    "registers",
+    "ticks",
+    "sleep",
+    "uart_polled",
+    "uart_interrupt",
+    "interrupts",
+    "code_in_ram",
+    "cycles",
+]
 
 
 class BoardError(Exception):
@@ -66,7 +78,7 @@ class Port:
     def write(self, data):
         while data:
             select.select([], [self.fd], [])
-            data = data[os.write(self.fd, data):]
+            data = data[os.write(self.fd, data) :]
 
     def read(self, limit, timeout):
         """Return up to limit bytes, or fewer if the time runs out."""
@@ -140,6 +152,7 @@ def check_program(name):
         if not line.startswith(f"PASS {name} "):
             raise BoardError(line)
         port.read_until(LOADER_BANNER, 1.0)
+
     return run
 
 
@@ -200,8 +213,13 @@ def check_echo(port):
 SYSTEM_TESTS = (
     [("loader", check_loader)]
     + [(name, check_program(name)) for name in SELF_CHECKING]
-    + [("hello", check_hello), ("selftest", check_selftest), ("crash", check_crash),
-       ("monitor", check_monitor), ("echo", check_echo)]
+    + [
+        ("hello", check_hello),
+        ("selftest", check_selftest),
+        ("crash", check_crash),
+        ("monitor", check_monitor),
+        ("echo", check_echo),
+    ]
 )
 
 
@@ -236,6 +254,7 @@ NTP_EPOCH = 2208988800  # seconds from 1900 to 1970
 
 def network_time_offset(server):
     """Return (offset of this computer's clock, uncertainty) in seconds."""
+
     def ntp(seconds):
         whole = int(seconds)
         return struct.pack(">II", whole + NTP_EPOCH, int((seconds - whole) * 2**32))
@@ -287,17 +306,32 @@ def command_clock(port, args):
             time.sleep(args.seconds)
         offset, offset_error = network_time_offset(args.ntp)
         middle, ticks, port_error, raw = read_board_time(port)
-        points.append({"time": middle + offset, "ticks": ticks, "error": port_error + offset_error,
-                       "clock_offset": offset, "clock_offset_error": offset_error, "raw": raw})
+        points.append(
+            {
+                "time": middle + offset,
+                "ticks": ticks,
+                "error": port_error + offset_error,
+                "clock_offset": offset,
+                "clock_offset_error": offset_error,
+                "raw": raw,
+            }
+        )
     elapsed = points[1]["time"] - points[0]["time"]
     frequency = (points[1]["ticks"] - points[0]["ticks"]) / elapsed
     error_ppm = (frequency / args.nominal - 1) * 1e6
     bound_ppm = (points[0]["error"] + points[1]["error"]) / elapsed * 1e6
     passed = abs(error_ppm) + bound_ppm <= args.limit_ppm
-    print(f"{frequency:.0f} Hz over {elapsed:.1f} s: {error_ppm:+.1f} ppm, "
-          f"uncertainty {bound_ppm:.1f} ppm, limit {args.limit_ppm} ppm")
-    return passed, {"frequency_hz": frequency, "elapsed_s": elapsed, "error_ppm": error_ppm,
-                    "uncertainty_ppm": bound_ppm, "points": points}
+    print(
+        f"{frequency:.0f} Hz over {elapsed:.1f} s: {error_ppm:+.1f} ppm, "
+        f"uncertainty {bound_ppm:.1f} ppm, limit {args.limit_ppm} ppm"
+    )
+    return passed, {
+        "frequency_hz": frequency,
+        "elapsed_s": elapsed,
+        "error_ppm": error_ppm,
+        "uncertainty_ppm": bound_ppm,
+        "points": points,
+    }
 
 
 # ---- Soak test (AC-11) -------------------------------------------------------------
@@ -326,19 +360,35 @@ def command_soak(port, args):
             port.discard()
         if time.monotonic() >= next_note:
             next_note += 60
-            print(f"{time.monotonic() - start:6.0f} s  {sent} bytes sent, {mismatched} wrong, "
-                  f"{timeouts} timeouts", flush=True)
+            print(
+                f"{time.monotonic() - start:6.0f} s  {sent} bytes sent, {mismatched} wrong, "
+                f"{timeouts} timeouts",
+                flush=True,
+            )
     elapsed = time.monotonic() - start
     echoed, dropped, uart_errors = echo_report(port)
     port.send_break()
-    record = {"seconds": elapsed, "baud": 115200, "seed": args.seed, "bytes_sent": sent,
-              "bytes_received": received, "mismatched_bytes": mismatched,
-              "block_timeouts": timeouts, "board_echoed": echoed, "board_dropped": dropped,
-              "board_uart_error_flags": uart_errors}
+    record = {
+        "seconds": elapsed,
+        "baud": 115200,
+        "seed": args.seed,
+        "bytes_sent": sent,
+        "bytes_received": received,
+        "mismatched_bytes": mismatched,
+        "block_timeouts": timeouts,
+        "board_echoed": echoed,
+        "board_dropped": dropped,
+        "board_uart_error_flags": uart_errors,
+    }
     for name, value in record.items():
         print(f"{name}: {value}")
-    passed = (received == sent == echoed and mismatched == 0 and timeouts == 0 and dropped == 0
-              and uart_errors == 0)
+    passed = (
+        received == sent == echoed
+        and mismatched == 0
+        and timeouts == 0
+        and dropped == 0
+        and uart_errors == 0
+    )
     return passed, record
 
 
@@ -346,8 +396,10 @@ def command_soak(port, args):
 
 
 def command_boots(port, args):
-    print(f"Waiting for {args.count} start messages. Press reset, or configure the FPGA again, "
-          "after each one.")
+    print(
+        f"Waiting for {args.count} start messages. Press reset, or configure the FPGA again, "
+        "after each one."
+    )
     times = []
     while len(times) < args.count:
         port.read_until(args.message.encode(), args.wait)
@@ -376,11 +428,16 @@ def default_port():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--port", help="default: the Basys 3, if one is connected")
-    parser.add_argument("--slowdown", type=float, default=1.0,
-                        help="multiply all waiting times, for a slow simulation")
+    parser.add_argument(
+        "--slowdown",
+        type=float,
+        default=1.0,
+        help="multiply all waiting times, for a slow simulation",
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     sub = commands.add_parser("load")
     sub.set_defaults(run=command_load)
@@ -390,8 +447,9 @@ def main():
     sub.set_defaults(run=command_test)
     sub.add_argument("--repeat", type=int, default=1)
     sub.add_argument("--only", nargs="+", metavar="NAME")
-    sub.add_argument("--no-break", action="store_true",
-                     help="the port cannot send a break, as in simulation")
+    sub.add_argument(
+        "--no-break", action="store_true", help="the port cannot send a break, as in simulation"
+    )
     sub = commands.add_parser("clock")
     sub.set_defaults(run=command_clock)
     sub.add_argument("--seconds", type=int, default=600)
@@ -420,9 +478,19 @@ def main():
         now = datetime.now(timezone.utc)
         log = ROOT / f"build/board/{args.command}-{now:%Y%m%dT%H%M%SZ}.json"
         log.parent.mkdir(parents=True, exist_ok=True)
-        log.write_text(json.dumps({"command": args.command, "port": path, "passed": passed,
-                                   "finished_utc": now.isoformat(timespec="seconds"), **record},
-                                  indent=1) + "\n")
+        log.write_text(
+            json.dumps(
+                {
+                    "command": args.command,
+                    "port": path,
+                    "passed": passed,
+                    "finished_utc": now.isoformat(timespec="seconds"),
+                    **record,
+                },
+                indent=1,
+            )
+            + "\n"
+        )
         print(f"{'Passed' if passed else 'FAILED'}. Log: {log.relative_to(ROOT)}")
     return 0 if passed else 1
 

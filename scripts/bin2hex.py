@@ -17,7 +17,7 @@ def main():
 
     data = args.source.read_bytes()
     data += bytes(-len(data) % 4)
-    words = (int.from_bytes(data[i:i + 4], "little") for i in range(0, len(data), 4))
+    words = (int.from_bytes(data[i : i + 4], "little") for i in range(0, len(data), 4))
     start = f"@{args.offset // 4:08x}\n" if args.offset else ""
     args.target.write_text(start + "".join(f"{word:08x}\n" for word in words))
 

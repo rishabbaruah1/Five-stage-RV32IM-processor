@@ -19,23 +19,31 @@ def timing(text):
     """The first row of numbers in the design timing summary."""
     number = r"\s+(-?\d+\.\d+)"
     count = r"\s+(\d+)"
-    row = re.search(r"WNS\(ns\).*?WPWS\(ns\).*?\n[\s-]*\n" + (number * 2 + count * 2) * 3, text,
-                    re.DOTALL)
+    row = re.search(
+        r"WNS\(ns\).*?WPWS\(ns\).*?\n[\s-]*\n" + (number * 2 + count * 2) * 3, text, re.DOTALL
+    )
     clock = re.search(r"^\s*clk_unbuffered\S*\s+\{[^}]*\}\s+(\d+\.\d+)", text, re.MULTILINE)
-    unconstrained = re.search(r"There are (\d+) pins that are not constrained for maximum delay\.",
-                              text)
+    unconstrained = re.search(
+        r"There are (\d+) pins that are not constrained for maximum delay\.", text
+    )
     no_clock = re.search(r"There are (\d+) register/latch pins with no clock", text)
     slack = [float(row.group(index)) for index in (1, 5, 9)] if row else [None] * 3
     return {
-        "system clock period (ns)": (clock and float(clock.group(1)),
-                                     lambda value: value == CLOCK_PERIOD_NS),
+        "system clock period (ns)": (
+            clock and float(clock.group(1)),
+            lambda value: value == CLOCK_PERIOD_NS,
+        ),
         "worst setup slack (ns)": (slack[0], lambda value: value >= 0),
         "worst hold slack (ns)": (slack[1], lambda value: value >= 0),
         "worst pulse width slack (ns)": (slack[2], lambda value: value >= 0),
-        "unconstrained internal endpoints": (unconstrained and int(unconstrained.group(1)),
-                                             lambda value: value == 0),
-        "registers without a clock": (no_clock and int(no_clock.group(1)),
-                                      lambda value: value == 0),
+        "unconstrained internal endpoints": (
+            unconstrained and int(unconstrained.group(1)),
+            lambda value: value == 0,
+        ),
+        "registers without a clock": (
+            no_clock and int(no_clock.group(1)),
+            lambda value: value == 0,
+        ),
     }
 
 
@@ -45,8 +53,10 @@ def crossings(cdc, log):
     for line in critical + warnings:
         print(f"  {line.strip()}")
     return {
-        "critical clock crossings": (len(critical) if "CDC Report" in cdc else None,
-                                     lambda value: value == 0),
+        "critical clock crossings": (
+            len(critical) if "CDC Report" in cdc else None,
+            lambda value: value == 0,
+        ),
         "critical warnings": (len(warnings) if log else None, lambda value: value == 0),
     }
 
@@ -55,6 +65,7 @@ def utilization(text):
     def used(name):
         row = re.search(rf"^\|\s*{name}\s*\|\s*([\d.]+)\s*\|", text, re.MULTILINE)
         return row and float(row.group(1))
+
     return {
         "LUTs": (used(r"Slice LUTs\*?"), lambda value: value <= MAX_LUTS),
         "flip-flops": (used("Slice Registers"), lambda value: value <= MAX_FLIP_FLOPS),
@@ -72,9 +83,11 @@ def main():
         return path.read_text(errors="replace") if path.exists() else ""
 
     failed = False
-    for criterion, values in (("AC-6", timing(read("timing_summary.rpt"))),
-                              ("AC-7", crossings(read("cdc.rpt"), read("vivado.log"))),
-                              ("AC-8", utilization(read("utilization.rpt")))):
+    for criterion, values in (
+        ("AC-6", timing(read("timing_summary.rpt"))),
+        ("AC-7", crossings(read("cdc.rpt"), read("vivado.log"))),
+        ("AC-8", utilization(read("utilization.rpt"))),
+    ):
         ok = all(value is not None and good(value) for value, good in values.values())
         failed |= not ok
         print(f"{criterion}: {'pass' if ok else 'FAIL'}")

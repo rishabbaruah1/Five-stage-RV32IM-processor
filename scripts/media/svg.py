@@ -18,21 +18,27 @@ class Canvas:
     def rect(self, x, y, w, h, fill=SURFACE, stroke=None, radius=6, width=1.5, dash=None):
         line = f' stroke="{stroke}" stroke-width="{width}"' if stroke else ""
         line += f' stroke-dasharray="{dash}"' if dash else ""
-        self.items.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{radius}" '
-                          f'fill="{fill}"{line}/>')
+        self.items.append(
+            f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{radius}" '
+            f'fill="{fill}"{line}/>'
+        )
 
     def bar(self, x, y, length, thickness, fill):
         """Horizontal bar: square at the baseline, rounded at the data end."""
         r = min(4, length / 2)
-        self.items.append(f'<path d="M{x:g},{y:g}h{length - r:.1f}q{r:g},0 {r:g},{r:g}v'
-                          f'{thickness - 2 * r:g}q0,{r:g} -{r:g},{r:g}h-{length - r:.1f}z" '
-                          f'fill="{fill}"/>')
+        self.items.append(
+            f'<path d="M{x:g},{y:g}h{length - r:.1f}q{r:g},0 {r:g},{r:g}v'
+            f'{thickness - 2 * r:g}q0,{r:g} -{r:g},{r:g}h-{length - r:.1f}z" '
+            f'fill="{fill}"/>'
+        )
 
     def text(self, x, y, text, size=16, color=INK, anchor="start", bold=False, mono=False):
         weight = ' font-weight="600"' if bold else ""
-        self.items.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{color}" '
-                          f'text-anchor="{anchor}"{weight} font-family="{MONO if mono else SANS}" '
-                          f'xml:space="preserve">{escape(text)}</text>')
+        self.items.append(
+            f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{color}" '
+            f'text-anchor="{anchor}"{weight} font-family="{MONO if mono else SANS}" '
+            f'xml:space="preserve">{escape(text)}</text>'
+        )
 
     def box(self, x, y, w, h, title, lines=(), fill=SURFACE, stroke=MUTED, size=17):
         """Box with a bold title and smaller lines, centered as a group."""
@@ -46,17 +52,26 @@ class Canvas:
     def line(self, points, color=MUTED, width=2, arrow=False, dash=None):
         path = " ".join(f"{x:g},{y:g}" for x, y in points)
         extra = f' stroke-dasharray="{dash}"' if dash else ""
-        self.items.append(f'<polyline points="{path}" fill="none" stroke="{color}" '
-                          f'stroke-width="{width}" stroke-linejoin="round"{extra}/>')
+        self.items.append(
+            f'<polyline points="{path}" fill="none" stroke="{color}" '
+            f'stroke-width="{width}" stroke-linejoin="round"{extra}/>'
+        )
         if arrow:
             (x0, y0), (x, y) = points[-2:]
             dx, dy = (x > x0) - (x < x0), (y > y0) - (y < y0)
-            tip = [(x, y), (x - 10 * dx - 6 * dy, y - 10 * dy - 6 * dx),
-                   (x - 10 * dx + 6 * dy, y - 10 * dy + 6 * dx)]
-            self.items.append('<polygon points="' + " ".join(f"{a:g},{b:g}" for a, b in tip)
-                              + f'" fill="{color}"/>')
+            tip = [
+                (x, y),
+                (x - 10 * dx - 6 * dy, y - 10 * dy - 6 * dx),
+                (x - 10 * dx + 6 * dy, y - 10 * dy + 6 * dx),
+            ]
+            self.items.append(
+                '<polygon points="'
+                + " ".join(f"{a:g},{b:g}" for a, b in tip)
+                + f'" fill="{color}"/>'
+            )
 
     def svg(self):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
-                f'width="{self.width}" height="{self.height}">\n' + "\n".join(self.items)
-                + "\n</svg>\n")
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
+            f'width="{self.width}" height="{self.height}">\n' + "\n".join(self.items) + "\n</svg>\n"
+        )

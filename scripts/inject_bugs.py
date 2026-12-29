@@ -33,11 +33,15 @@ def run_with_bug(bug):
     target.write_text(source.replace(bug["old"], bug["new"]))
 
     # A bug can hang a program, so waiting for the usual limits would take long.
-    subprocess.run([sys.executable, "scripts/run_tests.py", "--max-timeout", "120"], cwd=copy,
-                   stdout=subprocess.DEVNULL)
+    subprocess.run(
+        [sys.executable, "scripts/run_tests.py", "--max-timeout", "120"],
+        cwd=copy,
+        stdout=subprocess.DEVNULL,
+    )
     with (copy / "build/sim/results.csv").open() as results:
-        failed = {row["id"]: row["status"] for row in csv.DictReader(results)
-                  if row["status"] != "PASS"}
+        failed = {
+            row["id"]: row["status"] for row in csv.DictReader(results) if row["status"] != "PASS"
+        }
     shutil.rmtree(copy)
     return failed
 
@@ -54,14 +58,24 @@ def main():
             built = "BUILD_ERROR" not in failed.values()
             ok = built and "FAIL" in failed.values()
             caught += ok
-            suites = Counter(test_id.rsplit("-", 1)[0] for test_id, status in failed.items()
-                             if status == "FAIL")
+            suites = Counter(
+                test_id.rsplit("-", 1)[0] for test_id, status in failed.items() if status == "FAIL"
+            )
             summary = ", ".join(f"{suite} {count}" for suite, count in suites.items())
-            print(f"{'CAUGHT' if ok else 'MISSED'}  {bug['id']}  {bug['purpose']}\n"
-                  f"{'':8}{summary if built else 'does not build, so it proves nothing'}",
-                  flush=True)
-            writer.writerow([bug["id"], bug["file"], bug["purpose"], ok,
-                             " ".join(f"{test_id}:{status}" for test_id, status in failed.items())])
+            print(
+                f"{'CAUGHT' if ok else 'MISSED'}  {bug['id']}  {bug['purpose']}\n"
+                f"{'':8}{summary if built else 'does not build, so it proves nothing'}",
+                flush=True,
+            )
+            writer.writerow(
+                [
+                    bug["id"],
+                    bug["file"],
+                    bug["purpose"],
+                    ok,
+                    " ".join(f"{test_id}:{status}" for test_id, status in failed.items()),
+                ]
+            )
             out.flush()
     print(f"\n{caught} of {len(bugs)} injected bugs caught")
     return 0 if caught == len(bugs) else 1

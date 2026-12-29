@@ -22,10 +22,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TIMEOUT_S = 60
-CSV_FIELDS = ["id", "bench", "case", "counted", "status", "seeds", "failed_seed", "checks",
-              "cycles", "seconds", "detail", "verilator", "git_commit", "git_clean", "purpose"]
-VERDICT = re.compile(r"^TB_RESULT id=\S+ verdict=(PASS|FAIL) checks=(\d+) errors=(\d+) "
-                     r"cycles=(\d+)$", re.MULTILINE)
+CSV_FIELDS = [
+    "id",
+    "bench",
+    "case",
+    "counted",
+    "status",
+    "seeds",
+    "failed_seed",
+    "checks",
+    "cycles",
+    "seconds",
+    "detail",
+    "verilator",
+    "git_commit",
+    "git_clean",
+    "purpose",
+]
+VERDICT = re.compile(
+    r"^TB_RESULT id=\S+ verdict=(PASS|FAIL) checks=(\d+) errors=(\d+) "
+    r"cycles=(\d+)$",
+    re.MULTILINE,
+)
 
 
 class ManifestError(Exception):
@@ -59,8 +77,19 @@ def verilator_args(name, bench, build_dir, args):
     Verilator has no X state. Unknown and uninitialized values are randomized
     instead, so a design that depends on power-up contents fails for some seed.
     """
-    flags = ["--timing", "--assert", "-Wall", "--x-assign", "unique", "--x-initial", "unique",
-             "--timescale", "1ns/1ps", "--top-module", bench["top"]]
+    flags = [
+        "--timing",
+        "--assert",
+        "-Wall",
+        "--x-assign",
+        "unique",
+        "--x-initial",
+        "unique",
+        "--timescale",
+        "1ns/1ps",
+        "--top-module",
+        bench["top"],
+    ]
     flags += [f"-G{key}={value}" for key, value in bench.get("params", {}).items()]
     if args.lint_only:
         flags.append("--lint-only")
@@ -77,15 +106,24 @@ def build(verilator, name, bench, build_dir, args):
     """Return (succeeded, log path). The full tool output is kept in the log."""
     log = build_dir / f"{name}.{'lint' if args.lint_only else 'build'}.log"
     with log.open("w") as out:
-        code = subprocess.call([verilator, *verilator_args(name, bench, build_dir, args)],
-                               cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+        code = subprocess.call(
+            [verilator, *verilator_args(name, bench, build_dir, args)],
+            cwd=ROOT,
+            stdout=out,
+            stderr=subprocess.STDOUT,
+        )
     return code == 0, log
 
 
 def simulate(binary, test, seed, log, args):
     """Run one seed and return (status, detail, checks, cycles)."""
-    command = [str(binary), f"+id={test['id']}", f"+case={test['case']}",
-               f"+verilator+seed+{seed}", "+verilator+rand+reset+2"]
+    command = [
+        str(binary),
+        f"+id={test['id']}",
+        f"+case={test['case']}",
+        f"+verilator+seed+{seed}",
+        "+verilator+rand+reset+2",
+    ]
     command += [f"+{option}" for option in test.get("plusargs", [])]
     if args.coverage:
         # Older Verilator releases reject this option in a build without coverage.
@@ -96,8 +134,9 @@ def simulate(binary, test, seed, log, args):
     with log.open("w") as out:
         # A separate process group lets a timeout stop the simulator and anything
         # it started.
-        process = subprocess.Popen(command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
-                                   start_new_session=True)
+        process = subprocess.Popen(
+            command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True
+        )
         try:
             code = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
@@ -126,21 +165,33 @@ def simulate(binary, test, seed, log, args):
 def run_test(test, build_result, build_dir, args):
     """Run every seed of one test. Seeds never add to the number of tests."""
     seeds = test.get("seeds", [1])
-    result = {"id": test["id"], "bench": test["bench"], "case": test["case"],
-              "counted": test["counted"], "purpose": test["purpose"], "seeds": len(seeds),
-              "failed_seed": "", "checks": 0, "cycles": 0, "seconds": 0.0, "detail": ""}
+    result = {
+        "id": test["id"],
+        "bench": test["bench"],
+        "case": test["case"],
+        "counted": test["counted"],
+        "purpose": test["purpose"],
+        "seeds": len(seeds),
+        "failed_seed": "",
+        "checks": 0,
+        "cycles": 0,
+        "seconds": 0.0,
+        "detail": "",
+    }
     built, build_log = build_result
     if not built:
-        first = re.search(r"^%(?:Error|Warning).*$", build_log.read_text(errors="replace"),
-                          re.MULTILINE)
+        first = re.search(
+            r"^%(?:Error|Warning).*$", build_log.read_text(errors="replace"), re.MULTILINE
+        )
         detail = f"{first.group(0)}\n{'':13}" if first else ""
         result.update(status="BUILD_ERROR", detail=f"{detail}see {build_log.relative_to(ROOT)}")
         return result
     start = time.monotonic()
     for seed in seeds:
         log = build_dir / f"{test['id']}.seed{seed}.log"
-        status, detail, checks, cycles = simulate(build_dir / test["bench"] / "sim", test, seed,
-                                                  log, args)
+        status, detail, checks, cycles = simulate(
+            build_dir / test["bench"] / "sim", test, seed, log, args
+        )
         result["checks"] += checks
         result["cycles"] += cycles
         result.update(status=status, detail=detail)
@@ -153,6 +204,7 @@ def run_test(test, build_result, build_dir, args):
 
 def provenance(verilator):
     """Tool version and Git state, so that each result can be traced to its source."""
+
     def output(*command):
         try:
             done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True)
@@ -161,20 +213,31 @@ def provenance(verilator):
             return None
 
     changes = output("git", "status", "--porcelain")
-    return {"verilator": output(verilator, "--version") or "unknown",
-            "git_commit": output("git", "rev-parse", "--short=12", "HEAD") or "unknown",
-            "git_clean": "unknown" if changes is None else changes == ""}
+    return {
+        "verilator": output(verilator, "--version") or "unknown",
+        "git_commit": output("git", "rev-parse", "--short=12", "HEAD") or "unknown",
+        "git_clean": "unknown" if changes is None else changes == "",
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description="Build and run self-checking tests.")
     parser.add_argument("--manifest", default="tb/tests.json")
-    parser.add_argument("--test", action="append", metavar="ID",
-                        help="run this test, or a whole suite such as U-ALU, even if pending")
+    parser.add_argument(
+        "--test",
+        action="append",
+        metavar="ID",
+        help="run this test, or a whole suite such as U-ALU, even if pending",
+    )
     parser.add_argument("--build-dir", default="build/sim")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
-    parser.add_argument("--max-timeout", type=int, default=3600, metavar="SECONDS",
-                        help="upper limit for the timeout of every test")
+    parser.add_argument(
+        "--max-timeout",
+        type=int,
+        default=3600,
+        metavar="SECONDS",
+        help="upper limit for the timeout of every test",
+    )
     parser.add_argument("--coverage", action="store_true", help="also save line coverage data")
     parser.add_argument("--wave", action="store_true", help="also save VCD waveforms")
     parser.add_argument("--lint-only", action="store_true", help="check sources, run nothing")
@@ -190,8 +253,9 @@ def main():
     if args.test:
         chosen = []
         for name in args.test:
-            matches = [test for test in tests
-                       if test["id"] == name or test["id"].startswith(name + "-")]
+            matches = [
+                test for test in tests if test["id"] == name or test["id"].startswith(name + "-")
+            ]
             if not matches:
                 print(f"Unknown test or suite: {name}", file=sys.stderr)
                 return 2
@@ -213,9 +277,15 @@ def main():
 
     names = sorted({test["bench"] for test in tests})
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-        builds = dict(zip(names, pool.map(
-            lambda name: build(verilator, name, manifest["benches"][name], build_dir, args),
-            names)))
+        builds = dict(
+            zip(
+                names,
+                pool.map(
+                    lambda name: build(verilator, name, manifest["benches"][name], build_dir, args),
+                    names,
+                ),
+            )
+        )
         if args.lint_only:
             for name in names:
                 ok, log = builds[name]
@@ -223,9 +293,9 @@ def main():
                 if not ok:
                     print(log.read_text(errors="replace"))
             return 0 if all(ok for ok, _ in builds.values()) else 1
-        results = list(pool.map(
-            lambda test: run_test(test, builds[test["bench"]], build_dir, args),
-            tests))
+        results = list(
+            pool.map(lambda test: run_test(test, builds[test["bench"]], build_dir, args), tests)
+        )
 
     previous_detail = ""
     for result in results:
@@ -242,8 +312,10 @@ def main():
 
     passed = sum(result["status"] == "PASS" for result in results)
     counted = sum(result["status"] == "PASS" and result["counted"] for result in results)
-    print(f"\n{info['verilator']}, commit {info['git_commit']}"
-          f"{'' if info['git_clean'] is True else ' with uncommitted changes'}")
+    print(
+        f"\n{info['verilator']}, commit {info['git_commit']}"
+        f"{'' if info['git_clean'] is True else ' with uncommitted changes'}"
+    )
     print(f"{passed} of {len(results)} tests passed, {len(results) - passed} failed")
     if pending:
         print(f"{pending} pending tests were not run")

@@ -33,7 +33,7 @@ def read_vcd(path, wanted):
         elif line.startswith("#"):
             now = int(line[1:]) * unit
         elif line and line[0] in "01xzbr":
-            value, code = (line[1:].split() if line[0] in "br" else (line[0], line[1:]))
+            value, code = line[1:].split() if line[0] in "br" else (line[0], line[1:])
             for name in codes.get(code, []):
                 changes[name].append((now, value))
     missing = [name for name, values in changes.items() if not values]
@@ -72,18 +72,24 @@ def main():
         return LEFT + (when - args.start) / (args.end - args.start) * WIDTH
 
     height = TOP + ROW * len(rows) + 14
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LEFT + WIDTH + 20} {height}" '
-           'font-family="Menlo, Consolas, monospace" font-size="12">',
-           '<rect width="100%" height="100%" fill="#ffffff"/>',
-           f'<text x="12" y="22" font-size="14" font-weight="bold">{escape(args.title)}</text>']
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LEFT + WIDTH + 20} {height}" '
+        'font-family="Menlo, Consolas, monospace" font-size="12">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        f'<text x="12" y="22" font-size="14" font-weight="bold">{escape(args.title)}</text>',
+    ]
     step = 20 if args.end - args.start <= 600 else 10 ** (len(str(int(args.end - args.start))) - 1)
     when = -(-args.start // step) * step
     while when <= args.end:
-        out.append(f'<line x1="{x(when):.1f}" y1="{TOP - 8}" x2="{x(when):.1f}" y2="{height - 10}" '
-                   'stroke="#e3e3e3"/>')
+        out.append(
+            f'<line x1="{x(when):.1f}" y1="{TOP - 8}" x2="{x(when):.1f}" y2="{height - 10}" '
+            'stroke="#e3e3e3"/>'
+        )
         if int(when / step) % 2 == 0:
-            out.append(f'<text x="{x(when):.1f}" y="{TOP - 14}" text-anchor="middle" fill="#666" '
-                       f'font-size="10">{when:g} ns</text>')
+            out.append(
+                f'<text x="{x(when):.1f}" y="{TOP - 14}" text-anchor="middle" fill="#666" '
+                f'font-size="10">{when:g} ns</text>'
+            )
         when += step
 
     for number, (name, style, label) in enumerate(rows):
@@ -96,17 +102,23 @@ def main():
             for begin, until, value in pieces:
                 level = high if value == "1" else low
                 points += [f"{x(begin):.1f},{level}", f"{x(until):.1f},{level}"]
-            out.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="#1f5fbf" '
-                       'stroke-width="1.5"/>')
+            out.append(
+                f'<polyline points="{" ".join(points)}" fill="none" stroke="#1f5fbf" '
+                'stroke-width="1.5"/>'
+            )
             continue
         for begin, until, value in pieces:
             left, right = x(begin), x(until)
-            out.append(f'<rect x="{left:.1f}" y="{high}" width="{right - left:.1f}" '
-                       f'height="{low - high}" fill="#eef4fd" stroke="#1f5fbf"/>')
+            out.append(
+                f'<rect x="{left:.1f}" y="{high}" width="{right - left:.1f}" '
+                f'height="{low - high}" fill="#eef4fd" stroke="#1f5fbf"/>'
+            )
             text = f"{int(value, 2):x}" if style == "hex" else f"{int(value, 2)}"
             if len(text) * 7.4 < right - left - 4:
-                out.append(f'<text x="{(left + right) / 2:.1f}" y="{low - 4}" '
-                           f'text-anchor="middle">{text}</text>')
+                out.append(
+                    f'<text x="{(left + right) / 2:.1f}" y="{low - 4}" '
+                    f'text-anchor="middle">{text}</text>'
+                )
     out.append("</svg>")
     args.svg.write_text("\n".join(out) + "\n")
 
