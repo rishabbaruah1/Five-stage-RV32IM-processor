@@ -1,0 +1,312 @@
+Machine: Linux on x86_64
+PASS  git found
+PASS  make found
+PASS  c++ found
+PASS  Python 3.12.16
+PASS  Verilator 5.054
+PASS  RISC-V GCC 15.2.0
+Environment: 0 failed, 0 warnings
+PASS  lint alu
+PASS  lint basys3_monitor
+PASS  lint basys3_selftest
+PASS  lint core
+PASS  lint csr
+PASS  lint decoder
+PASS  lint gpio
+PASS  lint intc
+PASS  lint lsu
+PASS  lint mem
+PASS  lint regfile
+PASS  lint reset
+PASS  lint sat_counter
+PASS  lint soc
+PASS  lint soc_bus
+PASS  lint soc_slow_clock
+PASS  lint timer
+PASS  lint uart
+test_compressed_code_is_rejected (__main__.InstructionCheckTest.test_compressed_code_is_rejected) ... ok
+test_multiply_is_rejected (__main__.InstructionCheckTest.test_multiply_is_rejected) ... ok
+test_rv32i_code_is_accepted (__main__.InstructionCheckTest.test_rv32i_code_is_accepted) ... ok
+test_each_criterion_can_fail (__main__.ReportCheckTest.test_each_criterion_can_fail) ... ok
+test_good_reports_pass (__main__.ReportCheckTest.test_good_reports_pass) ... ok
+test_missing_reports_fail (__main__.ReportCheckTest.test_missing_reports_fail) ... ok
+test_each_target_can_fail (__main__.RouteCheckTest.test_each_target_can_fail) ... ok
+test_good_result_passes (__main__.RouteCheckTest.test_good_result_passes) ... ok
+test_last_hold_repair_summary (__main__.RouteCheckTest.test_last_hold_repair_summary) ... ok
+test_missing_results_are_an_error (__main__.RouteCheckTest.test_missing_results_are_an_error) ... ok
+test_coverage_counts_only_the_scope (__main__.RunnerTest.test_coverage_counts_only_the_scope) ... ok
+test_every_fault_is_reported_for_the_right_reason (__main__.RunnerTest.test_every_fault_is_reported_for_the_right_reason) ... ok
+test_good_design_passes (__main__.RunnerTest.test_good_design_passes) ... ok
+test_manifest_rules (__main__.RunnerTest.test_manifest_rules) ... ok
+test_one_failure_among_passes_fails_the_run (__main__.RunnerTest.test_one_failure_among_passes_fails_the_run) ... ok
+test_pending_tests_are_skipped_until_named (__main__.RunnerTest.test_pending_tests_are_skipped_until_named) ... ok
+test_seeds_do_not_add_tests (__main__.RunnerTest.test_seeds_do_not_add_tests) ... ok
+test_suite_name_selects_the_whole_suite (__main__.RunnerTest.test_suite_name_selects_the_whole_suite) ... ok
+test_unknown_id_is_an_error (__main__.RunnerTest.test_unknown_id_is_an_error) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 121.252s
+
+OK
+test_clock_outside_the_limit_fails (__main__.ClockTest.test_clock_outside_the_limit_fails) ... ok
+test_frequency_and_error (__main__.ClockTest.test_frequency_and_error) ... ok
+test_uncertainty_counts_against_the_limit (__main__.ClockTest.test_uncertainty_counts_against_the_limit) ... ok
+test_frame_layout (__main__.LoaderTest.test_frame_layout) ... ok
+test_loader_check_accepts_only_the_right_refusals (__main__.LoaderTest.test_loader_check_accepts_only_the_right_refusals) ... ok
+test_loader_errors_are_reported (__main__.LoaderTest.test_loader_errors_are_reported) ... ok
+test_program_arrives_unchanged (__main__.LoaderTest.test_program_arrives_unchanged) ... ok
+test_silent_board_is_an_error (__main__.LoaderTest.test_silent_board_is_an_error) ... ok
+test_error_flag_of_the_board_fails (__main__.SoakTest.test_error_flag_of_the_board_fails) ... ok
+test_good_echo_passes (__main__.SoakTest.test_good_echo_passes) ... ok
+test_lost_byte_fails (__main__.SoakTest.test_lost_byte_fails) ... ok
+test_missing_report_fails_but_keeps_the_record (__main__.SoakTest.test_missing_report_fails_but_keeps_the_record) ... ok
+test_wrong_byte_fails (__main__.SoakTest.test_wrong_byte_fails) ... ok
+test_failure_is_reported (__main__.SystemTestTest.test_failure_is_reported) ... ok
+test_pass (__main__.SystemTestTest.test_pass) ... ok
+test_program_that_does_not_return_to_the_loader_fails (__main__.SystemTestTest.test_program_that_does_not_return_to_the_loader_fails) ... ok
+test_verdict_of_another_program_is_not_accepted (__main__.SystemTestTest.test_verdict_of_another_program_is_not_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.832s
+
+OK
+PASS         INFRA-01           Example counter clears on reset, even while enabled
+PASS         INFRA-02           Example counter counts up and holds at its maximum
+PASS         INFRA-03           Example counter matches a separate model under random enables
+PASS         U-RF-01            Every register holds its own value and reads back on both ports
+PASS         U-RF-02            Registers keep their values when write enable is low
+PASS         U-RF-03            x0 reads as zero before and after a write to it
+PASS         U-RF-04            Reading and writing one register in the same cycle returns the old value until the clock edge
+PASS         U-ALU-01           ADD wraps on overflow
+PASS         U-ALU-02           SUB computes a minus b and wraps on underflow
+PASS         U-ALU-03           AND combines each bit pair
+PASS         U-ALU-04           OR combines each bit pair
+PASS         U-ALU-05           XOR combines each bit pair
+PASS         U-ALU-06           SLL shifts left by every amount and uses only the low 5 bits of b
+PASS         U-ALU-07           SRL fills with zeros and uses only the low 5 bits of b
+PASS         U-ALU-08           SRA fills with the sign bit and uses only the low 5 bits of b
+PASS         U-ALU-09           SLT compares as signed, including pairs whose difference overflows
+PASS         U-ALU-10           SLTU compares as unsigned
+PASS         U-ALU-11           Equal, signed and unsigned less-than flags are correct for every operation
+PASS         U-ALU-12           All operations match an independent model on random and boundary operands
+PASS         U-DEC-01           I-type immediates are sign-extended
+PASS         U-DEC-02           S-type immediates are reassembled from two fields
+PASS         U-DEC-03           B-type immediates are reassembled as even byte offsets
+PASS         U-DEC-04           U-type immediates fill the upper 20 bits, with zero or PC as first operand
+PASS         U-DEC-05           J-type immediates are reassembled as even byte offsets
+PASS         U-DEC-06           Every arithmetic instruction selects its ALU operation and operands
+PASS         U-DEC-07           Loads and stores select size, extension and address operands
+PASS         U-DEC-08           Branches and jumps set the right control signals and link value
+PASS         U-DEC-09           CSR, trap, WFI and fence instructions are told apart
+PASS         U-DEC-10           Legality matches the ISA manual for 50,000 random words, and illegal words have no effect
+PASS         U-LSU-01           A word load returns the bus data unchanged
+PASS         U-LSU-02           Signed byte and halfword loads pick the lane and extend the sign
+PASS         U-LSU-03           Unsigned byte and halfword loads fill with zeros
+PASS         U-LSU-04           A word store enables all four lanes
+PASS         U-LSU-05           Halfword stores enable the addressed half
+PASS         U-LSU-06           Byte stores enable the addressed lane
+PASS         U-LSU-07           Misaligned loads are reported and never reach the bus
+PASS         U-LSU-08           Misaligned stores are reported and never reach the bus
+PASS         U-LSU-09           The request stays stable through random wait cycles
+PASS         U-LSU-10           A bus error is reported with the access that caused it
+PASS         I-ISA-01           LUI behaves as specified when executed from memory
+PASS         I-ISA-02           AUIPC behaves as specified when executed from memory
+PASS         I-ISA-03           JAL behaves as specified when executed from memory
+PASS         I-ISA-04           JALR behaves as specified when executed from memory
+PASS         I-ISA-05           BEQ behaves as specified when executed from memory
+PASS         I-ISA-06           BNE behaves as specified when executed from memory
+PASS         I-ISA-07           BLT behaves as specified when executed from memory
+PASS         I-ISA-08           BGE behaves as specified when executed from memory
+PASS         I-ISA-09           BLTU behaves as specified when executed from memory
+PASS         I-ISA-10           BGEU behaves as specified when executed from memory
+PASS         I-ISA-11           LB behaves as specified when executed from memory
+PASS         I-ISA-12           LH behaves as specified when executed from memory
+PASS         I-ISA-13           LW behaves as specified when executed from memory
+PASS         I-ISA-14           LBU behaves as specified when executed from memory
+PASS         I-ISA-15           LHU behaves as specified when executed from memory
+PASS         I-ISA-16           SB behaves as specified when executed from memory
+PASS         I-ISA-17           SH behaves as specified when executed from memory
+PASS         I-ISA-18           SW behaves as specified when executed from memory
+PASS         I-ISA-19           ADDI behaves as specified when executed from memory
+PASS         I-ISA-20           SLTI behaves as specified when executed from memory
+PASS         I-ISA-21           SLTIU behaves as specified when executed from memory
+PASS         I-ISA-22           XORI behaves as specified when executed from memory
+PASS         I-ISA-23           ORI behaves as specified when executed from memory
+PASS         I-ISA-24           ANDI behaves as specified when executed from memory
+PASS         I-ISA-25           SLLI behaves as specified when executed from memory
+PASS         I-ISA-26           SRLI behaves as specified when executed from memory
+PASS         I-ISA-27           SRAI behaves as specified when executed from memory
+PASS         I-ISA-28           ADD behaves as specified when executed from memory
+PASS         I-ISA-29           SUB behaves as specified when executed from memory
+PASS         I-ISA-30           SLL behaves as specified when executed from memory
+PASS         I-ISA-31           SLT behaves as specified when executed from memory
+PASS         I-ISA-32           SLTU behaves as specified when executed from memory
+PASS         I-ISA-33           XOR behaves as specified when executed from memory
+PASS         I-ISA-34           SRL behaves as specified when executed from memory
+PASS         I-ISA-35           SRA behaves as specified when executed from memory
+PASS         I-ISA-36           OR behaves as specified when executed from memory
+PASS         I-ISA-37           AND behaves as specified when executed from memory
+PASS         I-ISA-38           FENCE behaves as specified when executed from memory
+PASS         U-CSR-01           Every register has its documented reset value and no interrupt is active
+PASS         U-CSR-02           CSRRW replaces all 32 bits and leaves other registers alone
+PASS         U-CSR-03           CSRRS sets and CSRRC clears only the selected bits
+PASS         U-CSR-04           A cancelled CSR instruction does not write
+PASS         U-CSR-05           Identification and unimplemented counter registers read as fixed values
+PASS         U-CSR-06           Writing a read-only register is illegal, reading it is not
+PASS         U-CSR-07           Exactly the documented addresses exist, checked over all 4,096
+PASS         U-CSR-08           Reserved and fixed fields ignore writes
+PASS         U-CSR-09           mcycle counts every cycle and carries into its upper half
+PASS         U-CSR-10           minstret counts only retired instructions
+PASS         U-CSR-11           A trap saves its cause, address, value and interrupt enable
+PASS         U-CSR-12           MRET restores the interrupt enable
+PASS         U-CSR-13           Every combination of pending and enable bits gives the right request, wake-up and priority
+PASS         U-CSR-14           A trap overrides a CSR write in the same cycle
+PASS         I-TRAP-01          Illegal encodings trap and change nothing
+PASS         I-TRAP-02          Unknown and read-only CSR accesses trap
+PASS         I-TRAP-03          EBREAK traps with its own address
+PASS         I-TRAP-04          ECALL traps as a machine-mode call
+PASS         I-TRAP-05          Jumps to misaligned targets trap without writing the link register
+PASS         I-TRAP-06          A branch to a misaligned target traps only when taken
+PASS         I-TRAP-07          Misaligned loads trap and keep the destination register
+PASS         I-TRAP-08          Misaligned stores trap and leave memory unchanged
+PASS         I-TRAP-09          A load with a bus error traps and keeps the destination
+PASS         I-TRAP-10          A store with a bus error traps
+PASS         I-TRAP-11          A fetch without memory behind it traps at the target address
+PASS         I-TRAP-12          Trap entry and return save and restore the interrupt enable in a real program
+PASS         I-TRAP-13          An external interrupt is taken with the right cause and return address
+PASS         I-TRAP-14          A software interrupt is taken with the right cause and return address
+PASS         I-TRAP-15          A timer interrupt is taken with the right cause and return address
+PASS         I-TRAP-16          Simultaneous interrupts are taken in the specified order
+PASS         I-TRAP-17          No interrupt is taken while globally disabled
+PASS         I-TRAP-18          A disabled interrupt stays pending while another is taken
+PASS         I-TRAP-19          A bus read in progress completes exactly once before an interrupt
+PASS         I-TRAP-20          Interrupts at 119 different points never change a loop's result
+PASS         I-TRAP-21          WFI waits, then the handler returns after it
+PASS         I-TRAP-22          WFI wakes without a trap when interrupts are globally disabled
+PASS         I-TRAP-23          Interrupt latency is at most 8 cycles for all three interrupts (AC-13)
+PASS         I-TRAP-24          A pending interrupt is taken before the exception at the same instruction
+PASS         U-MEM-01           Every RAM word can be written and read back
+PASS         U-MEM-02           All 16 byte-enable patterns change only the selected bytes
+PASS         U-MEM-03           The fetch port reads what the data port wrote
+PASS         U-MEM-04           Reading an address while it is written returns the old value on both ports
+PASS         U-MEM-05           Both ports hold their output while disabled
+PASS         U-MEM-06           Random traffic on both ports matches an array model
+PASS         U-MEM-07           The RAM starts with the contents of its file
+PASS         U-MEM-08           Both ROM ports read the contents of its file
+PASS         U-BUS-01           RAM accepts word and byte accesses
+PASS         U-BUS-02           The first and last RAM words work and their neighbours fail
+PASS         U-BUS-03           The ROM region starts and ends where documented
+PASS         U-BUS-04           The timer region reaches slave 4 with 16 address bits
+PASS         U-BUS-05           Each 4 KiB slot reaches its own slave
+PASS         U-BUS-06           Addresses around zero always fail
+PASS         U-BUS-07           500 random unmapped addresses, many one bit away from a region, all fail
+PASS         U-BUS-08           Writing to the ROM fails and changes nothing
+PASS         U-BUS-09           Instructions can be fetched from ROM and RAM
+PASS         U-BUS-10           Fetching from anywhere else reports an error
+PASS         U-BUS-11           A stalled fetch keeps its instruction
+PASS         U-BUS-12           Peripherals reject byte and halfword accesses without a transfer
+PASS         U-BUS-13           An APB error response reaches the core
+PASS         U-BUS-14           APB wait states extend one transfer without repeating it
+PASS         U-BUS-15           Mixed RAM, APB and fetch traffic follows the APB protocol and matches a model
+PASS         U-BUS-16           RAM takes two cycles and APB four
+PASS         U-TMR-01           Reset values keep both interrupts off
+PASS         U-TMR-02           mtime advances once per clock cycle
+PASS         U-TMR-03           mtime continues from a written value
+PASS         U-TMR-04           mtime carries from its lower to its upper half
+PASS         U-TMR-05           The timer interrupt rises exactly when the deadline is reached
+PASS         U-TMR-06           Setting a later deadline clears the interrupt
+PASS         U-TMR-07           The documented update order never causes a false interrupt
+PASS         U-TMR-08           The comparison covers all 64 bits
+PASS         U-TMR-09           MSIP drives only the software interrupt
+PASS         U-TMR-10           Undefined timer offsets return an error
+PASS         U-GPIO-01          After reset all pins are inputs and interrupts are off
+PASS         U-GPIO-02          OUT drives the pins
+PASS         U-GPIO-03          OE controls the pin direction
+PASS         U-GPIO-04          SET changes only the given output bits to one
+PASS         U-GPIO-05          CLR changes only the given output bits to zero
+PASS         U-GPIO-06          IN shows the synchronized pins and ignores writes
+PASS         U-GPIO-07          An enabled rising edge raises an interrupt
+PASS         U-GPIO-08          An enabled falling edge raises an interrupt
+PASS         U-GPIO-09          With both enables set, every edge is seen
+PASS         U-GPIO-10          Edges on disabled pins are ignored
+PASS         U-GPIO-11          Writing ones clears only those status bits
+PASS         U-GPIO-12          An edge near its own status clear is never lost
+PASS         U-GPIO-13          Random output operations match a model
+PASS         U-GPIO-14          Undefined GPIO offsets return an error
+PASS         U-INTC-01          PENDING follows the request lines
+PASS         U-INTC-02          Only enabled requests reach the core
+PASS         U-INTC-03          A request ends when the peripheral ends it
+PASS         U-INTC-04          Unused enable bits read as zero and undefined offsets fail
+PASS         U-INTC-05          ID and clock rate are fixed
+PASS         U-INTC-06          SCRATCH stores all 32 bits
+PASS         U-INTC-07          TEST is visible outside the SoC
+PASS         U-INTC-08          Undefined system information offsets return an error
+PASS         U-RST-01           Reset asserts even while the clock is stopped
+PASS         U-RST-02           Reset is released after two clock edges
+PASS         U-RST-03           Reset release is aligned to the clock for any input phase
+PASS         U-RST-04           A pulse shorter than a clock cycle still causes a full reset
+PASS         U-RST-05           The input synchronizer delays by exactly two edges
+PASS         U-RST-06           Synchronized inputs change only at clock edges
+PASS         U-UART-01          Reset values match the register map and the line idles high
+PASS         U-UART-02          CTRL and BAUDDIV keep their valid bits, and small dividers are raised to 16
+PASS         U-UART-03          Undefined UART offsets return an error
+PASS         U-UART-04          Every bit edge at 115,200 baud is on its exact clock cycle
+PASS         U-UART-05          All 256 byte values are transmitted correctly
+PASS         U-UART-06          16 queued bytes leave in order with no gaps
+PASS         U-UART-07          Writing to a full FIFO sets a flag and keeps the queued bytes
+PASS         U-UART-08          A byte waits until the transmitter is enabled
+PASS         U-UART-09          Empty and idle flags follow the transmission
+PASS         U-UART-10          All 256 byte values are received correctly
+PASS         U-UART-11          16 received bytes are kept in order
+PASS         U-UART-12          Reading an empty FIFO is distinguishable from a received zero
+PASS         U-UART-13          A 17th byte sets a flag and keeps the older bytes
+PASS         U-UART-14          A missing stop bit sets a flag and the next frame is received
+PASS         U-UART-15          A long low line is reported once
+PASS         U-UART-16          Low pulses shorter than half a bit are ignored
+PASS         U-UART-17          A sender 2% too fast is received without errors
+PASS         U-UART-18          A sender 2% too slow is received without errors
+PASS         U-UART-19          A disabled receiver ignores the line
+PASS         U-UART-20          Internal loopback returns data without moving the pin
+PASS         U-UART-21          The receive interrupt lasts while data is waiting
+PASS         U-UART-22          The transmit interrupt lasts while the FIFO is empty
+PASS         U-UART-23          Error flags are cleared only by writing one to them
+PASS         U-UART-24          Simultaneous random traffic in both directions is correct
+PASS         S-SOC-01           Startup code prepares data and stacks, also on a restart without reloading
+PASS         S-SOC-02           A march test finds no fault in all RAM behind the program
+PASS         S-SOC-03           Illegal accesses across the whole memory map raise the documented exceptions
+PASS         S-SOC-04           A stack overflow is caught and handled on the separate trap stack
+PASS         S-SOC-05           Interrupts at 200 different points never change a computation
+PASS         S-SOC-06           The periodic tick has no drift and delays have the right length
+PASS         S-SOC-07           WFI sleeps until an interrupt, with and without a handler call
+PASS         S-SOC-08           The polled UART driver passes all byte values and reports an overrun
+PASS         S-SOC-09           The buffered UART driver moves 1,000 bytes without loss
+PASS         S-SOC-10           Overlapping timer, software and UART interrupts are all handled
+PASS         S-SOC-11           Newly written code runs after FENCE.I
+PASS         S-SOC-12           Each instruction type takes its documented number of cycles
+PASS         S-SOC-13           The hello program prints its text at 115,200 baud
+PASS         S-SOC-14           The echo program returns 300 bytes sent without a pause
+PASS         S-SOC-15           The built-in self-test passes and shows it on the LEDs
+PASS         S-SOC-16           The boot loader receives a program over the UART and starts it
+PASS         S-SOC-17           Monitor commands read, write and survive bad addresses
+PASS         S-SOC-18           A bouncing button is reported once per press and release
+PASS         S-SOC-19           The LED count advances every 125 ms
+PASS         S-SOC-20           The boot loader refuses bad frames and then accepts a good one
+PASS         S-SOC-21           Twenty resets at random times each restart the program
+PASS         S-SOC-22           An unexpected exception prints its cause and stops the program
+PASS         S-BRD-01           The board wrapper starts the clock, releases reset and passes the self-test
+PASS         S-BRD-02           Every switch, button, LED and Pmod pin reaches its GPIO bit
+
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod), commit c26de20027a9
+225 of 225 tests passed, 0 failed
+Original tests counted toward AC-3: 222
+Results: build/sim/results.csv
+21 programs: 12004 instructions, 0 unsupported
+   text	   data	    bss	    dec	    hex	filename
+   1341	      0	      0	   1341	    53d	build/fw/boot/boot.elf
+   1948	      0	    564	   2512	    9d0	build/fw/apps/blink.elf
+   2420	      0	    588	   3008	    bc0	build/fw/apps/buttons.elf
+   2784	      0	   1080	   3864	    f18	build/fw/apps/echo.elf
+   1588	      0	    548	   2136	    858	build/fw/apps/hello.elf
+   3200	      0	    548	   3748	    ea4	build/fw/apps/monitor.elf
+   3296	      0	    572	   3868	    f1c	build/fw/apps/selftest.elf
+All checks passed

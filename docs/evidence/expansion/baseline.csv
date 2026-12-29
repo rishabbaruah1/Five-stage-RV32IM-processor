@@ -1,226 +1,226 @@
 id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
-INFRA-01,sat_counter,reset,False,PASS,1,,2,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Example counter clears on reset, even while enabled"
-INFRA-02,sat_counter,saturate,False,PASS,1,,18,20,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Example counter counts up and holds at its maximum
-INFRA-03,sat_counter,random_enable,False,PASS,3,,600,606,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Example counter matches a separate model under random enables
-U-RF-01,regfile,read_write,True,PASS,1,,128,66,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Every register holds its own value and reads back on both ports
-U-RF-02,regfile,write_enable,True,PASS,1,,64,65,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Registers keep their values when write enable is low
-U-RF-03,regfile,x0,True,PASS,3,,18,9,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,x0 reads as zero before and after a write to it
-U-RF-04,regfile,same_cycle,True,PASS,1,,16,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reading and writing one register in the same cycle returns the old value until the clock edge
-U-ALU-01,alu,add,True,PASS,1,,6,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ADD wraps on overflow
-U-ALU-02,alu,sub,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SUB computes a minus b and wraps on underflow
-U-ALU-03,alu,and,True,PASS,1,,3,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,AND combines each bit pair
-U-ALU-04,alu,or,True,PASS,1,,3,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,OR combines each bit pair
-U-ALU-05,alu,xor,True,PASS,1,,3,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,XOR combines each bit pair
-U-ALU-06,alu,sll,True,PASS,1,,35,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLL shifts left by every amount and uses only the low 5 bits of b
-U-ALU-07,alu,srl,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRL fills with zeros and uses only the low 5 bits of b
-U-ALU-08,alu,sra,True,PASS,1,,8,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRA fills with the sign bit and uses only the low 5 bits of b
-U-ALU-09,alu,slt,True,PASS,1,,8,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"SLT compares as signed, including pairs whose difference overflows"
-U-ALU-10,alu,sltu,True,PASS,1,,7,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLTU compares as unsigned
-U-ALU-11,alu,flags,True,PASS,1,,210,0,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Equal, signed and unsigned less-than flags are correct for every operation"
-U-ALU-12,alu,random,True,PASS,3,,6000,0,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,All operations match an independent model on random and boundary operands
-U-DEC-01,decoder,imm_i,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,I-type immediates are sign-extended
-U-DEC-02,decoder,imm_s,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,S-type immediates are reassembled from two fields
-U-DEC-03,decoder,imm_b,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,B-type immediates are reassembled as even byte offsets
-U-DEC-04,decoder,imm_u,True,PASS,1,,2000,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"U-type immediates fill the upper 20 bits, with zero or PC as first operand"
-U-DEC-05,decoder,imm_j,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,J-type immediates are reassembled as even byte offsets
-U-DEC-06,decoder,arithmetic,True,PASS,1,,114,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Every arithmetic instruction selects its ALU operation and operands
-U-DEC-07,decoder,memory,True,PASS,1,,50,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Loads and stores select size, extension and address operands"
-U-DEC-08,decoder,control_flow,True,PASS,1,,26,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Branches and jumps set the right control signals and link value
-U-DEC-09,decoder,system,True,PASS,1,,24,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"CSR, trap, WFI and fence instructions are told apart"
-U-DEC-10,decoder,illegal,True,PASS,1,,70972,0,0.08,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Legality matches the ISA manual for 50,000 random words, and illegal words have no effect"
-U-LSU-01,lsu,load_word,True,PASS,1,,7,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A word load returns the bus data unchanged
-U-LSU-02,lsu,load_signed,True,PASS,1,,42,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Signed byte and halfword loads pick the lane and extend the sign
-U-LSU-03,lsu,load_unsigned,True,PASS,1,,28,10,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Unsigned byte and halfword loads fill with zeros
-U-LSU-04,lsu,store_word,True,PASS,1,,7,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A word store enables all four lanes
-U-LSU-05,lsu,store_half,True,PASS,1,,14,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Halfword stores enable the addressed half
-U-LSU-06,lsu,store_byte,True,PASS,1,,28,10,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Byte stores enable the addressed lane
-U-LSU-07,lsu,misaligned_load,True,PASS,1,,24,3,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Misaligned loads are reported and never reach the bus
-U-LSU-08,lsu,misaligned_store,True,PASS,1,,24,3,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Misaligned stores are reported and never reach the bus
-U-LSU-09,lsu,wait_cycles,True,PASS,3,,2908,1310,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The request stays stable through random wait cycles
-U-LSU-10,lsu,error,True,PASS,1,,17,9,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A bus error is reported with the access that caused it
-I-ISA-01,core,lui,True,PASS,2,,8,64,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LUI behaves as specified when executed from memory
-I-ISA-02,core,auipc,True,PASS,2,,6,69,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,AUIPC behaves as specified when executed from memory
-I-ISA-03,core,jal,True,PASS,2,,8,88,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,JAL behaves as specified when executed from memory
-I-ISA-04,core,jalr,True,PASS,2,,6,93,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,JALR behaves as specified when executed from memory
-I-ISA-05,core,beq,True,PASS,2,,12,190,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BEQ behaves as specified when executed from memory
-I-ISA-06,core,bne,True,PASS,2,,12,190,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BNE behaves as specified when executed from memory
-I-ISA-07,core,blt,True,PASS,2,,12,192,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BLT behaves as specified when executed from memory
-I-ISA-08,core,bge,True,PASS,2,,12,192,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BGE behaves as specified when executed from memory
-I-ISA-09,core,bltu,True,PASS,2,,12,192,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BLTU behaves as specified when executed from memory
-I-ISA-10,core,bgeu,True,PASS,2,,12,192,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,BGEU behaves as specified when executed from memory
-I-ISA-11,core,lb,True,PASS,2,,18,170,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LB behaves as specified when executed from memory
-I-ISA-12,core,lh,True,PASS,2,,14,148,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LH behaves as specified when executed from memory
-I-ISA-13,core,lw,True,PASS,2,,10,115,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LW behaves as specified when executed from memory
-I-ISA-14,core,lbu,True,PASS,2,,18,170,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LBU behaves as specified when executed from memory
-I-ISA-15,core,lhu,True,PASS,2,,12,135,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,LHU behaves as specified when executed from memory
-I-ISA-16,core,sb,True,PASS,2,,10,192,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SB behaves as specified when executed from memory
-I-ISA-17,core,sh,True,PASS,2,,6,123,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SH behaves as specified when executed from memory
-I-ISA-18,core,sw,True,PASS,2,,6,123,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SW behaves as specified when executed from memory
-I-ISA-19,core,addi,True,PASS,2,,16,148,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ADDI behaves as specified when executed from memory
-I-ISA-20,core,slti,True,PASS,2,,20,181,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLTI behaves as specified when executed from memory
-I-ISA-21,core,sltiu,True,PASS,2,,20,181,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLTIU behaves as specified when executed from memory
-I-ISA-22,core,xori,True,PASS,2,,12,128,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,XORI behaves as specified when executed from memory
-I-ISA-23,core,ori,True,PASS,2,,12,118,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ORI behaves as specified when executed from memory
-I-ISA-24,core,andi,True,PASS,2,,12,118,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ANDI behaves as specified when executed from memory
-I-ISA-25,core,slli,True,PASS,2,,12,118,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLLI behaves as specified when executed from memory
-I-ISA-26,core,srli,True,PASS,2,,12,122,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRLI behaves as specified when executed from memory
-I-ISA-27,core,srai,True,PASS,2,,16,158,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRAI behaves as specified when executed from memory
-I-ISA-28,core,add,True,PASS,2,,16,186,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ADD behaves as specified when executed from memory
-I-ISA-29,core,sub,True,PASS,2,,16,174,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SUB behaves as specified when executed from memory
-I-ISA-30,core,sll,True,PASS,2,,14,157,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLL behaves as specified when executed from memory
-I-ISA-31,core,slt,True,PASS,2,,16,172,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLT behaves as specified when executed from memory
-I-ISA-32,core,sltu,True,PASS,2,,16,172,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SLTU behaves as specified when executed from memory
-I-ISA-33,core,xor,True,PASS,2,,12,146,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,XOR behaves as specified when executed from memory
-I-ISA-34,core,srl,True,PASS,2,,14,157,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRL behaves as specified when executed from memory
-I-ISA-35,core,sra,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SRA behaves as specified when executed from memory
-I-ISA-36,core,or,True,PASS,2,,12,146,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,OR behaves as specified when executed from memory
-I-ISA-37,core,and,True,PASS,2,,12,146,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,AND behaves as specified when executed from memory
-I-ISA-38,core,fence,True,PASS,2,,4,62,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,FENCE behaves as specified when executed from memory
-U-CSR-01,csr,reset_values,True,PASS,1,,17,2,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Every register has its documented reset value and no interrupt is active
-U-CSR-02,csr,write,True,PASS,1,,10,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,CSRRW replaces all 32 bits and leaves other registers alone
-U-CSR-03,csr,set_clear,True,PASS,1,,4,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,CSRRS sets and CSRRC clears only the selected bits
-U-CSR-04,csr,commit,True,PASS,1,,2,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A cancelled CSR instruction does not write
-U-CSR-05,csr,fixed_values,True,PASS,1,,20,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Identification and unimplemented counter registers read as fixed values
-U-CSR-06,csr,read_only,True,PASS,1,,10,2,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Writing a read-only register is illegal, reading it is not"
-U-CSR-07,csr,unknown,True,PASS,1,,4096,206,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Exactly the documented addresses exist, checked over all 4,096"
-U-CSR-08,csr,legal_values,True,PASS,1,,14,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reserved and fixed fields ignore writes
-U-CSR-09,csr,mcycle,True,PASS,1,,10,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,mcycle counts every cycle and carries into its upper half
-U-CSR-10,csr,minstret,True,PASS,1,,10,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,minstret counts only retired instructions
-U-CSR-11,csr,trap_entry,True,PASS,1,,14,6,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"A trap saves its cause, address, value and interrupt enable"
-U-CSR-12,csr,mret,True,PASS,1,,4,8,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,MRET restores the interrupt enable
-U-CSR-13,csr,interrupts,True,PASS,1,,586,258,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Every combination of pending and enable bits gives the right request, wake-up and priority"
-U-CSR-14,csr,trap_priority,True,PASS,1,,2,4,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A trap overrides a CSR write in the same cycle
-I-TRAP-01,core,illegal_instruction,True,PASS,2,,34,385,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Illegal encodings trap and change nothing
-I-TRAP-02,core,illegal_csr,True,PASS,2,,40,434,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Unknown and read-only CSR accesses trap
-I-TRAP-03,core,ebreak,True,PASS,2,,8,114,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,EBREAK traps with its own address
-I-TRAP-04,core,ecall,True,PASS,2,,8,114,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ECALL traps as a machine-mode call
-I-TRAP-05,core,jump_misaligned,True,PASS,2,,18,228,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Jumps to misaligned targets trap without writing the link register
-I-TRAP-06,core,branch_misaligned,True,PASS,2,,8,118,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A branch to a misaligned target traps only when taken
-I-TRAP-07,core,load_misaligned,True,PASS,2,,14,223,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Misaligned loads trap and keep the destination register
-I-TRAP-08,core,store_misaligned,True,PASS,2,,14,206,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Misaligned stores trap and leave memory unchanged
-I-TRAP-09,core,load_fault,True,PASS,2,,18,235,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A load with a bus error traps and keeps the destination
-I-TRAP-10,core,store_fault,True,PASS,2,,16,215,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A store with a bus error traps
-I-TRAP-11,core,fetch_fault,True,PASS,2,,10,134,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A fetch without memory behind it traps at the target address
-I-TRAP-12,core,mstatus_stack,True,PASS,2,,10,170,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Trap entry and return save and restore the interrupt enable in a real program
-I-TRAP-13,core,irq_external,True,PASS,2,,12,176,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An external interrupt is taken with the right cause and return address
-I-TRAP-14,core,irq_software,True,PASS,2,,12,172,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A software interrupt is taken with the right cause and return address
-I-TRAP-15,core,irq_timer,True,PASS,2,,12,172,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A timer interrupt is taken with the right cause and return address
-I-TRAP-16,core,irq_priority,True,PASS,2,,10,255,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Simultaneous interrupts are taken in the specified order
-I-TRAP-17,core,irq_global_mask,True,PASS,2,,12,176,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,No interrupt is taken while globally disabled
-I-TRAP-18,core,irq_individual_mask,True,PASS,2,,6,143,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A disabled interrupt stays pending while another is taken
-I-TRAP-19,core,irq_during_load,True,PASS,2,,174,3474,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A bus read in progress completes exactly once before an interrupt
-I-TRAP-20,core,irq_anywhere,True,PASS,2,,476,38815,0.08,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Interrupts at 119 different points never change a loop's result
-I-TRAP-21,core,wfi_interrupt,True,PASS,2,,10,564,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"WFI waits, then the handler returns after it"
-I-TRAP-22,core,wfi_masked,True,PASS,2,,6,294,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,WFI wakes without a trap when interrupts are globally disabled
-I-TRAP-23,core,irq_latency,True,PASS,2,,232,5666,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Interrupt latency is at most 8 cycles for all three interrupts (AC-13)
-I-TRAP-24,core,irq_and_exception,True,PASS,2,,12,192,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A pending interrupt is taken before the exception at the same instruction
-U-MEM-01,mem,data_port,True,PASS,1,,64,129,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Every RAM word can be written and read back
-U-MEM-02,mem,byte_enables,True,PASS,1,,16,49,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,All 16 byte-enable patterns change only the selected bytes
-U-MEM-03,mem,fetch_port,True,PASS,1,,64,129,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The fetch port reads what the data port wrote
-U-MEM-04,mem,collision,True,PASS,1,,3,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reading an address while it is written returns the old value on both ports
-U-MEM-05,mem,hold,True,PASS,1,,6,8,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Both ports hold their output while disabled
-U-MEM-06,mem,random,True,PASS,1,,1000,565,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Random traffic on both ports matches an array model
-U-MEM-07,mem,ram_init,True,PASS,1,,4,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The RAM starts with the contents of its file
-U-MEM-08,mem,rom,True,PASS,1,,8,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Both ROM ports read the contents of its file
-U-BUS-01,soc_bus,ram_access,True,PASS,1,,5,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,RAM accepts word and byte accesses
-U-BUS-02,soc_bus,ram_edges,True,PASS,1,,14,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The first and last RAM words work and their neighbours fail
-U-BUS-03,soc_bus,rom_edges,True,PASS,1,,9,11,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The ROM region starts and ends where documented
-U-BUS-04,soc_bus,timer_region,True,PASS,1,,12,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The timer region reaches slave 4 with 16 address bits
-U-BUS-05,soc_bus,peripheral_slots,True,PASS,1,,36,53,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Each 4 KiB slot reaches its own slave
-U-BUS-06,soc_bus,null_page,True,PASS,1,,6,7,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Addresses around zero always fail
-U-BUS-07,soc_bus,holes,True,PASS,1,,1500,1001,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"500 random unmapped addresses, many one bit away from a region, all fail"
-U-BUS-08,soc_bus,rom_write,True,PASS,1,,4,5,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Writing to the ROM fails and changes nothing
-U-BUS-09,soc_bus,fetch_sources,True,PASS,1,,7,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Instructions can be fetched from ROM and RAM
-U-BUS-10,soc_bus,fetch_fault,True,PASS,1,,7,7,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Fetching from anywhere else reports an error
-U-BUS-11,soc_bus,fetch_hold,True,PASS,1,,8,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A stalled fetch keeps its instruction
-U-BUS-12,soc_bus,apb_word_only,True,PASS,1,,30,31,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Peripherals reject byte and halfword accesses without a transfer
-U-BUS-13,soc_bus,apb_error,True,PASS,1,,3,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An APB error response reaches the core
-U-BUS-14,soc_bus,apb_waits,True,PASS,1,,32,61,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,APB wait states extend one transfer without repeating it
-U-BUS-15,soc_bus,random_traffic,True,PASS,3,,4584,5824,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Mixed RAM, APB and fetch traffic follows the APB protocol and matches a model"
-U-BUS-16,soc_bus,latency,True,PASS,1,,6,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,RAM takes two cycles and APB four
-U-TMR-01,timer,reset,True,PASS,1,,9,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reset values keep both interrupts off
-U-TMR-02,timer,count,True,PASS,1,,3,105,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,mtime advances once per clock cycle
-U-TMR-03,timer,write_time,True,PASS,1,,9,20,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,mtime continues from a written value
-U-TMR-04,timer,rollover,True,PASS,1,,6,46,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,mtime carries from its lower to its upper half
-U-TMR-05,timer,compare_exact,True,PASS,1,,52,76,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The timer interrupt rises exactly when the deadline is reached
-U-TMR-06,timer,rearm,True,PASS,1,,5,13,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Setting a later deadline clears the interrupt
-U-TMR-07,timer,safe_update,True,PASS,1,,22,29,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The documented update order never causes a false interrupt
-U-TMR-08,timer,upper_half,True,PASS,1,,6,18,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The comparison covers all 64 bits
-U-TMR-09,timer,software,True,PASS,1,,7,11,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,MSIP drives only the software interrupt
-U-TMR-10,timer,undefined,True,PASS,1,,10,32,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Undefined timer offsets return an error
-U-GPIO-01,gpio,reset,True,PASS,1,,19,26,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,After reset all pins are inputs and interrupts are off
-U-GPIO-02,gpio,output,True,PASS,1,,5,8,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,OUT drives the pins
-U-GPIO-03,gpio,direction,True,PASS,1,,5,8,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,OE controls the pin direction
-U-GPIO-04,gpio,set,True,PASS,1,,7,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SET changes only the given output bits to one
-U-GPIO-05,gpio,clear,True,PASS,1,,7,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,CLR changes only the given output bits to zero
-U-GPIO-06,gpio,input,True,PASS,1,,7,22,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,IN shows the synchronized pins and ignores writes
-U-GPIO-07,gpio,rising,True,PASS,1,,6,19,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An enabled rising edge raises an interrupt
-U-GPIO-08,gpio,falling,True,PASS,1,,6,23,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An enabled falling edge raises an interrupt
-U-GPIO-09,gpio,both_edges,True,PASS,1,,14,48,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"With both enables set, every edge is seen"
-U-GPIO-10,gpio,disabled,True,PASS,1,,4,16,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Edges on disabled pins are ignored
-U-GPIO-11,gpio,write_one_to_clear,True,PASS,1,,7,18,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Writing ones clears only those status bits
-U-GPIO-12,gpio,clear_race,True,PASS,1,,33,215,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An edge near its own status clear is never lost
-U-GPIO-13,gpio,random,True,PASS,1,,900,902,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Random output operations match a model
-U-GPIO-14,gpio,undefined,True,PASS,1,,4,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Undefined GPIO offsets return an error
-U-INTC-01,intc,pending,True,PASS,1,,24,38,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,PENDING follows the request lines
-U-INTC-02,intc,enable,True,PASS,1,,32,50,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Only enabled requests reach the core
-U-INTC-03,intc,level,True,PASS,1,,3,10,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A request ends when the peripheral ends it
-U-INTC-04,intc,reserved,True,PASS,1,,7,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Unused enable bits read as zero and undefined offsets fail
-U-INTC-05,intc,identity,True,PASS,1,,10,20,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,ID and clock rate are fixed
-U-INTC-06,intc,scratch,True,PASS,1,,100,200,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,SCRATCH stores all 32 bits
-U-INTC-07,intc,result_register,True,PASS,1,,6,11,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,TEST is visible outside the SoC
-U-INTC-08,intc,info_undefined,True,PASS,1,,4,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Undefined system information offsets return an error
-U-RST-01,reset,assert_without_clock,True,PASS,1,,2,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reset asserts even while the clock is stopped
-U-RST-02,reset,release,True,PASS,1,,3,7,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reset is released after two clock edges
-U-RST-03,reset,release_phase,True,PASS,1,,100,302,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reset release is aligned to the clock for any input phase
-U-RST-04,reset,short_pulse,True,PASS,1,,3,8,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A pulse shorter than a clock cycle still causes a full reset
-U-RST-05,reset,sync_delay,True,PASS,1,,33,36,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The input synchronizer delays by exactly two edges
-U-RST-06,reset,sync_phase,True,PASS,1,,400,416,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Synchronized inputs change only at clock edges
-U-UART-01,uart,reset,True,PASS,1,,10,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reset values match the register map and the line idles high
-U-UART-02,uart,registers,True,PASS,1,,12,26,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"CTRL and BAUDDIV keep their valid bits, and small dividers are raised to 16"
-U-UART-03,uart,undefined,True,PASS,1,,4,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Undefined UART offsets return an error
-U-UART-04,uart,tx_timing,True,PASS,1,,11,3915,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Every bit edge at 115,200 baud is on its exact clock cycle"
-U-UART-05,uart,tx_values,True,PASS,1,,770,40964,0.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,All 256 byte values are transmitted correctly
-U-UART-06,uart,tx_back_to_back,True,PASS,1,,65,2609,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,16 queued bytes leave in order with no gaps
-U-UART-07,uart,tx_overflow,True,PASS,1,,73,2988,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Writing to a full FIFO sets a flag and keeps the queued bytes
-U-UART-08,uart,tx_disabled,True,PASS,1,,8,487,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A byte waits until the transmitter is enabled
-U-UART-09,uart,tx_status,True,PASS,1,,12,410,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Empty and idle flags follow the transmission
-U-UART-10,uart,rx_values,True,PASS,1,,514,41736,0.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,All 256 byte values are received correctly
-U-UART-11,uart,rx_fifo,True,PASS,1,,38,2622,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,16 received bytes are kept in order
-U-UART-12,uart,rx_empty,True,PASS,1,,8,177,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Reading an empty FIFO is distinguishable from a received zero
-U-UART-13,uart,rx_overrun,True,PASS,1,,38,2782,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A 17th byte sets a flag and keeps the older bytes
-U-UART-14,uart,rx_frame_error,True,PASS,1,,6,366,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A missing stop bit sets a flag and the next frame is received
-U-UART-15,uart,rx_break,True,PASS,1,,9,1812,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A long low line is reported once
-U-UART-16,uart,rx_glitch,True,PASS,1,,16,1356,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Low pulses shorter than half a bit are ignored
-U-UART-17,uart,rx_fast_sender,True,PASS,1,,19,34056,0.06,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A sender 2% too fast is received without errors
-U-UART-18,uart,rx_slow_sender,True,PASS,1,,19,35448,0.05,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A sender 2% too slow is received without errors
-U-UART-19,uart,rx_disabled,True,PASS,1,,6,334,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A disabled receiver ignores the line
-U-UART-20,uart,loopback,True,PASS,1,,9,404,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Internal loopback returns data without moving the pin
-U-UART-21,uart,rx_interrupt,True,PASS,1,,11,337,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The receive interrupt lasts while data is waiting
-U-UART-22,uart,tx_interrupt,True,PASS,1,,8,46,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The transmit interrupt lasts while the FIFO is empty
-U-UART-23,uart,flag_clear,True,PASS,1,,13,2941,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Error flags are cleared only by writing one to them
-U-UART-24,uart,full_duplex,True,PASS,3,,11137,32275,0.19,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Simultaneous random traffic in both directions is correct
-S-SOC-01,soc,run,True,PASS,1,,75,109379,0.3,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Startup code prepares data and stacks, also on a restart without reloading"
-S-SOC-02,soc,run,True,PASS,1,,579,1191992,3.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A march test finds no fault in all RAM behind the program
-S-SOC-03,soc,run,True,PASS,1,,136,115031,0.26,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Illegal accesses across the whole memory map raise the documented exceptions
-S-SOC-04,soc,run,True,PASS,1,,9,133762,0.27,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A stack overflow is caught and handled on the separate trap stack
-S-SOC-05,soc,run,True,PASS,1,,200,247453,0.48,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Interrupts at 200 different points never change a computation
-S-SOC-06,soc,run,True,PASS,1,,107,769039,1.61,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The periodic tick has no drift and delays have the right length
-S-SOC-07,soc,run,True,PASS,1,,16,108017,0.28,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"WFI sleeps until an interrupt, with and without a handler call"
-S-SOC-08,soc,run,True,PASS,1,,278,269431,0.47,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The polled UART driver passes all byte values and reports an overrun
-S-SOC-09,soc,run,True,PASS,1,,1258,790488,1.62,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"The buffered UART driver moves 1,000 bytes without loss"
-S-SOC-10,soc,run,True,PASS,1,,604,424112,0.85,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Overlapping timer, software and UART interrupts are all handled"
-S-SOC-11,soc,run,True,PASS,1,,100,129619,0.37,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Newly written code runs after FENCE.I
-S-SOC-12,soc,run,True,PASS,1,,11,101435,0.19,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Each instruction type takes its documented number of cycles
-S-SOC-13,soc,hello,True,PASS,1,,1,165071,0.43,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"The hello program prints its text at 115,200 baud"
-S-SOC-14,soc,echo,True,PASS,1,,302,51525080,67.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The echo program returns 300 bytes sent without a pause
-S-SOC-15,soc,selftest,True,PASS,1,,4,923472,1.75,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The built-in self-test passes and shows it on the LEDs
-S-SOC-16,soc,loader,True,PASS,1,,3,7243576,10.94,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The boot loader receives a program over the UART and starts it
-S-SOC-17,soc_slow_clock,monitor,True,PASS,1,,10,49839,0.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Monitor commands read, write and survive bad addresses"
-S-SOC-18,soc_slow_clock,buttons,True,PASS,1,,10,522726,1.56,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,A bouncing button is reported once per press and release
-S-SOC-19,soc_slow_clock,blink,True,PASS,1,,27,2305168,4.21,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The LED count advances every 125 ms
-S-SOC-20,soc_slow_clock,loader_errors,True,PASS,1,,11,1463345,2.69,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,The boot loader refuses bad frames and then accepts a good one
-S-SOC-21,soc_slow_clock,reset,True,PASS,1,,20,649816,1.26,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,Twenty resets at random times each restart the program
-S-SOC-22,soc_slow_clock,crash,True,PASS,1,,4,19976,0.05,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,An unexpected exception prints its cause and stops the program
-S-BRD-01,basys3_selftest,selftest,True,PASS,1,,2,1856465,2.34,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"The board wrapper starts the clock, releases reset and passes the self-test"
-S-BRD-02,basys3_monitor,pins,True,PASS,1,,11,1819893,2.13,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),644d28cc48f1,False,"Every switch, button, LED and Pmod pin reaches its GPIO bit"
+INFRA-01,sat_counter,reset,False,PASS,1,,2,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Example counter clears on reset, even while enabled"
+INFRA-02,sat_counter,saturate,False,PASS,1,,18,20,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Example counter counts up and holds at its maximum
+INFRA-03,sat_counter,random_enable,False,PASS,3,,600,606,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Example counter matches a separate model under random enables
+U-RF-01,regfile,read_write,True,PASS,1,,128,66,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Every register holds its own value and reads back on both ports
+U-RF-02,regfile,write_enable,True,PASS,1,,64,65,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Registers keep their values when write enable is low
+U-RF-03,regfile,x0,True,PASS,3,,18,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,x0 reads as zero before and after a write to it
+U-RF-04,regfile,same_cycle,True,PASS,1,,16,6,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reading and writing one register in the same cycle returns the old value until the clock edge
+U-ALU-01,alu,add,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ADD wraps on overflow
+U-ALU-02,alu,sub,True,PASS,1,,6,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SUB computes a minus b and wraps on underflow
+U-ALU-03,alu,and,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,AND combines each bit pair
+U-ALU-04,alu,or,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,OR combines each bit pair
+U-ALU-05,alu,xor,True,PASS,1,,3,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,XOR combines each bit pair
+U-ALU-06,alu,sll,True,PASS,1,,35,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLL shifts left by every amount and uses only the low 5 bits of b
+U-ALU-07,alu,srl,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRL fills with zeros and uses only the low 5 bits of b
+U-ALU-08,alu,sra,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRA fills with the sign bit and uses only the low 5 bits of b
+U-ALU-09,alu,slt,True,PASS,1,,8,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"SLT compares as signed, including pairs whose difference overflows"
+U-ALU-10,alu,sltu,True,PASS,1,,7,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLTU compares as unsigned
+U-ALU-11,alu,flags,True,PASS,1,,210,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Equal, signed and unsigned less-than flags are correct for every operation"
+U-ALU-12,alu,random,True,PASS,3,,6000,0,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,All operations match an independent model on random and boundary operands
+U-DEC-01,decoder,imm_i,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,I-type immediates are sign-extended
+U-DEC-02,decoder,imm_s,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,S-type immediates are reassembled from two fields
+U-DEC-03,decoder,imm_b,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,B-type immediates are reassembled as even byte offsets
+U-DEC-04,decoder,imm_u,True,PASS,1,,2000,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"U-type immediates fill the upper 20 bits, with zero or PC as first operand"
+U-DEC-05,decoder,imm_j,True,PASS,1,,500,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,J-type immediates are reassembled as even byte offsets
+U-DEC-06,decoder,arithmetic,True,PASS,1,,114,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Every arithmetic instruction selects its ALU operation and operands
+U-DEC-07,decoder,memory,True,PASS,1,,50,0,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Loads and stores select size, extension and address operands"
+U-DEC-08,decoder,control_flow,True,PASS,1,,26,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Branches and jumps set the right control signals and link value
+U-DEC-09,decoder,system,True,PASS,1,,24,0,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"CSR, trap, WFI and fence instructions are told apart"
+U-DEC-10,decoder,illegal,True,PASS,1,,70972,0,0.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Legality matches the ISA manual for 50,000 random words, and illegal words have no effect"
+U-LSU-01,lsu,load_word,True,PASS,1,,7,4,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A word load returns the bus data unchanged
+U-LSU-02,lsu,load_signed,True,PASS,1,,42,14,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Signed byte and halfword loads pick the lane and extend the sign
+U-LSU-03,lsu,load_unsigned,True,PASS,1,,28,10,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Unsigned byte and halfword loads fill with zeros
+U-LSU-04,lsu,store_word,True,PASS,1,,7,4,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A word store enables all four lanes
+U-LSU-05,lsu,store_half,True,PASS,1,,14,6,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Halfword stores enable the addressed half
+U-LSU-06,lsu,store_byte,True,PASS,1,,28,10,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Byte stores enable the addressed lane
+U-LSU-07,lsu,misaligned_load,True,PASS,1,,24,3,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Misaligned loads are reported and never reach the bus
+U-LSU-08,lsu,misaligned_store,True,PASS,1,,24,3,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Misaligned stores are reported and never reach the bus
+U-LSU-09,lsu,wait_cycles,True,PASS,3,,2908,1310,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The request stays stable through random wait cycles
+U-LSU-10,lsu,error,True,PASS,1,,17,9,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A bus error is reported with the access that caused it
+I-ISA-01,core,lui,True,PASS,2,,8,64,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LUI behaves as specified when executed from memory
+I-ISA-02,core,auipc,True,PASS,2,,6,69,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,AUIPC behaves as specified when executed from memory
+I-ISA-03,core,jal,True,PASS,2,,8,88,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,JAL behaves as specified when executed from memory
+I-ISA-04,core,jalr,True,PASS,2,,6,93,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,JALR behaves as specified when executed from memory
+I-ISA-05,core,beq,True,PASS,2,,12,190,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BEQ behaves as specified when executed from memory
+I-ISA-06,core,bne,True,PASS,2,,12,190,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BNE behaves as specified when executed from memory
+I-ISA-07,core,blt,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BLT behaves as specified when executed from memory
+I-ISA-08,core,bge,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BGE behaves as specified when executed from memory
+I-ISA-09,core,bltu,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BLTU behaves as specified when executed from memory
+I-ISA-10,core,bgeu,True,PASS,2,,12,192,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,BGEU behaves as specified when executed from memory
+I-ISA-11,core,lb,True,PASS,2,,18,170,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LB behaves as specified when executed from memory
+I-ISA-12,core,lh,True,PASS,2,,14,148,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LH behaves as specified when executed from memory
+I-ISA-13,core,lw,True,PASS,2,,10,115,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LW behaves as specified when executed from memory
+I-ISA-14,core,lbu,True,PASS,2,,18,170,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LBU behaves as specified when executed from memory
+I-ISA-15,core,lhu,True,PASS,2,,12,135,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,LHU behaves as specified when executed from memory
+I-ISA-16,core,sb,True,PASS,2,,10,192,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SB behaves as specified when executed from memory
+I-ISA-17,core,sh,True,PASS,2,,6,123,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SH behaves as specified when executed from memory
+I-ISA-18,core,sw,True,PASS,2,,6,123,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SW behaves as specified when executed from memory
+I-ISA-19,core,addi,True,PASS,2,,16,148,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ADDI behaves as specified when executed from memory
+I-ISA-20,core,slti,True,PASS,2,,20,181,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLTI behaves as specified when executed from memory
+I-ISA-21,core,sltiu,True,PASS,2,,20,181,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLTIU behaves as specified when executed from memory
+I-ISA-22,core,xori,True,PASS,2,,12,128,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,XORI behaves as specified when executed from memory
+I-ISA-23,core,ori,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ORI behaves as specified when executed from memory
+I-ISA-24,core,andi,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ANDI behaves as specified when executed from memory
+I-ISA-25,core,slli,True,PASS,2,,12,118,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLLI behaves as specified when executed from memory
+I-ISA-26,core,srli,True,PASS,2,,12,122,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRLI behaves as specified when executed from memory
+I-ISA-27,core,srai,True,PASS,2,,16,158,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRAI behaves as specified when executed from memory
+I-ISA-28,core,add,True,PASS,2,,16,186,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ADD behaves as specified when executed from memory
+I-ISA-29,core,sub,True,PASS,2,,16,174,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SUB behaves as specified when executed from memory
+I-ISA-30,core,sll,True,PASS,2,,14,157,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLL behaves as specified when executed from memory
+I-ISA-31,core,slt,True,PASS,2,,16,172,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLT behaves as specified when executed from memory
+I-ISA-32,core,sltu,True,PASS,2,,16,172,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SLTU behaves as specified when executed from memory
+I-ISA-33,core,xor,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,XOR behaves as specified when executed from memory
+I-ISA-34,core,srl,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRL behaves as specified when executed from memory
+I-ISA-35,core,sra,True,PASS,2,,14,157,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SRA behaves as specified when executed from memory
+I-ISA-36,core,or,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,OR behaves as specified when executed from memory
+I-ISA-37,core,and,True,PASS,2,,12,146,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,AND behaves as specified when executed from memory
+I-ISA-38,core,fence,True,PASS,2,,4,62,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,FENCE behaves as specified when executed from memory
+U-CSR-01,csr,reset_values,True,PASS,1,,17,2,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Every register has its documented reset value and no interrupt is active
+U-CSR-02,csr,write,True,PASS,1,,10,6,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,CSRRW replaces all 32 bits and leaves other registers alone
+U-CSR-03,csr,set_clear,True,PASS,1,,4,5,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,CSRRS sets and CSRRC clears only the selected bits
+U-CSR-04,csr,commit,True,PASS,1,,2,5,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A cancelled CSR instruction does not write
+U-CSR-05,csr,fixed_values,True,PASS,1,,20,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Identification and unimplemented counter registers read as fixed values
+U-CSR-06,csr,read_only,True,PASS,1,,10,2,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Writing a read-only register is illegal, reading it is not"
+U-CSR-07,csr,unknown,True,PASS,1,,4096,206,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Exactly the documented addresses exist, checked over all 4,096"
+U-CSR-08,csr,legal_values,True,PASS,1,,14,9,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reserved and fixed fields ignore writes
+U-CSR-09,csr,mcycle,True,PASS,1,,10,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,mcycle counts every cycle and carries into its upper half
+U-CSR-10,csr,minstret,True,PASS,1,,10,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,minstret counts only retired instructions
+U-CSR-11,csr,trap_entry,True,PASS,1,,14,6,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"A trap saves its cause, address, value and interrupt enable"
+U-CSR-12,csr,mret,True,PASS,1,,4,8,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,MRET restores the interrupt enable
+U-CSR-13,csr,interrupts,True,PASS,1,,586,258,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Every combination of pending and enable bits gives the right request, wake-up and priority"
+U-CSR-14,csr,trap_priority,True,PASS,1,,2,4,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A trap overrides a CSR write in the same cycle
+I-TRAP-01,core,illegal_instruction,True,PASS,2,,34,385,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Illegal encodings trap and change nothing
+I-TRAP-02,core,illegal_csr,True,PASS,2,,40,434,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Unknown and read-only CSR accesses trap
+I-TRAP-03,core,ebreak,True,PASS,2,,8,114,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,EBREAK traps with its own address
+I-TRAP-04,core,ecall,True,PASS,2,,8,114,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ECALL traps as a machine-mode call
+I-TRAP-05,core,jump_misaligned,True,PASS,2,,18,228,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Jumps to misaligned targets trap without writing the link register
+I-TRAP-06,core,branch_misaligned,True,PASS,2,,8,118,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A branch to a misaligned target traps only when taken
+I-TRAP-07,core,load_misaligned,True,PASS,2,,14,223,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Misaligned loads trap and keep the destination register
+I-TRAP-08,core,store_misaligned,True,PASS,2,,14,206,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Misaligned stores trap and leave memory unchanged
+I-TRAP-09,core,load_fault,True,PASS,2,,18,235,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A load with a bus error traps and keeps the destination
+I-TRAP-10,core,store_fault,True,PASS,2,,16,215,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A store with a bus error traps
+I-TRAP-11,core,fetch_fault,True,PASS,2,,10,134,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A fetch without memory behind it traps at the target address
+I-TRAP-12,core,mstatus_stack,True,PASS,2,,10,170,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Trap entry and return save and restore the interrupt enable in a real program
+I-TRAP-13,core,irq_external,True,PASS,2,,12,176,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An external interrupt is taken with the right cause and return address
+I-TRAP-14,core,irq_software,True,PASS,2,,12,172,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A software interrupt is taken with the right cause and return address
+I-TRAP-15,core,irq_timer,True,PASS,2,,12,172,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A timer interrupt is taken with the right cause and return address
+I-TRAP-16,core,irq_priority,True,PASS,2,,10,255,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Simultaneous interrupts are taken in the specified order
+I-TRAP-17,core,irq_global_mask,True,PASS,2,,12,176,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,No interrupt is taken while globally disabled
+I-TRAP-18,core,irq_individual_mask,True,PASS,2,,6,143,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A disabled interrupt stays pending while another is taken
+I-TRAP-19,core,irq_during_load,True,PASS,2,,174,3474,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A bus read in progress completes exactly once before an interrupt
+I-TRAP-20,core,irq_anywhere,True,PASS,2,,476,38815,0.04,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Interrupts at 119 different points never change a loop's result
+I-TRAP-21,core,wfi_interrupt,True,PASS,2,,10,564,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"WFI waits, then the handler returns after it"
+I-TRAP-22,core,wfi_masked,True,PASS,2,,6,294,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,WFI wakes without a trap when interrupts are globally disabled
+I-TRAP-23,core,irq_latency,True,PASS,2,,232,5666,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Interrupt latency is at most 8 cycles for all three interrupts (AC-13)
+I-TRAP-24,core,irq_and_exception,True,PASS,2,,12,192,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A pending interrupt is taken before the exception at the same instruction
+U-MEM-01,mem,data_port,True,PASS,1,,64,129,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Every RAM word can be written and read back
+U-MEM-02,mem,byte_enables,True,PASS,1,,16,49,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,All 16 byte-enable patterns change only the selected bytes
+U-MEM-03,mem,fetch_port,True,PASS,1,,64,129,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The fetch port reads what the data port wrote
+U-MEM-04,mem,collision,True,PASS,1,,3,4,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reading an address while it is written returns the old value on both ports
+U-MEM-05,mem,hold,True,PASS,1,,6,8,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Both ports hold their output while disabled
+U-MEM-06,mem,random,True,PASS,1,,1000,565,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Random traffic on both ports matches an array model
+U-MEM-07,mem,ram_init,True,PASS,1,,4,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The RAM starts with the contents of its file
+U-MEM-08,mem,rom,True,PASS,1,,8,5,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Both ROM ports read the contents of its file
+U-BUS-01,soc_bus,ram_access,True,PASS,1,,5,9,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,RAM accepts word and byte accesses
+U-BUS-02,soc_bus,ram_edges,True,PASS,1,,14,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The first and last RAM words work and their neighbours fail
+U-BUS-03,soc_bus,rom_edges,True,PASS,1,,9,11,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The ROM region starts and ends where documented
+U-BUS-04,soc_bus,timer_region,True,PASS,1,,12,17,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The timer region reaches slave 4 with 16 address bits
+U-BUS-05,soc_bus,peripheral_slots,True,PASS,1,,36,53,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Each 4 KiB slot reaches its own slave
+U-BUS-06,soc_bus,null_page,True,PASS,1,,6,7,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Addresses around zero always fail
+U-BUS-07,soc_bus,holes,True,PASS,1,,1500,1001,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"500 random unmapped addresses, many one bit away from a region, all fail"
+U-BUS-08,soc_bus,rom_write,True,PASS,1,,4,5,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Writing to the ROM fails and changes nothing
+U-BUS-09,soc_bus,fetch_sources,True,PASS,1,,7,6,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Instructions can be fetched from ROM and RAM
+U-BUS-10,soc_bus,fetch_fault,True,PASS,1,,7,7,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Fetching from anywhere else reports an error
+U-BUS-11,soc_bus,fetch_hold,True,PASS,1,,8,5,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A stalled fetch keeps its instruction
+U-BUS-12,soc_bus,apb_word_only,True,PASS,1,,30,31,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Peripherals reject byte and halfword accesses without a transfer
+U-BUS-13,soc_bus,apb_error,True,PASS,1,,3,9,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An APB error response reaches the core
+U-BUS-14,soc_bus,apb_waits,True,PASS,1,,32,61,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,APB wait states extend one transfer without repeating it
+U-BUS-15,soc_bus,random_traffic,True,PASS,3,,4584,5824,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Mixed RAM, APB and fetch traffic follows the APB protocol and matches a model"
+U-BUS-16,soc_bus,latency,True,PASS,1,,6,17,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,RAM takes two cycles and APB four
+U-TMR-01,timer,reset,True,PASS,1,,9,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reset values keep both interrupts off
+U-TMR-02,timer,count,True,PASS,1,,3,105,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,mtime advances once per clock cycle
+U-TMR-03,timer,write_time,True,PASS,1,,9,20,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,mtime continues from a written value
+U-TMR-04,timer,rollover,True,PASS,1,,6,46,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,mtime carries from its lower to its upper half
+U-TMR-05,timer,compare_exact,True,PASS,1,,52,76,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The timer interrupt rises exactly when the deadline is reached
+U-TMR-06,timer,rearm,True,PASS,1,,5,13,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Setting a later deadline clears the interrupt
+U-TMR-07,timer,safe_update,True,PASS,1,,22,29,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The documented update order never causes a false interrupt
+U-TMR-08,timer,upper_half,True,PASS,1,,6,18,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The comparison covers all 64 bits
+U-TMR-09,timer,software,True,PASS,1,,7,11,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,MSIP drives only the software interrupt
+U-TMR-10,timer,undefined,True,PASS,1,,10,32,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Undefined timer offsets return an error
+U-GPIO-01,gpio,reset,True,PASS,1,,19,26,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,After reset all pins are inputs and interrupts are off
+U-GPIO-02,gpio,output,True,PASS,1,,5,8,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,OUT drives the pins
+U-GPIO-03,gpio,direction,True,PASS,1,,5,8,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,OE controls the pin direction
+U-GPIO-04,gpio,set,True,PASS,1,,7,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SET changes only the given output bits to one
+U-GPIO-05,gpio,clear,True,PASS,1,,7,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,CLR changes only the given output bits to zero
+U-GPIO-06,gpio,input,True,PASS,1,,7,22,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,IN shows the synchronized pins and ignores writes
+U-GPIO-07,gpio,rising,True,PASS,1,,6,19,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An enabled rising edge raises an interrupt
+U-GPIO-08,gpio,falling,True,PASS,1,,6,23,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An enabled falling edge raises an interrupt
+U-GPIO-09,gpio,both_edges,True,PASS,1,,14,48,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"With both enables set, every edge is seen"
+U-GPIO-10,gpio,disabled,True,PASS,1,,4,16,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Edges on disabled pins are ignored
+U-GPIO-11,gpio,write_one_to_clear,True,PASS,1,,7,18,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Writing ones clears only those status bits
+U-GPIO-12,gpio,clear_race,True,PASS,1,,33,215,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An edge near its own status clear is never lost
+U-GPIO-13,gpio,random,True,PASS,1,,900,902,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Random output operations match a model
+U-GPIO-14,gpio,undefined,True,PASS,1,,4,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Undefined GPIO offsets return an error
+U-INTC-01,intc,pending,True,PASS,1,,24,38,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,PENDING follows the request lines
+U-INTC-02,intc,enable,True,PASS,1,,32,50,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Only enabled requests reach the core
+U-INTC-03,intc,level,True,PASS,1,,3,10,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A request ends when the peripheral ends it
+U-INTC-04,intc,reserved,True,PASS,1,,7,17,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Unused enable bits read as zero and undefined offsets fail
+U-INTC-05,intc,identity,True,PASS,1,,10,20,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,ID and clock rate are fixed
+U-INTC-06,intc,scratch,True,PASS,1,,100,200,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,SCRATCH stores all 32 bits
+U-INTC-07,intc,result_register,True,PASS,1,,6,11,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,TEST is visible outside the SoC
+U-INTC-08,intc,info_undefined,True,PASS,1,,4,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Undefined system information offsets return an error
+U-RST-01,reset,assert_without_clock,True,PASS,1,,2,9,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reset asserts even while the clock is stopped
+U-RST-02,reset,release,True,PASS,1,,3,7,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reset is released after two clock edges
+U-RST-03,reset,release_phase,True,PASS,1,,100,302,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reset release is aligned to the clock for any input phase
+U-RST-04,reset,short_pulse,True,PASS,1,,3,8,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A pulse shorter than a clock cycle still causes a full reset
+U-RST-05,reset,sync_delay,True,PASS,1,,33,36,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The input synchronizer delays by exactly two edges
+U-RST-06,reset,sync_phase,True,PASS,1,,400,416,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Synchronized inputs change only at clock edges
+U-UART-01,uart,reset,True,PASS,1,,10,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reset values match the register map and the line idles high
+U-UART-02,uart,registers,True,PASS,1,,12,26,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"CTRL and BAUDDIV keep their valid bits, and small dividers are raised to 16"
+U-UART-03,uart,undefined,True,PASS,1,,4,14,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Undefined UART offsets return an error
+U-UART-04,uart,tx_timing,True,PASS,1,,11,3915,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Every bit edge at 115,200 baud is on its exact clock cycle"
+U-UART-05,uart,tx_values,True,PASS,1,,770,40964,0.06,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,All 256 byte values are transmitted correctly
+U-UART-06,uart,tx_back_to_back,True,PASS,1,,65,2609,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,16 queued bytes leave in order with no gaps
+U-UART-07,uart,tx_overflow,True,PASS,1,,73,2988,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Writing to a full FIFO sets a flag and keeps the queued bytes
+U-UART-08,uart,tx_disabled,True,PASS,1,,8,487,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A byte waits until the transmitter is enabled
+U-UART-09,uart,tx_status,True,PASS,1,,12,410,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Empty and idle flags follow the transmission
+U-UART-10,uart,rx_values,True,PASS,1,,514,41736,0.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,All 256 byte values are received correctly
+U-UART-11,uart,rx_fifo,True,PASS,1,,38,2622,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,16 received bytes are kept in order
+U-UART-12,uart,rx_empty,True,PASS,1,,8,177,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Reading an empty FIFO is distinguishable from a received zero
+U-UART-13,uart,rx_overrun,True,PASS,1,,38,2782,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A 17th byte sets a flag and keeps the older bytes
+U-UART-14,uart,rx_frame_error,True,PASS,1,,6,366,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A missing stop bit sets a flag and the next frame is received
+U-UART-15,uart,rx_break,True,PASS,1,,9,1812,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A long low line is reported once
+U-UART-16,uart,rx_glitch,True,PASS,1,,16,1356,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Low pulses shorter than half a bit are ignored
+U-UART-17,uart,rx_fast_sender,True,PASS,1,,19,34056,0.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A sender 2% too fast is received without errors
+U-UART-18,uart,rx_slow_sender,True,PASS,1,,19,35448,0.03,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A sender 2% too slow is received without errors
+U-UART-19,uart,rx_disabled,True,PASS,1,,6,334,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A disabled receiver ignores the line
+U-UART-20,uart,loopback,True,PASS,1,,9,404,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Internal loopback returns data without moving the pin
+U-UART-21,uart,rx_interrupt,True,PASS,1,,11,337,0.0,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The receive interrupt lasts while data is waiting
+U-UART-22,uart,tx_interrupt,True,PASS,1,,8,46,0.02,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The transmit interrupt lasts while the FIFO is empty
+U-UART-23,uart,flag_clear,True,PASS,1,,13,2941,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Error flags are cleared only by writing one to them
+U-UART-24,uart,full_duplex,True,PASS,3,,11137,32275,0.14,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Simultaneous random traffic in both directions is correct
+S-SOC-01,soc,run,True,PASS,1,,75,109379,0.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Startup code prepares data and stacks, also on a restart without reloading"
+S-SOC-02,soc,run,True,PASS,1,,579,1191992,1.54,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A march test finds no fault in all RAM behind the program
+S-SOC-03,soc,run,True,PASS,1,,136,115031,0.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Illegal accesses across the whole memory map raise the documented exceptions
+S-SOC-04,soc,run,True,PASS,1,,9,133762,0.12,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A stack overflow is caught and handled on the separate trap stack
+S-SOC-05,soc,run,True,PASS,1,,200,247453,0.37,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Interrupts at 200 different points never change a computation
+S-SOC-06,soc,run,True,PASS,1,,107,769039,1.07,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The periodic tick has no drift and delays have the right length
+S-SOC-07,soc,run,True,PASS,1,,16,108017,0.16,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"WFI sleeps until an interrupt, with and without a handler call"
+S-SOC-08,soc,run,True,PASS,1,,278,269431,0.33,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The polled UART driver passes all byte values and reports an overrun
+S-SOC-09,soc,run,True,PASS,1,,1258,790488,1.12,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"The buffered UART driver moves 1,000 bytes without loss"
+S-SOC-10,soc,run,True,PASS,1,,604,424112,0.47,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Overlapping timer, software and UART interrupts are all handled"
+S-SOC-11,soc,run,True,PASS,1,,100,129619,0.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Newly written code runs after FENCE.I
+S-SOC-12,soc,run,True,PASS,1,,11,101435,0.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Each instruction type takes its documented number of cycles
+S-SOC-13,soc,hello,True,PASS,1,,1,165071,0.18,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"The hello program prints its text at 115,200 baud"
+S-SOC-14,soc,echo,True,PASS,1,,302,51525080,48.17,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The echo program returns 300 bytes sent without a pause
+S-SOC-15,soc,selftest,True,PASS,1,,4,923472,0.97,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The built-in self-test passes and shows it on the LEDs
+S-SOC-16,soc,loader,True,PASS,1,,3,7243576,6.71,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The boot loader receives a program over the UART and starts it
+S-SOC-17,soc_slow_clock,monitor,True,PASS,1,,10,49839,0.06,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Monitor commands read, write and survive bad addresses"
+S-SOC-18,soc_slow_clock,buttons,True,PASS,1,,10,522726,0.77,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,A bouncing button is reported once per press and release
+S-SOC-19,soc_slow_clock,blink,True,PASS,1,,27,2305168,2.41,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The LED count advances every 125 ms
+S-SOC-20,soc_slow_clock,loader_errors,True,PASS,1,,11,1463345,1.74,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,The boot loader refuses bad frames and then accepts a good one
+S-SOC-21,soc_slow_clock,reset,True,PASS,1,,20,649816,0.75,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,Twenty resets at random times each restart the program
+S-SOC-22,soc_slow_clock,crash,True,PASS,1,,4,19976,0.08,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,An unexpected exception prints its cause and stops the program
+S-BRD-01,basys3_selftest,selftest,True,PASS,1,,2,1856465,1.65,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"The board wrapper starts the clock, releases reset and passes the self-test"
+S-BRD-02,basys3_monitor,pins,True,PASS,1,,11,1819893,1.6,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),c26de20027a9,True,"Every switch, button, LED and Pmod pin reaches its GPIO bit"

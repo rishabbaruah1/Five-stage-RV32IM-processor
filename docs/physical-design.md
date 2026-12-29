@@ -113,7 +113,8 @@ KLayout. The hardware archive uses `asic/rv32_core` and `asic/soc_top`.
 
 The default ORFS DRC deck disables FEOL. `asic/feol.sh` makes an isolated copy
 and runs a supplemental FEOL-only check on the CPU layout. It does not alter
-the default deck. The SoC has no supplemental FEOL result.
+the default deck. The supplemental CPU run had no verdict after 18 minutes.
+No FEOL pass is claimed for either layout. The SoC was checked with the default deck.
 
 These are educational block layouts. The flow excludes integrated memory
 macros, pad ring, ESD structures, packaging, scan insertion, multi-corner

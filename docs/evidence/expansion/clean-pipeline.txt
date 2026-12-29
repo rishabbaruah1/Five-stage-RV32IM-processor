@@ -1,0 +1,150 @@
+PASS         I-ISA-01           LUI behaves as specified when executed from memory
+PASS         I-ISA-02           AUIPC behaves as specified when executed from memory
+PASS         I-ISA-03           JAL behaves as specified when executed from memory
+PASS         I-ISA-04           JALR behaves as specified when executed from memory
+PASS         I-ISA-05           BEQ behaves as specified when executed from memory
+PASS         I-ISA-06           BNE behaves as specified when executed from memory
+PASS         I-ISA-07           BLT behaves as specified when executed from memory
+PASS         I-ISA-08           BGE behaves as specified when executed from memory
+PASS         I-ISA-09           BLTU behaves as specified when executed from memory
+PASS         I-ISA-10           BGEU behaves as specified when executed from memory
+PASS         I-ISA-11           LB behaves as specified when executed from memory
+PASS         I-ISA-12           LH behaves as specified when executed from memory
+PASS         I-ISA-13           LW behaves as specified when executed from memory
+PASS         I-ISA-14           LBU behaves as specified when executed from memory
+PASS         I-ISA-15           LHU behaves as specified when executed from memory
+PASS         I-ISA-16           SB behaves as specified when executed from memory
+PASS         I-ISA-17           SH behaves as specified when executed from memory
+PASS         I-ISA-18           SW behaves as specified when executed from memory
+PASS         I-ISA-19           ADDI behaves as specified when executed from memory
+PASS         I-ISA-20           SLTI behaves as specified when executed from memory
+PASS         I-ISA-21           SLTIU behaves as specified when executed from memory
+PASS         I-ISA-22           XORI behaves as specified when executed from memory
+PASS         I-ISA-23           ORI behaves as specified when executed from memory
+PASS         I-ISA-24           ANDI behaves as specified when executed from memory
+PASS         I-ISA-25           SLLI behaves as specified when executed from memory
+PASS         I-ISA-26           SRLI behaves as specified when executed from memory
+PASS         I-ISA-27           SRAI behaves as specified when executed from memory
+PASS         I-ISA-28           ADD behaves as specified when executed from memory
+PASS         I-ISA-29           SUB behaves as specified when executed from memory
+PASS         I-ISA-30           SLL behaves as specified when executed from memory
+PASS         I-ISA-31           SLT behaves as specified when executed from memory
+PASS         I-ISA-32           SLTU behaves as specified when executed from memory
+PASS         I-ISA-33           XOR behaves as specified when executed from memory
+PASS         I-ISA-34           SRL behaves as specified when executed from memory
+PASS         I-ISA-35           SRA behaves as specified when executed from memory
+PASS         I-ISA-36           OR behaves as specified when executed from memory
+PASS         I-ISA-37           AND behaves as specified when executed from memory
+PASS         I-ISA-38           FENCE behaves as specified when executed from memory
+PASS         I-TRAP-01          Illegal encodings trap and change nothing
+PASS         I-TRAP-02          Unknown and read-only CSR accesses trap
+PASS         I-TRAP-03          EBREAK traps with its own address
+PASS         I-TRAP-04          ECALL traps as a machine-mode call
+PASS         I-TRAP-05          Jumps to misaligned targets trap without writing the link register
+PASS         I-TRAP-06          A branch to a misaligned target traps only when taken
+PASS         I-TRAP-07          Misaligned loads trap and keep the destination register
+PASS         I-TRAP-08          Misaligned stores trap and leave memory unchanged
+PASS         I-TRAP-09          A load with a bus error traps and keeps the destination
+PASS         I-TRAP-10          A store with a bus error traps
+PASS         I-TRAP-11          A fetch without memory behind it traps at the target address
+PASS         I-TRAP-12          Trap entry and return save and restore the interrupt enable in a real program
+PASS         I-TRAP-13          An external interrupt is taken with the right cause and return address
+PASS         I-TRAP-14          A software interrupt is taken with the right cause and return address
+PASS         I-TRAP-15          A timer interrupt is taken with the right cause and return address
+PASS         I-TRAP-16          Simultaneous interrupts are taken in the specified order
+PASS         I-TRAP-17          No interrupt is taken while globally disabled
+PASS         I-TRAP-18          A disabled interrupt stays pending while another is taken
+PASS         I-TRAP-19          A bus read in progress completes exactly once before an interrupt
+PASS         I-TRAP-20          Interrupts at 119 different points never change a loop's result
+PASS         I-TRAP-21          WFI waits, then the handler returns after it
+PASS         I-TRAP-22          WFI wakes without a trap when interrupts are globally disabled
+PASS         I-TRAP-23          Interrupt latency is at most 8 cycles for all three interrupts (AC-13)
+PASS         I-TRAP-24          A pending interrupt is taken before the exception at the same instruction
+PASS         S-SOC-01           Startup code prepares data and stacks, also on a restart without reloading
+PASS         S-SOC-02           A march test finds no fault in all RAM behind the program
+PASS         S-SOC-03           Illegal accesses across the whole memory map raise the documented exceptions
+PASS         S-SOC-04           A stack overflow is caught and handled on the separate trap stack
+PASS         S-SOC-05           Interrupts at 200 different points never change a computation
+PASS         S-SOC-06           The periodic tick has no drift and delays have the right length
+PASS         S-SOC-07           WFI sleeps until an interrupt, with and without a handler call
+PASS         S-SOC-08           The polled UART driver passes all byte values and reports an overrun
+PASS         S-SOC-09           The buffered UART driver moves 1,000 bytes without loss
+PASS         S-SOC-10           Overlapping timer, software and UART interrupts are all handled
+PASS         S-SOC-11           Newly written code runs after FENCE.I
+PASS         S-SOC-13           The hello program prints its text at 115,200 baud
+PASS         S-SOC-14           The echo program returns 300 bytes sent without a pause
+PASS         S-SOC-15           The built-in self-test passes and shows it on the LEDs
+PASS         S-SOC-16           The boot loader receives a program over the UART and starts it
+PASS         S-SOC-17           Monitor commands read, write and survive bad addresses
+PASS         S-SOC-18           A bouncing button is reported once per press and release
+PASS         S-SOC-19           The LED count advances every 125 ms
+PASS         S-SOC-20           The boot loader refuses bad frames and then accepts a good one
+PASS         S-SOC-21           Twenty resets at random times each restart the program
+PASS         S-SOC-22           An unexpected exception prints its cause and stops the program
+PASS         S-BRD-01           The board wrapper starts the clock, releases reset and passes the self-test
+PASS         S-BRD-02           Every switch, button, LED and Pmod pin reaches its GPIO bit
+PASS         P-EX-01            Forward dependent loads, stores and CSR reads across cache conflicts and flushes
+PASS         P-EX-02            Check MISA and all M operations including signed overflow and zero divisors
+PASS         P-EX-03            Execute modified cached code after FENCE.I
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod), commit c26de20027a9
+88 of 88 tests passed, 0 failed
+Results: build/pipe/results.csv
+PASS         I-ISA-01           LUI behaves as specified when executed from memory
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod), commit c26de20027a9
+1 of 1 tests passed, 0 failed
+Results: build/pipe/results.csv
+PASS  I-add-00
+PASS  I-addi-00
+PASS  I-and-00
+PASS  I-andi-00
+PASS  I-auipc-00
+PASS  I-beq-00
+PASS  I-bge-00
+PASS  I-bgeu-00
+PASS  I-blt-00
+PASS  I-bltu-00
+PASS  I-bne-00
+PASS  I-fence-00
+PASS  I-jal-00
+PASS  I-jalr-00
+PASS  I-lb-00
+PASS  I-lbu-00
+PASS  I-lh-00
+PASS  I-lhu-00
+PASS  I-lui-00
+PASS  I-lw-00
+PASS  I-nop-00
+PASS  I-or-00
+PASS  I-ori-00
+PASS  I-sb-00
+PASS  I-sh-00
+PASS  I-sll-00
+PASS  I-slli-00
+PASS  I-slt-00
+PASS  I-slti-00
+PASS  I-sltiu-00
+PASS  I-sltu-00
+PASS  I-sra-00
+PASS  I-srai-00
+PASS  I-srl-00
+PASS  I-srli-00
+PASS  I-sub-00
+PASS  I-sw-00
+PASS  I-xor-00
+PASS  I-xori-00
+PASS  Zicsr-csrrc-00
+PASS  Zicsr-csrrci-00
+PASS  Zicsr-csrrs-00
+PASS  Zicsr-csrrsi-00
+PASS  Zicsr-csrrw-00
+PASS  Zicsr-csrrwi-00
+PASS  Zifencei-fence.i-00
+PASS  M-mul-00
+PASS  M-mulh-00
+PASS  M-mulhsu-00
+PASS  M-mulhu-00
+PASS  M-div-00
+PASS  M-divu-00
+PASS  M-rem-00
+PASS  M-remu-00
+Official architecture tests: 54 of 54 passed

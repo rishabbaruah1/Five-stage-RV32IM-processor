@@ -10,6 +10,13 @@ The original phase records use the following categories.
 | Tool-reported | Taken from a saved Vivado report | `vivado/` |
 | Physically measured | Observed on the board, with the method stated | `hardware/` |
 
+The [Linux clean checkout](expansion/clean-check.txt) ran `make check` from
+a clone of the Git bundle at `c26de20027a9`. All 225 tests passed with
+117,772 comparisons. Firmware checking examined 12,004 instructions across 21
+programs. The [same clone](expansion/clean-pipeline.txt) passed 88 five-stage
+cases and 54 official programs with `make pipe` and `make pipe-official`. The
+regression CSVs include the commit and clean-tree flag on every row.
+
 The [expansion results](expansion) include development runs from working trees.
 CSV commit and clean flags record their original state. Treat a dirty run as evidence
 from development, not exact reproduction from the listed commit alone. The
