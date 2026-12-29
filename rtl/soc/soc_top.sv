@@ -25,7 +25,11 @@ module soc_top #(
   logic [31:0] dmem_addr, dmem_wdata, dmem_rdata;
   logic        irq_external, irq_software, irq_timer, irq_uart, irq_gpio;
 
+`ifdef PIPE5
+  rv32_pipe #(.ICACHE(`IC), .DCACHE(`DC), .PREDICT(`BP), .RESET_PC(ROM_BASE)) u_core (
+`else
   rv32_core #(.RESET_PC(ROM_BASE)) u_core (
+`endif
       .clk_i(clk_i), .rst_i(rst_i),
       .imem_en_o(imem_en), .imem_addr_o(imem_addr), .imem_rdata_i(imem_rdata),
       .imem_err_i(imem_err),

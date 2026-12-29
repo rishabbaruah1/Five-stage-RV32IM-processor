@@ -57,7 +57,7 @@ def run_test(source, suite, tools):
     platform = json.loads((CONFIG / "sail.json").read_text())["platform"]
     compile_command = [
         tools["prefix"] + "gcc",
-        "-march=rv32i_zicsr_zifencei",
+        "-march=rv32im_zicsr_zifencei" if tools["pipe"] else "-march=rv32i_zicsr_zifencei",
         "-mabi=ilp32",
         "-mcmodel=medany",
         "-O0",
@@ -89,7 +89,7 @@ def run_test(source, suite, tools):
             [
                 tools["sail"],
                 "--config",
-                CONFIG / "sail.json",
+                OUT / "sail.json",
                 f"--test-signature={signature}",
                 "--signature-granularity",
                 "4",
@@ -123,6 +123,7 @@ def run_test(source, suite, tools):
 
 
 def main():
+    global OUT
     parser = argparse.ArgumentParser(description="Run the official RISC-V architecture tests.")
     parser.add_argument("--suite", type=Path, required=True, help="riscv-arch-test checkout")
     parser.add_argument(
@@ -132,16 +133,28 @@ def main():
         default=[],
         help="also run this test source; it is not part of the 46",
     )
+    parser.add_argument("--pipe", action="store_true")
     args = parser.parse_args()
+    if args.pipe:
+        OUT = ROOT / "build/official-pipe"
+    OUT.mkdir(parents=True, exist_ok=True)
+    config = json.loads((CONFIG / "sail.json").read_text())
+    config["extensions"]["M"]["supported"] = args.pipe
+    (OUT / "sail.json").write_text(json.dumps(config))
     tools = {
         "prefix": os.environ.get("RISCV_PREFIX", "riscv-none-elf-"),
         "sail": os.environ.get("SAIL", "sail_riscv_sim"),
-        "simulator": ROOT / "build/official/core/sim",
+        "simulator": ROOT / ("build/pipe/core/sim" if args.pipe else "build/official/core/sim"),
+        "pipe": args.pipe,
     }
 
     names = [
         line for line in TEST_LIST.read_text().splitlines() if line and not line.startswith("#")
     ]
+    if args.pipe:
+        names += [
+            f"tests/rv32i/M/M-{op}-00.S" for op in "mul mulh mulhsu mulhu div divu rem remu".split()
+        ]
     sources = [args.suite / name for name in names] + args.extra
     missing = [source for source in sources if not source.exists()]
     if missing or not tools["simulator"].exists():

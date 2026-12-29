@@ -38,7 +38,11 @@ module core_tb;
     forever #(CLK_PERIOD / 2) clk = ~clk;
   end
 
+`ifdef PIPE5
+  rv32_pipe #(.ICACHE(`IC), .DCACHE(`DC), .PREDICT(`BP), .RESET_PC(RAM_BASE)) dut (
+`else
   rv32_core #(.RESET_PC(RAM_BASE)) dut (
+`endif
       .clk_i(clk), .rst_i(rst), .imem_en_o(imem_en), .imem_addr_o(imem_addr),
       .imem_rdata_i(imem_rdata), .imem_err_i(imem_err), .dmem_req_o(dmem_req),
       .dmem_we_o(dmem_we), .dmem_be_o(dmem_be),
@@ -95,6 +99,7 @@ module core_tb;
       if (irq_delay == 1) irq_lines <= irq_lines | irq_delayed_lines;
     end
     if (rst) begin
+      recording <= 0;
       waits_left <= 0;
       read_count <= 0;
       irq_delay  <= 0;
@@ -112,6 +117,11 @@ module core_tb;
           for (int i = 0; i < 4; i++) begin
             if (dmem_we && dmem_be[i]) ram[index(dmem_addr)][8*i+:8] <= dmem_wdata[8*i+:8];
           end
+        end else if (dmem_we && dmem_addr == 32'hF000_001C) begin
+          recording <= dmem_wdata[0];
+          if (recording && !dmem_wdata[0])
+            $display("PERF %0d %0d %0d %0d %0d %0d %0d %0d", cycles, retired,
+                     fetches, i_hits, reads, d_hits, branches, correct);
         end else if (dmem_we && dmem_addr == REG_CHECK) begin
           count_check();
         end else if (dmem_we && dmem_addr == REG_EXIT) begin
@@ -138,6 +148,56 @@ module core_tb;
       end
     end
   end
+
+  // Bracket measurements with writes to a testbench-only register.
+  logic recording;
+  longint unsigned cycles, retired, fetches, i_hits, reads, d_hits, branches, correct;
+  always_ff @(posedge clk) begin
+    if (rst || !recording) begin
+      cycles <= 0;
+      retired <= 0;
+      fetches <= 0;
+      i_hits <= 0;
+      reads <= 0;
+      d_hits <= 0;
+      branches <= 0;
+      correct <= 0;
+    end else begin
+      cycles <= cycles + 1;
+      if (dut.retire) retired <= retired + 1;
+`ifdef PIPE5
+      if (dut.issue) begin
+        fetches <= fetches + 1;
+        if (!imem_en) i_hits <= i_hits + 1;
+      end
+      if (dut.retire && dut.dec.load && dut.ram) begin
+        reads <= reads + 1;
+        if (dut.cached) d_hits <= d_hits + 1;
+      end
+      if (dut.retire && dut.dec.branch) begin
+        branches <= branches + 1;
+        if (dut.mem_prediction == dut.mem_taken) correct <= correct + 1;
+      end
+`endif
+    end
+  end
+
+  // One architectural event per retiring instruction, before the WB edge.
+  always @(posedge clk) begin
+    if (!rst && dut.retire && $test$plusargs("trace"))
+      $display("RET %08x %08x %0d %08x",
+`ifdef PIPE5
+               dut.mem_pc,
+`else
+               dut.ex_pc,
+`endif
+               dut.instr, dut.rd_we ? dut.instr[11:7] : 5'd0,
+               dut.rd_we && dut.instr[11:7] != 0 ? dut.rd_data : 32'd0);
+  end
+  assert property (@(posedge clk) disable iff (rst)
+      dmem_req && !dmem_ready |=> dmem_req &&
+      $stable({dmem_addr, dmem_we, dmem_be, dmem_wdata}));
+  assert property (@(posedge clk) disable iff (rst) dut.trap |-> !dut.rd_we);
 
   string image;
   initial begin

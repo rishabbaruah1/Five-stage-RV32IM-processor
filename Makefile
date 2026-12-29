@@ -273,3 +273,26 @@ formal:
 	sv2v -DRISCV_FORMAL_XLEN=32 -DRISCV_FORMAL_ILEN=32 rtl/common/rv32_pkg.sv \
 	  rtl/core/alu.sv rtl/core/decoder.sv formal/spec/*.v formal/alu_miter.sv > build/formal/miter.v
 	yosys -l build/formal/proof.log -p 'read_verilog -sv build/formal/miter.v; prep -top alu_miter -flatten; sat -verify -prove ok 1 -show-inputs'
+
+.PHONY: pipe pipe-official compare-sims differential bench asic
+pipe: programs
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe $(if $(TEST),--test $(TEST))
+
+pipe-official: programs
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test I-ISA-01
+	SAIL="$(SAIL)" RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/run_official.py --pipe --suite "$(ACT_DIR)"
+
+compare-sims: programs
+	$(RUN_TESTS) --test I-ISA-01 --build-dir build/ref
+	@for mode in plain ic cache pipe; do \
+	  RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py $$mode --test I-ISA-01 || exit 1; \
+	done
+
+differential: compare-sims
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/differential.py
+
+bench: compare-sims
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) benchmarks/run.py
+
+asic:
+	asic/run.sh

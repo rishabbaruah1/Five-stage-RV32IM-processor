@@ -2,7 +2,7 @@
 //
 // Reads are combinational. Writes, traps and MRET take effect at the clock edge
 // that ends the instruction, so the next instruction sees the new state.
-module csr (
+module csr #(parameter bit HAS_M = 0) (
     input  logic              clk_i,
     input  logic              rst_i,
     // CSR instruction. illegal_o depends only on op_i, addr_i and write_i;
@@ -40,7 +40,7 @@ module csr (
   localparam int unsigned MPIE_BIT = 7;
   localparam logic [31:0] MSTATUS_MPP_M = 32'h0000_1800;  // previous mode is always machine
 
-  localparam logic [31:0] MISA_RV32I = 32'h4000_0100;
+  localparam logic [31:0] MISA_RV32I = HAS_M ? 32'h4000_1100 : 32'h4000_0100;
   localparam logic [31:0] IRQ_MASK = (32'd1 << IRQ_SOFTWARE) | (32'd1 << IRQ_TIMER) |
                                      (32'd1 << IRQ_EXTERNAL);
 
