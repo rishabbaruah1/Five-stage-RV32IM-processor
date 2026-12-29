@@ -6,6 +6,9 @@
 // Case "run" is for programs from fw/tests. They check themselves and report
 // through the TEST register. In the other cases the testbench plays the role of
 // the outside world and checks what it sees on the pins.
+//
+// With NETLIST defined, the design is the output of synthesis (scripts/gate_sim.py).
+// Internal signals then have flat names, and only registers are sure to exist.
 module soc_tb #(
     parameter logic [31:0] CLK_HZ = 32'd50_000_000
 );
@@ -31,7 +34,11 @@ module soc_tb #(
     forever #(CLK_PERIOD / 2) clk = ~clk;
   end
 
-  soc_top #(.CLK_HZ(CLK_HZ), .ROM_INIT("build/fw/boot/boot.hex")) dut (
+  soc_top
+`ifndef NETLIST
+      #(.CLK_HZ(CLK_HZ), .ROM_INIT("build/fw/boot/boot.hex"))
+`endif
+  dut (
       .clk_i(clk), .rst_i(rst), .uart_rxd_i(rxd), .uart_txd_o(txd), .gpio_i(pins),
       .gpio_o(gpio_out), .gpio_oe_o(gpio_oe), .test_o(test_result)
   );
@@ -41,6 +48,7 @@ module soc_tb #(
 
   // ---- Bus rules, checked while all programs run -----------------------------------
 
+`ifndef NETLIST
   assert property (@(posedge clk) disable iff (rst) dut.dmem_req && !dut.dmem_ready |=>
                    dut.dmem_req && $stable({dut.dmem_we, dut.dmem_be, dut.dmem_addr}) &&
                    (!dut.dmem_we || $stable(dut.dmem_wdata)))
@@ -50,6 +58,7 @@ module soc_tb #(
   assert property (@(posedge clk) disable iff (rst) (dut.psel != 0) && !dut.penable |=>
                    $stable({dut.psel, dut.pwrite, dut.paddr, dut.pwdata}) && dut.penable)
       else report_error("an APB transfer has no access phase");
+`endif
 
   // ---- Serial line -----------------------------------------------------------
 
@@ -109,7 +118,11 @@ module soc_tb #(
     if (test_result != TEST_PASSED) begin
       report_error($sformatf("check in line %0d failed", test_result >> 1));
     end
+`ifdef NETLIST
+    repeat (dut.\u_sysinfo.scratch ) count_check();
+`else
     repeat (dut.u_sysinfo.scratch) count_check();
+`endif
   endtask
 
   // ---- Applications ------------------------------------------------------------
@@ -339,8 +352,13 @@ module soc_tb #(
       "reset":         test_reset();
       default:         $fatal(1, "unknown +case=%s", case_name);
     endcase
+`ifdef NETLIST
+    $display("\nRan %0d instructions in %0d cycles", dut.\u_core.u_csr.minstret ,
+             dut.\u_core.u_csr.mcycle );
+`else
     $display("\nRan %0d instructions in %0d cycles", dut.u_core.u_csr.minstret,
              dut.u_core.u_csr.mcycle);
+`endif
     finish_test(32'($time / CLK_PERIOD));
   end
 

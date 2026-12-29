@@ -27,6 +27,7 @@ help:
 	@echo "  make wave         save waveforms for one test or suite, with TEST=<id>"
 	@echo "  make coverage     run the regression and report line coverage of rtl/"
 	@echo "  make official     run the 46 official RISC-V tests"
+	@echo "  make gate-sim     run the system tests on the synthesized netlist"
 	@echo "  make inject-bugs  check that the regression catches 10 deliberate RTL bugs"
 	@echo "  make style        check formatting, scripts and links (needs requirements-dev.txt)"
 	@echo "  make selftest     check that the test tools detect deliberate faults"
@@ -147,6 +148,11 @@ media-trace: build/programs/demo/pipeline.hex
 	@$(RUN_TESTS) --test I-ISA-01 --wave --build-dir build/wave > /dev/null
 	@build/wave/core/sim +id=demo +image=$< +wave=build/media/pipeline.vcd | grep TB_RESULT
 	@$(RISCV_PREFIX)objdump -d build/programs/demo/pipeline.elf > build/media/pipeline.dis
+
+# The system tests on the netlist from Yosys. Needs scripts/install_open_fpga.sh once.
+.PHONY: gate-sim
+gate-sim: programs
+	@VERILATOR="$(VERILATOR)" $(PYTHON) scripts/gate_sim.py $(if $(TEST),--test $(TEST))
 
 .PHONY: selftest
 selftest:

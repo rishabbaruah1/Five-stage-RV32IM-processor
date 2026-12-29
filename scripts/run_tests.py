@@ -91,6 +91,7 @@ def verilator_args(name, bench, build_dir, args):
         bench["top"],
     ]
     flags += [f"-G{key}={value}" for key, value in bench.get("params", {}).items()]
+    flags += bench.get("flags", [])
     if args.lint_only:
         flags.append("--lint-only")
     else:
