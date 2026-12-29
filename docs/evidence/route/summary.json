@@ -1,0 +1,45 @@
+{
+ "target_mhz": 50.0,
+ "seeds": [
+  {
+   "seed": 1,
+   "fmax_mhz": 53.23,
+   "hold_clean": true,
+   "luts": 2582,
+   "flip_flops": 966,
+   "block_ram_tiles": 17.0
+  },
+  {
+   "seed": 2,
+   "fmax_mhz": 55.01,
+   "hold_clean": true,
+   "luts": 2538,
+   "flip_flops": 966,
+   "block_ram_tiles": 17.0
+  },
+  {
+   "seed": 3,
+   "fmax_mhz": 51.25,
+   "hold_clean": true,
+   "luts": 2547,
+   "flip_flops": 966,
+   "block_ram_tiles": 17.0
+  },
+  {
+   "seed": 4,
+   "fmax_mhz": 54.94,
+   "hold_clean": true,
+   "luts": 2544,
+   "flip_flops": 966,
+   "block_ram_tiles": 17.0
+  },
+  {
+   "seed": 5,
+   "fmax_mhz": 55.18,
+   "hold_clean": true,
+   "luts": 2575,
+   "flip_flops": 966,
+   "block_ram_tiles": 17.0
+  }
+ ]
+}
