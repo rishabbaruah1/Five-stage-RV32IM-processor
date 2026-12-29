@@ -31,7 +31,19 @@ no_stray_whitespace() {
   ! git grep -nIE '[[:blank:]]+$' -- . ':!*.csv' ':!docs/evidence'
 }
 
+# shellcheck disable=SC2317  # called through check
+executable_scripts() {
+  # A file is executable exactly if it starts with #!.
+  local mode file want bad=0
+  while read -r mode _ _ file; do
+    if [ "$(head -c 2 "$file" | tr -d '\0')" = '#!' ]; then want=100755; else want=100644; fi
+    if [ "$mode" != "$want" ]; then echo "$file: mode $mode, expected $want"; bad=1; fi
+  done < <(git ls-files --stage)
+  return "$bad"
+}
+
 check "whitespace"            no_stray_whitespace
+check "executable bits"       executable_scripts
 check "Python, ruff check"    ruff check scripts
 check "Python, ruff format"   ruff format --check scripts
 # shellcheck disable=SC2046
