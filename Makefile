@@ -296,3 +296,33 @@ bench: compare-sims
 
 asic:
 	asic/run.sh
+
+.PHONY: route-pipe
+route-pipe: fpga-images
+	PIPE5=1 fpga/basys3/route.sh $(SEEDS)
+	$(PYTHON) scripts/check_route.py --dir build/route-pipe
+
+.PHONY: rtos pipe-coverage
+rtos: programs
+	RISCV_PREFIX="$(RISCV_PREFIX)" fw/rtos/build.sh
+	$(RUN_TESTS) --test S-SOC-01
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test S-SOC-01
+	$(PYTHON) scripts/rtos.py
+
+pipe-coverage: programs
+	@rm -rf build/pipe-coverage
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --coverage --test I-ISA --test I-TRAP --test P-EX
+	VERILATOR_COVERAGE="$(VERILATOR)_coverage" $(PYTHON) scripts/coverage.py --data-dir build/pipe-coverage --scope rtl/pipe --minimum 90
+
+.PHONY: route-pipe25
+route-pipe25: fpga-images
+	PIPE5=1 PIPE25=1 fpga/basys3/route.sh $(SEEDS)
+	$(PYTHON) scripts/check_route.py --dir build/route-pipe25 --target 25
+
+.PHONY: pipe-mutations bench-long
+pipe-mutations: programs
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test P-EX
+	$(PYTHON) scripts/pipe_mutations.py
+
+bench-long: compare-sims
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) benchmarks/run.py --long

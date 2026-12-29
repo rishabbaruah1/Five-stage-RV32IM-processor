@@ -6,14 +6,49 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def assemble(source, name):
+    prefix = os.getenv("RISCV_PREFIX", "riscv-none-elf-")
+    elf, binary, image = [out / (name + suffix) for suffix in (".elf", ".bin", ".hex")]
+    subprocess.run(
+        [
+            prefix + "gcc",
+            "-march=rv32im_zicsr_zifencei",
+            "-mabi=ilp32",
+            "-nostdlib",
+            "-Itb/core",
+            "-Ttb/core/test.ld",
+            source,
+            "-o",
+            elf,
+        ],
+        check=True,
+    )
+    subprocess.run([prefix + "objcopy", "-O", "binary", elf, binary], check=True)
+    subprocess.run([sys.executable, "scripts/bin2hex.py", binary, image], check=True)
+
+
 mode = sys.argv[1]
 ic, dc, bp = {"plain": (0, 0, 0), "ic": (1, 0, 0), "cache": (1, 1, 0), "pipe": (1, 1, 1)}[mode]
-out = Path("build") / mode
+out = Path("build") / (
+    mode
+    + (
+        "-coverage"
+        if "--coverage" in sys.argv
+        else "-wave"
+        if "--wave" in sys.argv
+        else "-25"
+        if os.getenv("PIPE25") == "1"
+        else ""
+    )
+)
 out.mkdir(parents=True, exist_ok=True)
 manifest = json.loads(Path("tb/tests.json").read_text())
 for spec in manifest["benches"].values():
     spec["sources"] += Path("rtl/pipe.f").read_text().split()
     spec["flags"] = ["-DPIPE5", f"-DIC={ic}", f"-DDC={dc}", f"-DBP={bp}", "-Wno-UNUSEDSIGNAL"]
+    if os.getenv("PIPE25") == "1":
+        spec["flags"].append("-DPIPE25")
 tests = []
 for t in manifest["tests"]:
     if t["bench"] not in ("core", "soc", "soc_slow_clock", "basys3_monitor", "basys3_selftest"):
@@ -27,34 +62,38 @@ for t in manifest["tests"]:
             .replace("0x02B50533", "0x04B50533")
         )
         (out / "reserved.S").write_text(src)
-        prefix = os.getenv("RISCV_PREFIX", "riscv-none-elf-")
-        subprocess.run(
-            [
-                prefix + "gcc",
-                "-march=rv32im_zicsr_zifencei",
-                "-mabi=ilp32",
-                "-nostdlib",
-                "-Itb/core",
-                "-Ttb/core/test.ld",
-                out / "reserved.S",
-                "-o",
-                out / "reserved.elf",
-            ],
-            check=True,
-        )
-        subprocess.run(
-            [prefix + "objcopy", "-O", "binary", out / "reserved.elf", out / "reserved.bin"],
-            check=True,
-        )
-        subprocess.run(
-            [sys.executable, "scripts/bin2hex.py", out / "reserved.bin", out / "reserved.hex"],
-            check=True,
-        )
+        assemble(out / "reserved.S", "reserved")
         t["plusargs"] = [
             f"image={out}/reserved.hex" if a.startswith("image=") else a for a in t["plusargs"]
         ]
     t["counted"] = False
     tests.append(t)
+for i, (name, purpose) in enumerate(
+    [
+        (
+            "dependencies",
+            "Forward dependent loads, stores and CSR reads across cache conflicts and flushes",
+        ),
+        (
+            "arithmetic",
+            "Check MISA and all M operations including signed overflow and zero divisors",
+        ),
+        ("fence", "Execute modified cached code after FENCE.I"),
+    ],
+    1,
+):
+    assemble(Path("tb/pipe") / (name + ".S"), name)
+    tests.append(
+        {
+            "id": f"P-EX-{i:02d}",
+            "bench": "core",
+            "case": name,
+            "purpose": purpose,
+            "counted": False,
+            "seeds": [1, 7, 19],
+            "plusargs": [f"image={out}/{name}.hex", "waits=5"],
+        }
+    )
 manifest["tests"] = tests
 (out / "tests.json").write_text(json.dumps(manifest))
 sys.exit(

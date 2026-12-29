@@ -69,3 +69,28 @@ jobs:
         with:
           name: results-mac
           path: build/sim/results.csv
+
+  pipeline:
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/setup-tools
+      - run: make pipe
+      - run: cp build/pipe/results.csv build/pipe-regression.csv
+      - run: scripts/install_official.sh
+      - run: make pipe-official
+      - run: make pipe-coverage
+      - run: make rtos
+      - run: make bench
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: pipeline
+          path: |
+            build/pipe-regression.csv
+            build/official-pipe/results.csv
+            build/pipe-coverage/merged.info
+            build/rtos/*.txt
+            build/bench/runs.csv

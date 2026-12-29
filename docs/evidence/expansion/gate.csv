@@ -1,0 +1,2 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+G-SOC-15,soc,selftest,False,PASS,1,,4,923472,8.21,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),de1d91feadf4,False,The built-in self-test passes and shows it on the LEDs

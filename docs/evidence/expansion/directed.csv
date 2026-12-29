@@ -1,0 +1,4 @@
+id,bench,case,counted,status,seeds,failed_seed,checks,cycles,seconds,detail,verilator,git_commit,git_clean,purpose
+P-EX-01,core,dependencies,False,PASS,3,,18,302,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),de1d91feadf4,False,"Forward dependent loads, stores and CSR reads across cache conflicts and flushes"
+P-EX-02,core,arithmetic,False,PASS,3,,42,1331,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),de1d91feadf4,False,Check MISA and all M operations including signed overflow and zero divisors
+P-EX-03,core,fence,False,PASS,3,,6,134,0.01,,Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod),de1d91feadf4,False,Execute modified cached code after FENCE.I

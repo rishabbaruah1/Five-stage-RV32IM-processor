@@ -1,0 +1,7 @@
+Longest interrupt latency: 3 cycles
+
+TB_RESULT id=I-TRAP-23 verdict=PASS checks=116 errors=0 cycles=2870
+- tb/lib/tb_pkg.sv:61: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 57us; walltime 0.003 s; speed 19.020 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 4 MB

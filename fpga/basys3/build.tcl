@@ -13,8 +13,16 @@ set sources [split [string trim [read [set f [open [file join $root rtl/soc.f]]]
 close $f
 
 cd $out
+set defines {}
+if {[info exists ::env(PIPE5)] && $::env(PIPE5) eq "1"} {
+    set f [open [file join $root rtl/pipe.f]]
+    set extra [split [string trim [read $f]] "\n"]
+    close $f
+    set sources [concat [lrange $sources 0 1] $extra [lrange $sources 2 end]]
+    set defines [list -define {PIPE5 IC=1 DC=1 BP=1}]
+}
 foreach source $sources {
-    read_verilog -sv [file join $root $source]
+    read_verilog -sv {*}$defines [file join $root $source]
 }
 read_verilog -sv [file join $root fpga/basys3/basys3_top.sv]
 read_mem [list [file join $out boot.mem] [file join $out program.mem]]

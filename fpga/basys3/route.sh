@@ -15,18 +15,28 @@ tools=${OPEN_FPGA:-$HOME/tools/open-fpga}
 part=xc7a35tcpg236-1
 seeds=("${@:-1}")
 work=build/route
+extra=()
+if [ "${PIPE5:-0}" = 1 ]; then
+  work=build/route-pipe
+  extra=(-DPIPE5 -DIC=1 -DDC=1 -DBP=1)
+  if [ "${PIPE25:-0}" = 1 ]; then
+    work=build/route-pipe25
+    extra+=(-DPIPE25)
+  fi
+  while read -r source; do extra+=("$source"); done < rtl/pipe.f
+fi
 
 if [ ! -e "$tools/complete" ]; then
   echo "Tools not found in $tools. Run: scripts/install_open_fpga.sh" >&2
   exit 2
 fi
 mkdir -p "$work"
-rm -f "$work"/*
+rm -f "${work:?}"/*
 cp build/fpga/boot.mem build/fpga/program.mem "$work"
 
 # sv2v, because Yosys reads only part of SystemVerilog
 # shellcheck disable=SC2046
-"$tools/bin/sv2v" --top=basys3_top $(cat rtl/soc.f) fpga/basys3/basys3_top.sv > "$work/soc.v"
+"$tools/bin/sv2v" --top=basys3_top $(cat rtl/soc.f) "${extra[@]}" fpga/basys3/basys3_top.sv > "$work/soc.v"
 
 echo "Synthesis"
 (cd "$work" && "$tools/bin/yosys" -q -l yosys.log -p '

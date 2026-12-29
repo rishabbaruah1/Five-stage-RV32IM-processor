@@ -27,3 +27,8 @@ See [COPYING](formal/spec/COPYING) for the ISC permission notice.
 `benchmarks/coremark` with its original source headers, digest list and
 [license and trademark terms](benchmarks/coremark/LICENSE.md). The RV32 port and
 simulation instrumentation are local. Short characterization runs do not produce valid scores.
+
+`make rtos` fetches [FreeRTOS-Kernel V11.2.0](https://github.com/FreeRTOS/FreeRTOS-Kernel/tree/V11.2.0)
+and verifies its SHA-256 before extraction. The upstream GCC RISC-V port, kernel and heap_4
+allocator are used under the [MIT license](https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/V11.2.0/LICENSE.md).
+The board configuration and two tasks are in `fw/rtos`.

@@ -36,10 +36,10 @@ def read_seed(report_path):
     }
 
 
-def failures(result):
+def failures(result, target=TARGET_MHZ):
     """Return the reasons why one seed misses the targets."""
     checks = {
-        f"slower than {TARGET_MHZ:g} MHz": result["fmax_mhz"] < TARGET_MHZ,
+        f"slower than {target:g} MHz": result["fmax_mhz"] < target,
         "hold time violated": not result["hold_clean"],
         "too many LUTs": result["luts"] > MAX_LUTS,
         "too many flip-flops": result["flip_flops"] > MAX_FLIP_FLOPS,
@@ -51,6 +51,7 @@ def failures(result):
 def main():
     parser = argparse.ArgumentParser(description="Check the open-source place and route.")
     parser.add_argument("--dir", type=Path, default=ROOT / "build/route")
+    parser.add_argument("--target", type=int, choices=(25, 50), default=50)
     args = parser.parse_args()
 
     results = sorted(map(read_seed, args.dir.glob("seed*.json")), key=lambda r: r["seed"])
@@ -59,7 +60,7 @@ def main():
         return 2
     failed = False
     for result in results:
-        reasons = failures(result)
+        reasons = failures(result, args.target)
         failed |= bool(reasons)
         print(
             f"{'FAIL' if reasons else 'PASS'}  seed {result['seed']}: "
@@ -68,7 +69,7 @@ def main():
             + "".join(f"\n      {reason}" for reason in reasons)
         )
     (args.dir / "summary.json").write_text(
-        json.dumps({"target_mhz": TARGET_MHZ, "seeds": results}, indent=1) + "\n"
+        json.dumps({"target_mhz": args.target, "seeds": results}, indent=1) + "\n"
     )
     return 1 if failed else 0
 

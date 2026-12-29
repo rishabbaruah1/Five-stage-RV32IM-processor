@@ -18,14 +18,21 @@ module basys3_top #(
     output logic        uart_txd_o
 );
 
-  // ---- Clock: 100 MHz x 10 / 20 = 50 MHz ---------------------------------------
+  // ---- Clock: 100 MHz to 50 or 25 MHz ---------------------------------------
 
+`ifdef PIPE25
+  localparam logic [31:0] SYS_HZ = 32'd25_000_000;
+  localparam real DIVIDER = 40.0;
+`else
+  localparam logic [31:0] SYS_HZ = 32'd50_000_000;
+  localparam real DIVIDER = 20.0;
+`endif
   logic clk_unbuffered, clk_feedback, clk, locked;
 
   MMCME2_BASE #(
       .CLKIN1_PERIOD(10.0),
       .CLKFBOUT_MULT_F(10.0),
-      .CLKOUT0_DIVIDE_F(20.0)
+      .CLKOUT0_DIVIDE_F(DIVIDER)
   ) u_mmcm (
       .CLKIN1(clk_100mhz_i),
       .CLKFBIN(clk_feedback),
@@ -61,7 +68,7 @@ module basys3_top #(
   logic        unused;
   assign unused = &{1'b0, gpio_out[19:8], gpio_oe[19:8], test_result};
 
-  soc_top #(.CLK_HZ(32'd50_000_000), .ROM_INIT(ROM_INIT), .RAM_INIT(RAM_INIT)) u_soc (
+  soc_top #(.CLK_HZ(SYS_HZ), .ROM_INIT(ROM_INIT), .RAM_INIT(RAM_INIT)) u_soc (
       .clk_i(clk), .rst_i(rst), .uart_rxd_i(uart_rxd_i), .uart_txd_o(uart_txd_o),
       .gpio_i(gpio_in), .gpio_o(gpio_out), .gpio_oe_o(gpio_oe), .test_o(test_result)
   );

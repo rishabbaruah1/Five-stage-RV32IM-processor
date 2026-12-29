@@ -1,0 +1,15 @@
+Self-test
+pass memory
+pass registers
+pass uart loopback
+pass timer
+pass exceptions
+Self-test passed
+
+Ran 564210 instructions in 923421 cycles
+
+TB_RESULT id=S-SOC-15 verdict=PASS checks=4 errors=0 cycles=923423
+- tb/lib/tb_pkg.sv:61: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 18ms; walltime 3.495 s; speed 5.284 ms/s
+- Verilator: cpu 1.563 s on 1 threads; allocated 2 MB

@@ -1,0 +1,4 @@
+rtl/pipe/muldiv.sv: 26 of 26 lines
+rtl/pipe/rv32_pipe.sv: 76 of 76 lines
+rtl/pipe/word_cache.sv: 6 of 6 lines
+Line coverage of rtl/pipe: 108 of 108 = 100.0%

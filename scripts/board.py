@@ -226,6 +226,8 @@ def command_test(port, args):
     failures, runs = 0, []
     for number in range(1, args.repeat + 1):
         for name, test in SYSTEM_TESTS:
+            if name == "cycles" and getattr(args, "pipeline", False):
+                continue  # this image checks the exact baseline cycle table
             if args.only and name not in args.only:
                 continue
             try:
@@ -243,7 +245,11 @@ def command_test(port, args):
             if result != "PASS" and sys.stdin.isatty():
                 input("Press the reset button, then Enter. ")
     print(f"{len(runs) - failures} of {len(runs)} passed")
-    return failures == 0, {"repeat": args.repeat, "results": runs}
+    return bool(runs) and failures == 0, {
+        "repeat": args.repeat,
+        "pipeline": getattr(args, "pipeline", False),
+        "results": runs,
+    }
 
 
 # ---- Clock measurement (AC-9) ----------------------------------------------------
@@ -448,6 +454,7 @@ def main():
     sub.add_argument("--listen", type=float, default=2.0, metavar="SECONDS")
     sub = commands.add_parser("test")
     sub.set_defaults(run=command_test)
+    sub.add_argument("--pipeline", action="store_true", help="omit baseline cycle assertions")
     sub.add_argument("--repeat", type=int, default=1)
     sub.add_argument("--only", nargs="+", metavar="NAME")
     sub.add_argument(

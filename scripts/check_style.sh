@@ -25,13 +25,13 @@ check() { # name, command...
 # The file list comes from Git, so generated files are never checked.
 list() { git ls-files -- "$@"; }
 
-# shellcheck disable=SC2317  # called through check
+# shellcheck disable=SC2317,SC2329  # called through check
 no_stray_whitespace() {
   # Prints matches and fails if there are any.
   ! git grep -nIE '[[:blank:]]+$' -- . ':!*.csv' ':!docs/evidence'
 }
 
-# shellcheck disable=SC2317  # called through check
+# shellcheck disable=SC2317,SC2329  # called through check
 executable_scripts() {
   # A file is executable exactly if it starts with #!.
   local mode file want bad=0
