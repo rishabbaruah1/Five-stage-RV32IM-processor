@@ -339,3 +339,27 @@ asic-soc: asic-sim
 asic-core: asic
 	asic/resize.sh
 	$(PYTHON) asic/check.py build/resized rv32_core
+
+.PHONY: storage-proof
+storage-proof:
+	@mkdir -p build/formal
+	sv2v rtl/common/rv32_pkg.sv rtl/core/regfile.sv rtl/pipe/word_cache.sv \
+	  formal/storage_miter.sv > build/formal/storage.v
+	yosys -l build/formal/storage.log -p 'read_verilog -sv build/formal/storage.v; prep -top storage_miter -flatten; memory_map; opt; sat -seq 2 -prove-skip 1 -verify -prove ok 1 -show-inputs'
+
+.PHONY: route-bypass bench-bypass
+route-bypass: fpga-images
+	PIPE5=1 RELAX_BYPASS=1 fpga/basys3/route.sh $(SEEDS)
+	$(PYTHON) scripts/check_route.py --dir build/route-pipe-relaxed
+
+bench-bypass: programs
+	RELAX_BYPASS=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test I-ISA-01
+	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) benchmarks/run.py --bypass
+
+.PHONY: route-bypass40 wrapper40
+wrapper40: programs
+	PIPE40=1 RELAX_BYPASS=1 RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/pipe.py pipe --test S-BRD
+
+route-bypass40: fpga-images
+	PIPE5=1 PIPE40=1 RELAX_BYPASS=1 fpga/basys3/route.sh $(SEEDS)
+	$(PYTHON) scripts/check_route.py --dir build/route-pipe40-relaxed --target 40

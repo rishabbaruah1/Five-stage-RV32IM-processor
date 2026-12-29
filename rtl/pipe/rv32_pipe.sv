@@ -58,7 +58,18 @@ module rv32_pipe #(
 
   logic [31:0] read_a, read_b, saved_a, saved_b, a, b, wb_data, rd_data;
   logic [4:0] wb_rd;
+  logic [31:0] mem_result;
   logic wb_we, rd_we, retire;
+  logic late_dependency;
+`ifdef RELAX_BYPASS
+  // FPGA experiment. Let a dependent EX wait for the registered WB value.
+  // The field comparisons conservatively include immediate bits.
+  assign late_dependency = mem_valid && ex_valid && (dec.load || dec.csr_op != CSR_NONE)
+      && instr[11:7] != 0 && (ex_instr[19:15] == instr[11:7] ||
+                             ex_instr[24:20] == instr[11:7]);
+`else
+  assign late_dependency = 0;
+`endif
   regfile u_regfile (
       .clk_i(clk_i), .rs1_addr_i(id_instr[19:15]), .rs2_addr_i(id_instr[24:20]),
       .rs1_data_o(read_a), .rs2_data_o(read_b), .we_i(wb_we && !rst_i),
@@ -68,7 +79,11 @@ module rv32_pipe #(
     return wb_we && rs != 0 && rs == wb_rd ? wb_data : raw;
   endfunction
   function automatic logic [31:0] forward(input logic [4:0] rs, input logic [31:0] raw);
+`ifdef RELAX_BYPASS
+    if (mem_valid && dec.rd_we && rs != 0 && rs == instr[11:7]) return mem_result;
+`else
     if (rd_we && rs != 0 && rs == instr[11:7]) return rd_data;
+`endif
     return bypass_wb(rs, raw);
   endfunction
   assign a = forward(ex_instr[19:15], saved_a);
@@ -92,14 +107,14 @@ module rv32_pipe #(
   logic is_m, m_done;
   logic [31:0] m_result;
   assign is_m = ex_valid && ex_instr[6:0] == OP_REG && ex_instr[31:25] == 1;
-  assign hold_ex = is_m && !m_done && !flush;
+  assign hold_ex = ((is_m && !m_done) || late_dependency) && !flush;
   muldiv u_m (
-      .clk_i(clk_i), .rst_i(rst_i || flush), .start_i(is_m && !hold_mem),
+      .clk_i(clk_i), .rst_i(rst_i || flush), .start_i(is_m && !hold_mem && !late_dependency),
       .consume_i(issue), .op_i(ex_instr[14:12]), .a_i(a), .b_i(b),
       .done_o(m_done), .result_o(m_result)
   );
 
-  logic [31:0] mem_addr, mem_a, mem_b, mem_result, load_data, csr_data;
+  logic [31:0] mem_addr, mem_a, mem_b, load_data, csr_data;
   logic mem_taken, bad_target, active, req, busy, done, misaligned, d_hit, cached, ram;
   logic [31:0] d_word;
   logic bus_error, csr_irq, wake, take_irq, illegal, trap, exception;

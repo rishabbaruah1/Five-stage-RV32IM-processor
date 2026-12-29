@@ -23,6 +23,14 @@ if [ "${PIPE5:-0}" = 1 ]; then
     work=build/route-pipe25
     extra+=(-DPIPE25)
   fi
+  if [ "${PIPE40:-0}" = 1 ]; then
+    work=build/route-pipe40
+    extra+=(-DPIPE40)
+  fi
+  if [ "${RELAX_BYPASS:-0}" = 1 ]; then
+    work="$work-relaxed"
+    extra+=(-DRELAX_BYPASS)
+  fi
   while read -r source; do extra+=("$source"); done < rtl/pipe.f
 fi
 

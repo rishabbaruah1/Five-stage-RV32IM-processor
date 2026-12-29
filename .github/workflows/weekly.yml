@@ -43,7 +43,7 @@ jobs:
           path: ~/tools/open-fpga
           key: open-fpga-${{ hashFiles('versions.env', 'scripts/install_open_fpga.sh') }}
       - run: scripts/install_open_fpga.sh
-      - run: PATH="$HOME/tools/open-fpga/bin:$PATH" make formal
+      - run: PATH="$HOME/tools/open-fpga/bin:$PATH" make formal storage-proof
       - run: make route-pipe25 SEEDS=1
       - name: Place and route, and check the timing
         run: make route

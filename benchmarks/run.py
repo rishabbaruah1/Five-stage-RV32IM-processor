@@ -9,7 +9,8 @@ import sys
 from pathlib import Path
 
 long_run = "--long" in sys.argv
-out = Path("build/long" if long_run else "build/bench")
+bypass = "--bypass" in sys.argv
+out = Path("build/bypass" if bypass else "build/long" if long_run else "build/bench")
 out.mkdir(parents=True, exist_ok=True)
 src = Path("benchmarks/coremark")
 cc = os.getenv("RISCV_PREFIX", "riscv-none-elf-")
@@ -75,6 +76,8 @@ with (out / "runs.csv").open("w", newline="") as f:
                     ["ref", "plain", "ic", "cache", "pipe"] if isa == "rv32i" else ["plain", "pipe"]
                 )
             )
+            if bypass:
+                modes = ["pipe-relaxed"]
             for mode in modes:
                 job = subprocess.Popen(
                     [f"build/{mode}/core/sim", f"+image={base}.hex", "+id=bench"],

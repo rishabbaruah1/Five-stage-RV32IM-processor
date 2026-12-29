@@ -18,9 +18,12 @@ module basys3_top #(
     output logic        uart_txd_o
 );
 
-  // ---- Clock: 100 MHz to 50 or 25 MHz ---------------------------------------
+  // ---- Clock: 100 MHz to 50, 40 or 25 MHz ---------------------------------------
 
-`ifdef PIPE25
+`ifdef PIPE40
+  localparam logic [31:0] SYS_HZ = 32'd40_000_000;
+  localparam real DIVIDER = 25.0;
+`elsif PIPE25
   localparam logic [31:0] SYS_HZ = 32'd25_000_000;
   localparam real DIVIDER = 40.0;
 `else

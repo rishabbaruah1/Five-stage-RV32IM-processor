@@ -1,4 +1,4 @@
-"""Compare PC, instruction and integer writes through a sentinel instruction."""
+"""Compare PC, instruction, register writes and data accesses through a sentinel instruction."""
 
 import os
 import random
@@ -28,7 +28,20 @@ def program(seed, mul):
         lines.append(f"li x{i},{r.getrandbits(32)}")
     for i in range(32):
         lines.append(f"sw x{i % 30},{4 * i}(x30)")
-    for _ in range(600):
+    for step in range(600):
+        if step % 30 == 0:
+            # A short backward loop exercises BHT hysteresis and aliasing.
+            branch = r.choice(["beq", "bne", "blt", "bge", "bltu", "bgeu"])
+            lines += [
+                "li x31,4",
+                "1: addi x31,x31,-1",
+                "bnez x31,1b",
+                f"{branch} x{r.randrange(30)},x{r.randrange(30)},2f",
+                "sb x31,17(x30)",
+                "2: jal x29,3f",
+                "sw x30,0(x30)",
+                "3:",
+            ]
         d, a, b = [r.randrange(30) for _ in range(3)]
         if r.randrange(3):
             lines.append(f"{r.choice(ops)} x{d},x{a},x{b}")
@@ -48,13 +61,25 @@ def parse(log, spike):
         if spike
         else r"^RET (\w+) (\w+) (\d+) (\w+)"
     )
+    pattern += r"(?: mem 0x([\da-f]+)(?: 0x([\da-f]+))?)?()" if spike else r" (\w+) (\w+) (\w+)"
     result = []
-    for pc, insn, rd, value in re.findall(pattern, log, re.M):
+    for pc, insn, rd, value, addr, data, word in re.findall(pattern, log, re.M):
         if int(pc, 16) < 0x80000000:
             continue
-        result.append((int(pc, 16), int(insn, 16), int(rd or 0), int(value or "0", 16)))
+        op = int(insn, 16)
+        memory = None
+        if (op & 127) in (3, 35):
+            address = int(addr, 16)
+            width = 1 << ((op >> 12) & 3)
+            lanes = ((1 << width) - 1) << (address & 3)
+            if spike:
+                memory = (address, lanes, int(data or "0", 16))
+            else:
+                payload = (int(word, 16) >> (8 * (address & 3))) % (1 << (8 * width))
+                memory = (address, int(data, 16), payload if (op & 127) == 35 else 0)
+        result.append((int(pc, 16), op, int(rd or 0), int(value or "0", 16), memory))
         if int(insn, 16) == 0x34500F93:
-            if len(result) < 680:
+            if len(result) < 900:
                 raise ValueError("short trace")
             return result
     raise ValueError("missing sentinel: " + log[-400:])
@@ -62,7 +87,7 @@ def parse(log, spike):
 
 for mul in [False, True]:
     isa = "rv32im" if mul else "rv32i"
-    for seed in [11, 29, 47, 83]:
+    for seed in [11, 29, 47, 83, 97, 109, 127, 139, 149, 163, 179, 191, 211, 223, 233, 241]:
         path = root / f"{isa}-{seed}"
         path.with_suffix(".S").write_text(program(seed, mul))
         run(
@@ -84,7 +109,7 @@ for mul in [False, True]:
                 "spike",
                 "--priv=m",
                 f"--isa={isa}_zicsr_zifencei",
-                "--instructions=850",
+                "--instructions=1050",
                 "--log-commits",
                 path,
             ),

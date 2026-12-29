@@ -1,0 +1,13 @@
+{
+ "target_mhz": 50,
+ "seeds": [
+  {
+   "seed": 1,
+   "fmax_mhz": 40.61,
+   "hold_clean": true,
+   "luts": 3895,
+   "flip_flops": 1845,
+   "block_ram_tiles": 17.0
+  }
+ ]
+}

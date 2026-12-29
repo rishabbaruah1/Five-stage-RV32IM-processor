@@ -1,0 +1,4 @@
+Import proof-constraint: \ok = 1'1
+Solving problem with 130459 variables and 341413 clauses..
+SAT proof finished - no model found: SUCCESS!
+Yosys 0.71+164 (git sha1 9e75a4385, Release, Clang /usr/bin/clang++ 21.1.8)

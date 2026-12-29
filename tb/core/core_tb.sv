@@ -185,19 +185,33 @@ module core_tb;
   // One architectural event per retiring instruction, before the WB edge.
   always @(posedge clk) begin
     if (!rst && dut.retire && $test$plusargs("trace"))
-      $display("RET %08x %08x %0d %08x",
+      $display("RET %08x %08x %0d %08x %08x %x %08x",
 `ifdef PIPE5
                dut.mem_pc,
 `else
                dut.ex_pc,
 `endif
                dut.instr, dut.rd_we ? dut.instr[11:7] : 5'd0,
-               dut.rd_we && dut.instr[11:7] != 0 ? dut.rd_data : 32'd0);
+               dut.rd_we && dut.instr[11:7] != 0 ? dut.rd_data : 32'd0,
+               dut.u_lsu.addr_i, dmem_be, dmem_wdata);
   end
   assert property (@(posedge clk) disable iff (rst)
       dmem_req && !dmem_ready |=> dmem_req &&
       $stable({dmem_addr, dmem_we, dmem_be, dmem_wdata}));
   assert property (@(posedge clk) disable iff (rst) dut.trap |-> !dut.rd_we);
+
+`ifdef PIPE5
+  assert property (@(posedge clk) disable iff (rst)
+      dut.hold_mem |=> $stable({dut.mem_pc, dut.instr, dut.ex_pc, dut.ex_instr}));
+  assert property (@(posedge clk) disable iff (rst)
+      dut.flush |=> !dut.mem_valid && !dut.ex_valid);
+  assert property (@(posedge clk) disable iff (rst)
+      dut.cached && dut.active |-> !dmem_req && dut.ram);
+  assert property (@(posedge clk) disable iff (rst)
+      dut.retire && dut.dec.fence_i |=> dut.u_ic.valid == 0 && !dut.id_hit);
+  assert property (@(posedge clk) disable iff (rst)
+      dut.hold_ex && !dut.hold_mem |=> !dut.mem_valid);
+`endif
 
   string image;
   initial begin

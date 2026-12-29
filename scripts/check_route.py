@@ -51,7 +51,7 @@ def failures(result, target=TARGET_MHZ):
 def main():
     parser = argparse.ArgumentParser(description="Check the open-source place and route.")
     parser.add_argument("--dir", type=Path, default=ROOT / "build/route")
-    parser.add_argument("--target", type=int, choices=(25, 50), default=50)
+    parser.add_argument("--target", type=int, choices=(25, 40, 50), default=50)
     args = parser.parse_args()
 
     results = sorted(map(read_seed, args.dir.glob("seed*.json")), key=lambda r: r["seed"])
@@ -71,6 +71,9 @@ def main():
     (args.dir / "summary.json").write_text(
         json.dumps({"target_mhz": args.target, "seeds": results}, indent=1) + "\n"
     )
+    if failed:
+        # Retain reports and prevent programming an image that failed this gate.
+        (args.dir / "basys3_top.bit").unlink(missing_ok=True)
     return 1 if failed else 0
 
 
