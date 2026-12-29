@@ -28,6 +28,7 @@ help:
 	@echo "  make coverage     run the regression and report line coverage of rtl/"
 	@echo "  make official     run the 46 official RISC-V tests"
 	@echo "  make inject-bugs  check that the regression catches 10 deliberate RTL bugs"
+	@echo "  make style        check formatting, scripts and links (needs requirements-dev.txt)"
 	@echo "  make selftest     check that the test tools detect deliberate faults"
 	@echo "  make demo-fail    show one deliberate failure; this command must fail"
 	@echo "  make sim-board    run PROGRAM=<app> on a simulated board with a serial port"
@@ -47,6 +48,10 @@ check: doctor lint selftest test fw
 .PHONY: doctor
 doctor:
 	@VERILATOR="$(VERILATOR)" RISCV_PREFIX="$(RISCV_PREFIX)" PYTHON="$(PYTHON)" scripts/doctor.sh
+
+.PHONY: style
+style:
+	@PYTHON="$(PYTHON)" scripts/check_style.sh
 
 # ---- Simulation -------------------------------------------------------------
 

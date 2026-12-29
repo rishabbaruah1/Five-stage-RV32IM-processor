@@ -1,0 +1,4 @@
+line-length=length:100
+parameter-name-style=localparam_style_regex:([A-Z][A-Z0-9_]*)|([a-z][a-z0-9_]*);parameter_style_regex:[A-Z][A-Z0-9_]*
+-explicit-parameter-storage-type
+-plusarg-assignment

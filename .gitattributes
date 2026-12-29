@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.gif binary
+*.mp4 binary
+*.png binary
+
+# Let GitHub count the design, not its generated evidence, as the project's language.
+docs/** linguist-documentation
+*.S linguist-language=Assembly
+*.xdc linguist-language=Tcl
