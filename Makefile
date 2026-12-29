@@ -35,6 +35,7 @@ help:
 	@echo "Firmware and FPGA"
 	@echo "  make fw           build the boot ROM, applications and firmware tests"
 	@echo "  make bitstream    build the bitstream with PROGRAM=<app> (needs Vivado)"
+	@echo "  make route        place and route with open-source tools, and check the timing"
 	@echo "  make netlist-sim  run the self-test on the synthesized netlist (needs Vivado)"
 	@echo "  make program      load the bitstream into the FPGA; make flash keeps it"
 	@echo "  scripts/board.py  load programs, test and measure a board"
@@ -229,6 +230,13 @@ vivado:
 .PHONY: bitstream
 bitstream: fpga-images
 	$(MAKE) vivado
+
+# Place and route without Vivado. Needs scripts/install_open_fpga.sh once.
+SEEDS ?= 1 2 3 4 5
+.PHONY: route
+route: fpga-images
+	@fpga/basys3/route.sh $(SEEDS)
+	@$(PYTHON) scripts/check_route.py
 
 .PHONY: netlist-sim
 netlist-sim:

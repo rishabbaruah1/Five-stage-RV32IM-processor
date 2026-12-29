@@ -251,5 +251,57 @@ clk_100mhz        {{0.000 5.000}}      10.000          100.000
         self.assertEqual(done.stdout.count("FAIL"), 3)
 
 
+class RouteCheckTest(unittest.TestCase):
+    """Invented numbers in the layout of nextpnr's reports."""
+
+    def check(self, fmax=55.0, final=55.0, luts=2500, log="Info: Hold-fix: no hold violations"):
+        report = {
+            "fmax": {"clk": {"achieved": fmax, "constraint": 50}},
+            "utilization": {
+                "SLICE_LUTX": {"used": luts},
+                "SLICE_FFX": {"used": 960},
+                "RAMB36E1": {"used": 17},
+                "RAMB18E1": {"used": 1},
+            },
+        }
+        log += f"\nInfo: Max frequency for clock 'clk': {final:.2f} MHz (PASS at 50.00 MHz)\n"
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "seed1.json").write_text(json.dumps(report))
+            (Path(folder) / "seed1.log").write_text(log)
+            return subprocess.run(
+                [sys.executable, "scripts/check_route.py", "--dir", folder],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+
+    def test_good_result_passes(self):
+        done = self.check()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("PASS  seed 1: 55.0 MHz, 2500 LUTs, 960 flip-flops, 17.5 block", done.stdout)
+
+    def test_each_target_can_fail(self):
+        for problem, values in (
+            ("slower than 50 MHz", {"fmax": 49.9}),
+            ("slower than 50 MHz", {"final": 49.9}),
+            ("hold time violated", {"log": "Info: Hold-fix: 3 violations"}),
+            ("too many LUTs", {"luts": 5201}),
+        ):
+            with self.subTest(values):
+                done = self.check(**values)
+                self.assertEqual(done.returncode, 1)
+                self.assertIn(problem, done.stdout)
+
+    def test_missing_results_are_an_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            done = subprocess.run(
+                [sys.executable, "scripts/check_route.py", "--dir", folder],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(done.returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
