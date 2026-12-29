@@ -22,3 +22,8 @@ The pin numbers in `fpga/basys3/basys3.xdc` were checked against Digilent's
 The ten generated register-operation models under `formal/spec` come from
 [riscv-formal](https://github.com/YosysHQ/riscv-formal/tree/main/insns).
 See [COPYING](formal/spec/COPYING) for the ISC permission notice.
+
+[CoreMark](https://github.com/eembc/coremark) by EEMBC is vendored in
+`benchmarks/coremark` with its original source headers, digest list and
+[license and trademark terms](benchmarks/coremark/LICENSE.md). The RV32 port and
+simulation instrumentation are local. Short characterization runs do not produce valid scores.
