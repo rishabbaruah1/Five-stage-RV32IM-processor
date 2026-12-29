@@ -94,7 +94,8 @@ module soc_bus_tb;
   assert property (@(posedge clk) disable iff (rst) (psel != 0) && !penable |=> penable)
   else $error("setup phase longer than one cycle");
   assert property (@(posedge clk) disable iff (rst)
-                   (psel != 0) && !(penable && (pready != 0)) |=> $stable({psel, pwrite, paddr, pwdata}))
+                   (psel != 0) && !(penable && (pready != 0)) |=>
+                   $stable({psel, pwrite, paddr, pwdata}))
   else $error("APB signals changed during a transfer");
   assert property (@(posedge clk) disable iff (rst) penable && (pready != 0) |=> !penable)
   else $error("penable stayed high after the transfer");

@@ -21,7 +21,8 @@ SUITES = {
     "S-BRD": "Board wrapper",
 }
 SHORT = {"U-ALU": "ALU", "U-LSU": "Load", "U-CSR": "CSR", "U-BUS": "Bus", "U-UART": "UART",
-         "U-GPIO": "GPIO", "U-TMR": "Timer", "I-ISA": "Instr.", "I-TRAP": "Traps", "S-SOC": "System"}
+         "U-GPIO": "GPIO", "U-TMR": "Timer", "I-ISA": "Instr.", "I-TRAP": "Traps",
+         "S-SOC": "System"}
 # XC7A35T resources and the limits of AC-8
 DEVICE = {"LUTs": (20800, 5200), "Flip-flops": (41600, 6240), "Block RAM tiles": (50, 20)}
 

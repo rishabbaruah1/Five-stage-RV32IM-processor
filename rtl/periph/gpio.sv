@@ -35,7 +35,8 @@ module gpio (
       .clk_i(clk_i), .rst_i(rst_i), .async_i(pin_i), .sync_o(pin_sync)
   );
 
-  assign events = (pin_sync & ~pin_previous & rise_enable) | (~pin_sync & pin_previous & fall_enable);
+  assign events = (pin_sync & ~pin_previous & rise_enable) |
+                  (~pin_sync & pin_previous & fall_enable);
 
   always_comb begin
     pslverr_o = 1'b0;

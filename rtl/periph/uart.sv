@@ -76,8 +76,8 @@ module uart #(
   // ---- Registers -------------------------------------------------------------
 
   logic [31:0] status;
-  assign status = {25'b0, tx_overflow, frame_error, overrun, tx_empty && !tx_busy, tx_full, tx_empty,
-                   !rx_empty};
+  assign status = {25'b0, tx_overflow, frame_error, overrun, tx_empty && !tx_busy, tx_full,
+                   tx_empty, !rx_empty};
 
   always_comb begin
     pslverr_o = 1'b0;

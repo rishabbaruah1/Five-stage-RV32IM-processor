@@ -15,7 +15,6 @@ Works on macOS and Linux with the Python standard library only.
 """
 
 import argparse
-import glob
 import json
 import os
 import random
@@ -224,8 +223,8 @@ def command_test(port, args):
                 failures += 1
             print(f"run {number}  {name:15} {result}", flush=True)
             runs.append({"run": number, "test": name, "result": result})
-            if result != "PASS":
-                input("Press the reset button, then Enter. ") if sys.stdin.isatty() else None
+            if result != "PASS" and sys.stdin.isatty():
+                input("Press the reset button, then Enter. ")
     print(f"{len(runs) - failures} of {len(runs)} passed")
     return failures == 0, {"repeat": args.repeat, "results": runs}
 
@@ -370,10 +369,10 @@ def command_load(port, args):
 
 def default_port():
     # The Basys 3 has a two-channel FTDI chip; the serial port is the second channel.
-    ports = sorted(glob.glob("/dev/cu.usbserial-*1") + glob.glob("/dev/ttyUSB*"))
+    ports = sorted([*Path("/dev").glob("cu.usbserial-*1"), *Path("/dev").glob("ttyUSB*")])
     if not ports:
         raise BoardError("no serial port found, name one with --port")
-    return ports[-1]
+    return str(ports[-1])
 
 
 def main():
@@ -384,22 +383,27 @@ def main():
                         help="multiply all waiting times, for a slow simulation")
     commands = parser.add_subparsers(dest="command", required=True)
     sub = commands.add_parser("load")
+    sub.set_defaults(run=command_load)
     sub.add_argument("program", type=Path)
     sub.add_argument("--listen", type=float, default=2.0, metavar="SECONDS")
     sub = commands.add_parser("test")
+    sub.set_defaults(run=command_test)
     sub.add_argument("--repeat", type=int, default=1)
     sub.add_argument("--only", nargs="+", metavar="NAME")
     sub.add_argument("--no-break", action="store_true",
                      help="the port cannot send a break, as in simulation")
     sub = commands.add_parser("clock")
+    sub.set_defaults(run=command_clock)
     sub.add_argument("--seconds", type=int, default=600)
     sub.add_argument("--nominal", type=float, default=50e6, metavar="HZ")
     sub.add_argument("--limit-ppm", type=float, default=200)
     sub.add_argument("--ntp", default="pool.ntp.org", metavar="SERVER")
     sub = commands.add_parser("soak")
+    sub.set_defaults(run=command_soak)
     sub.add_argument("--seconds", type=int, default=3600)
     sub.add_argument("--seed", type=int, default=1)
     sub = commands.add_parser("boots")
+    sub.set_defaults(run=command_boots)
     sub.add_argument("--count", type=int, default=20)
     sub.add_argument("--message", default="rv32-soc")
     sub.add_argument("--wait", type=float, default=120, help="seconds between two messages")
@@ -408,7 +412,7 @@ def main():
     try:
         path = args.port or default_port()
         port = Port(path, args.slowdown)
-        passed, record = globals()[f"command_{args.command}"](port, args)
+        passed, record = args.run(port, args)
     except (BoardError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

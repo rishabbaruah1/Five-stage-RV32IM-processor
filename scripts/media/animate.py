@@ -233,8 +233,8 @@ CAPTIONS = {
     "r 80002000 8": ["It reads its own first eight", "instructions from RAM."],
     "w 10001004 a5": ["A write to the GPIO register", "switches LEDs on."],
     "w 10001004 5000005a": ["A different pattern."],
-    "r 0": ["Address 0 is unmapped. The", "access traps, the handler", "reports it, and the program",
-            "continues."],
+    "r 0": ["Address 0 is unmapped. The", "access traps, the handler",
+            "reports it, and the program", "continues."],
     "q": ["The monitor ends and the", "boot loader starts again."],
     "load blink": ["The next program is loaded", "without a reset. It counts on",
                    "the LEDs with the timer", "interrupt."],
@@ -300,7 +300,8 @@ def overview_scenes():
     return [
         ("title", [(card("rv32-soc", ["A 32-bit RISC-V system-on-chip in SystemVerilog",
                                       "with bare-metal firmware in C and assembly",
-                                      "All results are simulated or estimated. No FPGA has run it yet."],
+                                      "All results are simulated or estimated. "
+                                      "No FPGA has run it yet."],
                          72), 5.0)]),
         ("soc", [(embed("The system", "One 50 MHz clock, designed for the Digilent Basys 3 board",
                         diagrams.soc(), 0.86), 7.0)]),

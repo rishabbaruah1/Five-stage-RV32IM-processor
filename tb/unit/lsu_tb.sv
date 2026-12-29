@@ -33,7 +33,8 @@ module lsu_tb;
 
   // The request and everything with it must not change while the bus is busy.
   assert property (@(posedge clk) disable iff (rst)
-                   bus_req && !bus_ready |=> bus_req && $stable({bus_we, bus_be, bus_addr, bus_wdata}))
+                   bus_req && !bus_ready |=>
+                   bus_req && $stable({bus_we, bus_be, bus_addr, bus_wdata}))
   else $error("bus request changed before it completed");
 
   // Runs one access and leaves it active in the cycle where it completes.

@@ -159,7 +159,7 @@ class ReportCheckTest(unittest.TestCase):
     """The numbers below are invented. Only their layout follows Vivado's reports."""
 
     TIMING = """
-    WNS(ns)  TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  WHS(ns)  THS(ns)  ...  WPWS(ns) ...
+    WNS(ns)  TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints  WHS(ns)  THS(ns)  ...  WPWS(ns)
     -------  -------  ---------------------  -------------------  -------  -------       --------
       {setup}    0.000    0    100    0.050    0.000    0    100    4.500    0.000    0    50
 
