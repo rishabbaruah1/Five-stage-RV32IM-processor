@@ -3,15 +3,15 @@
  "tool": "Yosys and sv2v, before placement",
  "command": "fpga/estimate.sh",
  "flattened": {
-  "LUTs": 2391,
-  "Flip-flops": 999,
+  "LUTs": 2414,
+  "Flip-flops": 1000,
   "Block RAM tiles": 17
  },
  "modules": [
   {
    "name": "Control registers",
    "core": true,
-   "luts": 526
+   "luts": 634
   },
   {
    "name": "ALU",
@@ -21,12 +21,12 @@
   {
    "name": "Pipeline control",
    "core": true,
-   "luts": 364
+   "luts": 323
   },
   {
    "name": "Decoder",
    "core": true,
-   "luts": 129
+   "luts": 106
   },
   {
    "name": "Register file",
@@ -56,7 +56,7 @@
   {
    "name": "Bus and memories",
    "core": false,
-   "luts": 189
+   "luts": 191
   },
   {
    "name": "System info",
