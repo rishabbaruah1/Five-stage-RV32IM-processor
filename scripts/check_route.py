@@ -28,7 +28,7 @@ def read_seed(report_path):
     final = re.findall(r"^Info: Max frequency for clock.*?: ([\d.]+) MHz", log, re.MULTILINE)
     holds = re.findall(r"^Info: Hold-fix: (.+)$", log, re.M)
     clean = bool(holds) and (
-        holds[-1] == "no hold violations to fix."
+        holds[-1] in ("no hold violations", "no hold violations to fix.")
         or holds[-1].endswith("; 0 hold violation(s) remain.")
     )
     return {

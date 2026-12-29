@@ -282,6 +282,14 @@ class RouteCheckTest(unittest.TestCase):
                 text=True,
             )
 
+    def test_last_hold_repair_summary(self):
+        header = "Info: Hold-fix: 1 detour(s) + 0 feedthrough buffer(s) total; "
+        fixed = header + "0 hold violation(s) remain."
+        failed = header + "10 hold violation(s) remain."
+        self.assertEqual(self.check(log=fixed).returncode, 0)
+        self.assertEqual(self.check(log=fixed + "\n" + failed).returncode, 1)
+        self.assertEqual(self.check(log="").returncode, 1)
+
     def test_good_result_passes(self):
         done = self.check()
         self.assertEqual(done.returncode, 0, done.stderr)
