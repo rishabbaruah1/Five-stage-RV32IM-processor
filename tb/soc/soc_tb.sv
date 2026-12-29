@@ -34,11 +34,35 @@ module soc_tb #(
     forever #(CLK_PERIOD / 2) clk = ~clk;
   end
 
+`ifdef EXTERNAL_ARRAYS
+  import soc_pkg::*;
+  logic                  ram_a_en, ram_b_en, ram_b_we, rom_a_en, rom_b_en;
+  logic [RAM_ADDR_W-1:0] ram_a_addr, ram_b_addr;
+  logic [ROM_ADDR_W-1:0] rom_a_addr, rom_b_addr;
+  logic [3:0]            ram_b_be;
+  logic [31:0]           ram_a_rdata, ram_b_rdata, ram_b_wdata, rom_a_rdata, rom_b_rdata;
+  ram #(.ADDR_W(RAM_ADDR_W), .INIT_FILE("")) u_ram (
+      .clk_i(clk), .a_en_i(ram_a_en), .a_addr_i(ram_a_addr), .a_rdata_o(ram_a_rdata),
+      .b_en_i(ram_b_en), .b_we_i(ram_b_we), .b_be_i(ram_b_be), .b_addr_i(ram_b_addr),
+      .b_wdata_i(ram_b_wdata), .b_rdata_o(ram_b_rdata)
+  );
+
+  rom #(.ADDR_W(ROM_ADDR_W), .INIT_FILE("build/fw/boot/boot.hex")) u_rom (
+      .clk_i(clk), .a_en_i(rom_a_en), .a_addr_i(rom_a_addr), .a_rdata_o(rom_a_rdata),
+      .b_en_i(rom_b_en), .b_addr_i(rom_b_addr), .b_rdata_o(rom_b_rdata)
+  );
+`endif
+
   soc_top
 `ifndef NETLIST
       #(.CLK_HZ(CLK_HZ), .ROM_INIT("build/fw/boot/boot.hex"))
 `endif
   dut (
+`ifdef EXTERNAL_ARRAYS
+      .ram_a_en, .ram_b_en, .ram_b_we, .ram_b_be, .ram_a_addr, .ram_b_addr,
+      .ram_b_wdata, .ram_a_rdata, .ram_b_rdata, .rom_a_en, .rom_b_en,
+      .rom_a_addr, .rom_b_addr, .rom_a_rdata, .rom_b_rdata,
+`endif
       .clk_i(clk), .rst_i(rst), .uart_rxd_i(rxd), .uart_txd_o(txd), .gpio_i(pins),
       .gpio_o(gpio_out), .gpio_oe_o(gpio_oe), .test_o(test_result)
   );
@@ -333,7 +357,11 @@ module soc_tb #(
       foreach (image_words[i]) image_words[i] = {<<8{image_words[i]}};
       $fclose(file);
     end else begin
+`ifdef EXTERNAL_ARRAYS
+      #1 $readmemh({image, ".hex"}, u_ram.mem);
+`else
       #1 $readmemh({image, ".hex"}, dut.u_ram.mem);
+`endif
     end
     rst = 1'b1;
     repeat (3) @(negedge clk);

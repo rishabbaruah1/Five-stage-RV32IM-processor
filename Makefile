@@ -326,3 +326,16 @@ pipe-mutations: programs
 
 bench-long: compare-sims
 	RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) benchmarks/run.py --long
+
+.PHONY: asic-soc asic-sim
+asic-sim: programs
+	$(PYTHON) asic/sim.py
+
+asic-soc: asic-sim
+	asic/soc.sh all drc lvs
+	$(PYTHON) asic/check.py build/chip soc_top
+
+.PHONY: asic-core
+asic-core: asic
+	asic/resize.sh
+	$(PYTHON) asic/check.py build/resized rv32_core

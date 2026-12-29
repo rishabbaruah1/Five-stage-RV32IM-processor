@@ -32,3 +32,9 @@ simulation instrumentation are local. Short characterization runs do not produce
 and verifies its SHA-256 before extraction. The upstream GCC RISC-V port, kernel and heap_4
 allocator are used under the [MIT license](https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/V11.2.0/LICENSE.md).
 The board configuration and two tasks are in `fw/rtos`.
+
+The streamed layouts include unmodified SKY130 HD standard cells from the
+[SkyWater PDK](https://github.com/google/skywater-pdk), copyright 2020 The SkyWater PDK Authors,
+distributed under [Apache 2.0](asic/LICENSE-SKY130). The flow uses the sky130hd platform
+distributed in [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts).
+OpenROAD and KLayout are external build tools.

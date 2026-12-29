@@ -1,0 +1,22 @@
+PERF 570616562 439355889 0 0 0 0 0 0
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 570616556
+Total time (secs): 11
+Iterations/Sec   : 54
+Iterations       : 600
+Compiler version : 15.2.0
+Compiler flags   : -march=rv32i_zicsr_zifencei -mabi=ilp32 -O2 -ffreestanding -fno-builtin -msmall-data-limit=0 -mno-relax
+Memory location  : stack
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+
+TB_RESULT id=bench verdict=PASS checks=1 errors=0 cycles=570654857
+- tb/lib/tb_pkg.sv:61: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 11s; walltime 274.050 s; speed 41.646 ms/s
+- Verilator: cpu 242.919 s on 1 threads; allocated 4 MB

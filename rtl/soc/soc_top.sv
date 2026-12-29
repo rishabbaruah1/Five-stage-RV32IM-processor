@@ -1,9 +1,22 @@
 // The complete SoC without any FPGA-specific parts.
 module soc_top #(
+`ifdef EXTERNAL_ARRAYS
+    parameter logic [31:0] CLK_HZ = 32'd25_000_000,
+`else
     parameter logic [31:0] CLK_HZ = 32'd50_000_000,
+`endif
     parameter ROM_INIT = "",
     parameter RAM_INIT = ""
 ) (
+`ifdef EXTERNAL_ARRAYS
+    // Memory macro boundary. Both read ports have registered responses.
+    output logic ram_a_en, ram_b_en, ram_b_we, rom_a_en, rom_b_en,
+    output logic [soc_pkg::RAM_ADDR_W-1:0] ram_a_addr, ram_b_addr,
+    output logic [soc_pkg::ROM_ADDR_W-1:0] rom_a_addr, rom_b_addr,
+    output logic [3:0] ram_b_be,
+    output logic [31:0] ram_b_wdata,
+    input logic [31:0] ram_a_rdata, ram_b_rdata, rom_a_rdata, rom_b_rdata,
+`endif
     input  logic        clk_i,
     input  logic        rst_i,        // synchronous, active high
     input  logic        uart_rxd_i,
@@ -39,11 +52,13 @@ module soc_top #(
       .irq_external_i(irq_external), .irq_software_i(irq_software), .irq_timer_i(irq_timer)
   );
 
+`ifndef EXTERNAL_ARRAYS
   logic                  ram_a_en, ram_b_en, ram_b_we, rom_a_en, rom_b_en;
   logic [RAM_ADDR_W-1:0] ram_a_addr, ram_b_addr;
   logic [ROM_ADDR_W-1:0] rom_a_addr, rom_b_addr;
   logic [3:0]            ram_b_be;
   logic [31:0]           ram_a_rdata, ram_b_rdata, ram_b_wdata, rom_a_rdata, rom_b_rdata;
+`endif
 
   logic [APB_SLAVES-1:0] psel, pslverr;
   logic                  penable, pwrite;
@@ -67,6 +82,7 @@ module soc_top #(
       .pslverr_i(pslverr), .prdata_i(prdata)
   );
 
+`ifndef EXTERNAL_ARRAYS
   ram #(.ADDR_W(RAM_ADDR_W), .INIT_FILE(RAM_INIT)) u_ram (
       .clk_i(clk_i), .a_en_i(ram_a_en), .a_addr_i(ram_a_addr), .a_rdata_o(ram_a_rdata),
       .b_en_i(ram_b_en), .b_we_i(ram_b_we), .b_be_i(ram_b_be), .b_addr_i(ram_b_addr),
@@ -77,6 +93,8 @@ module soc_top #(
       .clk_i(clk_i), .a_en_i(rom_a_en), .a_addr_i(rom_a_addr), .a_rdata_o(rom_a_rdata),
       .b_en_i(rom_b_en), .b_addr_i(rom_b_addr), .b_rdata_o(rom_b_rdata)
   );
+
+`endif
 
   uart #(.DEFAULT_CLKS_PER_BIT(CLKS_PER_BIT[15:0])) u_uart (
       .clk_i(clk_i), .rst_i(rst_i), .psel_i(psel[SLAVE_UART]), .penable_i(penable),

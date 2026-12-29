@@ -1,0 +1,10 @@
+export DESIGN_NAME = rv32_core
+export PLATFORM = sky130hd
+export VERILOG_FILES = $(RV_ROOT)/build/asic/core.v
+export SDC_FILE = $(RV_ROOT)/asic/core.sdc
+export CORE_UTILIZATION = 38
+export PLACE_DENSITY_LB_ADDON = 0.15
+export ADDER_MAP_FILE :=
+export TNS_END_PERCENT = 100
+export CTS_CLUSTER_SIZE = 20
+export CTS_CLUSTER_DIAMETER = 50
