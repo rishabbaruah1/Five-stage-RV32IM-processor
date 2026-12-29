@@ -32,6 +32,7 @@ help:
 	@echo "  make style        check formatting, scripts and links (needs requirements-dev.txt)"
 	@echo "  make selftest     check that the test tools detect deliberate faults"
 	@echo "  make demo-fail    show one deliberate failure; this command must fail"
+	@echo "  make board-test   run scripts/board.py against the simulated board"
 	@echo "  make sim-board    run PROGRAM=<app> on a simulated board with a serial port"
 	@echo "Firmware and FPGA"
 	@echo "  make fw           build the boot ROM, applications and firmware tests"
@@ -134,6 +135,12 @@ $(SIM_BOARD): $(shell cat rtl/soc.f) tb/lib/tb_pkg.sv tb/lib/uart_model.sv tb/so
 .PHONY: sim-board
 sim-board: programs $(SIM_BOARD)
 	@$(SIM_BOARD) $(if $(LOADER),+loader,+image=build/fw/apps/$(PROGRAM).hex)
+
+# Runs scripts/board.py against the simulated board, at the clock rate of the real one.
+.PHONY: board-test
+board-test: programs
+	@$(MAKE) --no-print-directory build/sim_board_50000000/sim SIM_CLK_HZ=50000000
+	@PYTHON="$(PYTHON)" scripts/sim_board_test.sh build/sim_board_50000000/sim
 
 # Pictures and videos in docs/media. The charts need only Python; the videos also
 # need cairosvg, Pillow and ffmpeg. See docs/media/README.md.
