@@ -37,7 +37,6 @@ MARKER = b"RV32"
 LOADER_BANNER = b"rv32-soc loader\r\n"
 MONITOR_BANNER = b"rv32-soc monitor, h for help\r\n> "
 REPLIES = {b"K": "ok", b"L": "bad length or entry address", b"C": "wrong checksum", b"T": "timeout"}
-FRAME_ERROR = 0x20
 
 # Programs from fw/tests that report their own result
 SELF_CHECKING = [
@@ -366,7 +365,11 @@ def command_soak(port, args):
                 flush=True,
             )
     elapsed = time.monotonic() - start
-    echoed, dropped, uart_errors = echo_report(port)
+    try:
+        echoed, dropped, uart_errors = echo_report(port)
+    except BoardError:
+        # The report was discarded with a late block. The run has failed, but its log still counts.
+        echoed = dropped = uart_errors = None
     port.send_break()
     record = {
         "seconds": elapsed,

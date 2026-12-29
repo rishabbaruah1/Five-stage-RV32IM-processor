@@ -151,6 +151,7 @@ media-trace: build/programs/demo/pipeline.hex
 selftest:
 	@VERILATOR="$(VERILATOR)" VERILATOR_COVERAGE="$(VERILATOR)_coverage" \
 	  RISCV_PREFIX="$(RISCV_PREFIX)" $(PYTHON) scripts/test_scripts.py
+	@$(PYTHON) scripts/test_board.py
 
 # Runs a design with an injected bug, so a non-zero exit is the correct result.
 .PHONY: demo-fail
