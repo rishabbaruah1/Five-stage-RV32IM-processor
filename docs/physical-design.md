@@ -47,6 +47,9 @@ guarantee follows from a single corner.
 | Vectorless power estimate, mW | 3.818 | 6.513 |
 | Detailed route errors | 0 | 0 |
 | Antenna net / pin errors | 0 / 0 | 0 / 0 |
+| Default KLayout deck violations | [0](evidence/sky130/drc.txt) | [0](evidence/sky130/soc/drc.txt) |
+| KLayout LVS | [Match](evidence/sky130/lvs.txt) | [Match](evidence/sky130/soc/lvs.txt) |
+| Stream and margin checks | [CPU](evidence/sky130/check.txt) | [SoC](evidence/sky130/soc/check.txt) |
 
 The power estimates use default tool switching assumptions without a workload
 activity file. Cell area uses the final non-filler entry in the metrics, not the

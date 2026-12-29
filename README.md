@@ -168,7 +168,7 @@ and [physical design report](docs/physical-design.md) describe the four driver
 changes and the boundaries of the analysis. The [SoC logic layout](docs/evidence/sky130/soc/final_all.webp) includes the
 peripherals and external memory interfaces. It uses 145,881 µm² of cells with
 +24.220 ns setup and +0.172 ns hold slack at the same corner. The RAM and ROM
-arrays are outside the layout. No fabrication or foundry sign-off is claimed.
+arrays are outside the layout. [SoC LVS and default deck checks](docs/evidence/sky130/soc/check.txt) passed. No fabrication or foundry sign-off is claimed.
 
 ## Build and reproduce
 

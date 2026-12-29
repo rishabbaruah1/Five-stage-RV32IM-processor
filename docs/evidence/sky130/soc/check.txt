@@ -1,0 +1,17 @@
+soc_top bounds (um) (0,0;583.685,583.685)
+GDS SHA256 2013348c9210a5cc1f9c8b3f55e2096a851033710cd6e77373ace6864f7becd2
+setup slack (ns) 24.2196
+hold slack (ns) 0.17234
+slew slack 0.03883826732635498
+capacitance slack 0.0007014720467850566
+PASS top cell
+PASS setup
+PASS hold
+PASS slew
+PASS capacitance
+PASS routing
+PASS antenna
+PASS deck DRC
+PASS LVS
+PASS 6_lvs.lvsdb
+PASS 6_drc.lyrdb
