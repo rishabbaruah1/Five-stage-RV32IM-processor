@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "build/gates"
 MEMORIES = ["rtl/soc/ram.sv", "rtl/soc/rom.sv"]
 BOOT_ROM = "build/fw/boot/boot.hex"
+TIMEOUT_S = 1800  # gates simulate several times slower than RTL
 SYNTHESIS = f"""
   read_verilog -lib build/gates/memories.v
   read_verilog -sv build/gates/logic.v
@@ -53,7 +54,12 @@ def write_manifest(tools):
     netlist = str((WORK / "netlist.v").relative_to(ROOT))
     cells = str(tools / "oss-cad-suite/share/yosys/xilinx/cells_sim.v")
     tests = [
-        {**test, "id": test["id"].replace("S-SOC", "G-SOC"), "counted": False}
+        {
+            **test,
+            "id": test["id"].replace("S-SOC", "G-SOC"),
+            "counted": False,
+            "timeout_s": TIMEOUT_S,
+        }
         for test in manifest["tests"]
         if test["bench"] == "soc"
     ]
