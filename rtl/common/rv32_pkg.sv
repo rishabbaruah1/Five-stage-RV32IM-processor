@@ -99,6 +99,7 @@ package rv32_pkg;
     alu_op_e     alu_op;
     alu_a_sel_e  alu_a_sel;
     logic        alu_b_imm;  // second ALU operand is imm, not rs2
+    logic        addr_rs1;   // the address is rs1 + imm, not pc + imm
     logic [31:0] imm;
     logic        rd_we;
     wb_sel_e     wb_sel;

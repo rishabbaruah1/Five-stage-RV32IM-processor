@@ -52,11 +52,11 @@ module decoder (
       end
 
       OP_JALR: begin
-        dec_o.illegal   = (funct3 != 3'b000);
-        dec_o.jalr      = 1'b1;
-        dec_o.rd_we     = 1'b1;
-        dec_o.wb_sel    = WB_PC4;
-        dec_o.alu_b_imm = 1'b1;
+        dec_o.illegal  = (funct3 != 3'b000);
+        dec_o.jalr     = 1'b1;
+        dec_o.addr_rs1 = 1'b1;
+        dec_o.rd_we    = 1'b1;
+        dec_o.wb_sel   = WB_PC4;
       end
 
       OP_BRANCH: begin
@@ -66,18 +66,18 @@ module decoder (
       end
 
       OP_LOAD: begin
-        dec_o.illegal   = (funct3[1:0] == 2'b11) || (funct3 == 3'b110);
-        dec_o.load      = 1'b1;
-        dec_o.rd_we     = 1'b1;
-        dec_o.wb_sel    = WB_MEM;
-        dec_o.alu_b_imm = 1'b1;
+        dec_o.illegal  = (funct3[1:0] == 2'b11) || (funct3 == 3'b110);
+        dec_o.load     = 1'b1;
+        dec_o.addr_rs1 = 1'b1;
+        dec_o.rd_we    = 1'b1;
+        dec_o.wb_sel   = WB_MEM;
       end
 
       OP_STORE: begin
-        dec_o.illegal   = (funct3 > 3'b010);
-        dec_o.store     = 1'b1;
-        dec_o.alu_b_imm = 1'b1;
-        dec_o.imm       = imm_s;
+        dec_o.illegal  = (funct3 > 3'b010);
+        dec_o.store    = 1'b1;
+        dec_o.addr_rs1 = 1'b1;
+        dec_o.imm      = imm_s;
       end
 
       OP_IMM: begin

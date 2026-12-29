@@ -4,7 +4,7 @@
   {"id": "BUG-02", "file": "rtl/core/lsu.sv", "purpose": "LB does not extend the sign",
    "old": "{{24{!unsigned_i && shifted[7]}}, shifted[7:0]}", "new": "{24'b0, shifted[7:0]}"},
   {"id": "BUG-03", "file": "rtl/core/rv32_core.sv", "purpose": "JALR keeps bit 0 of the target",
-   "old": "{alu_result[31:1], 1'b0}", "new": "alu_result"},
+   "old": "{address[31:1], address[0] && !dec.jalr}", "new": "address"},
   {"id": "BUG-04", "file": "rtl/core/rv32_core.sv", "purpose": "An instruction that causes an exception still takes effect",
    "old": "assign retire = active && !exception && !stall;", "new": "assign retire = active && !stall;"},
   {"id": "BUG-05", "file": "rtl/core/csr.sv", "purpose": "The timer interrupt has priority over the software interrupt",

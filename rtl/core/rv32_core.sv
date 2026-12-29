@@ -133,10 +133,12 @@ module rv32_core #(
   end
   assign taken = dec.jal || dec.jalr || (dec.branch && (condition != instr[12]));
 
-  // Branches keep the ALU busy comparing, so targets use a separate adder.
+  // Addresses have their own adder. Branches keep the ALU busy comparing, and for a
+  // load or store the ALU's result multiplexer would lengthen the path to memory.
   // JALR clears bit 0 of its target, as the ISA requires.
-  logic [31:0] target;
-  assign target = dec.jalr ? {alu_result[31:1], 1'b0} : ex_pc + dec.imm;
+  logic [31:0] address, target;
+  assign address = (dec.addr_rs1 ? rs1_data : ex_pc) + dec.imm;
+  assign target  = {address[31:1], address[0] && !dec.jalr};
 
   // ---- Memory access ---------------------------------------------------------
 
@@ -150,7 +152,7 @@ module rv32_core #(
       .store_i(active && dec.store),
       .size_i(dec.mem_size),
       .unsigned_i(dec.mem_unsigned),
-      .addr_i(alu_result),
+      .addr_i(address),
       .wdata_i(rs2_data),
       .misaligned_o(lsu_misaligned),
       .busy_o(lsu_busy),
@@ -195,10 +197,10 @@ module rv32_core #(
       exception_value = target;
     end else if (lsu_misaligned) begin
       exception_cause = dec.store ? EXC_STORE_MISALIGNED : EXC_LOAD_MISALIGNED;
-      exception_value = alu_result;
+      exception_value = address;
     end else if (lsu_done && lsu_err) begin
       exception_cause = dec.store ? EXC_STORE_FAULT : EXC_LOAD_FAULT;
-      exception_value = alu_result;
+      exception_value = address;
     end else begin
       exception = 1'b0;
     end

@@ -133,8 +133,7 @@ module decoder_tb;
     check("size", 32'(dec.mem_size), 32'(want_size));
     if (want_load) check("unsigned", 32'(dec.mem_unsigned), 32'(want_unsigned));
     check("writes rd", 32'(dec.rd_we), 32'(want_load));
-    check("address uses immediate", 32'(dec.alu_b_imm), 1);
-    check("address uses ADD", 32'(dec.alu_op), 32'(ALU_ADD));
+    check("address starts from rs1", 32'(dec.addr_rs1), 1);
     if (want_load) check("result source", 32'(dec.wb_sel), 32'(WB_MEM));
   endtask
 
@@ -155,6 +154,7 @@ module decoder_tb;
     check("legal", 32'(dec.illegal), 0);
     check("branch, jal, jalr, rd_we", 32'({dec.branch, dec.jal, dec.jalr, dec.rd_we}), 32'(want));
     if (dec.rd_we) check("link value", 32'(dec.wb_sel), 32'(WB_PC4));
+    check("target starts from rs1", 32'(dec.addr_rs1), 32'(dec.jalr));
   endtask
 
   task automatic test_control_flow();
